@@ -9,3 +9,5 @@
 .chat-log{display:grid;gap:12px;margin:20px 0;text-align:left}.bubble{background:#e8f2e9;border-radius:18px 18px 18px 4px;padding:16px;max-width:90%;overflow-wrap:anywhere}.bubble.mine{justify-self:end;background:#d4e9df;border-radius:18px 18px 4px 18px}.bubble p{margin:8px 0}.bubble small{display:block;color:#536d60}.bubble small[hidden]{display:none}#chatSub{width:auto;display:inline-block}#chatInput{width:100%;margin-bottom:10px}#chatHint{padding:12px;background:#eef4e8;border-radius:12px}
 
 .smart-feedback{display:grid;gap:10px;margin:16px 0;padding:16px;border-radius:14px;background:#e7f2e9;color:#245b48}.smart-feedback:empty{display:none}.smart-feedback.grammar,.smart-feedback.unknown{background:#fff2d9;color:#76551e}.smart-feedback.wrong{background:#fbe7e7;color:#8b3434}.smart-feedback button{justify-self:start}
+
+#ew-account summary{cursor:pointer;font-weight:bold}#ew-form label{display:block;margin:12px 0}#ew-form input{display:block;width:100%;padding:10px;border:1px solid #b8cfc3;border-radius:8px}#ew-account [hidden]{display:none!important}#ew-status{overflow-wrap:anywhere;font-size:14px}
