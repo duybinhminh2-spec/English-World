@@ -1,4 +1,4 @@
-const ewClient=window.supabase?.createClient('https://nqqcscssmeacyurogjyn.supabase.co','sb_publishable_fVS9s0yn9DolsOqxtF2-7w_Eit15j45');
+const ewClient=window.supabase?.createClient('https://tncjtbgcaxfilctpzypa.supabase.co','sb_publishable_L-lpgRXOU5fdW6Np4fJ1UQ_i_0ETG6M');
 let ewUser=null, ewReady=false, ewTimer, ewPending=Promise.resolve();
 const ewKeys=['ew_v2','ew_srs_v1','ew_chat_v1'];
 const ewStatus=t=>document.getElementById('ew-status').textContent=t;
