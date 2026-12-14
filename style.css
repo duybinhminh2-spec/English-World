@@ -89,3 +89,18 @@ html{scroll-padding-top:64px;scroll-padding-bottom:70px;scroll-behavior:auto}mai
 .ew273-hero{background:linear-gradient(135deg,#dceee3,#f1f2dc);border-radius:22px;text-align:center;padding:24px;color:#285c43}.ew273-trophy{font-size:36px}.ew273-ring{width:144px;height:144px;margin:16px auto;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#438873 var(--score),#c9dace 0)}.ew273-ring>div{width:126px;height:126px;border-radius:50%;background:#edf4e9;display:flex;flex-direction:column;align-items:center;justify-content:center}.ew273-ring strong{font-size:34px}.ew273-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}.ew273-stats>div{border:1px solid #dce6de;border-radius:14px;padding:14px 5px;text-align:center;background:white}.ew273-stats strong,.ew273-stats small{display:block}.ew273-stats strong{font-size:26px;color:#438873}.ew273-stats>div:last-child strong{color:#b85d5d}.ew273-skills{border:1px solid #dce6de;border-radius:14px;padding:16px;background:white}.ew273-skill{display:grid;grid-template-columns:85px minmax(0,1fr) 42px;gap:10px;align-items:center;margin:12px 0;font-size:14px}.ew273-skill .track{margin:0}.ew273-skill b{text-align:right}.ew273-tip{background:#fff4e1;border-radius:14px;padding:16px;margin:16px 0;color:#725723}.ew273-error{border:1px solid #e0e7df;border-radius:12px;padding:14px;margin:10px 0;background:white}.ew273-error summary{cursor:pointer;font-weight:600;color:#344e40}.ew273-error p{margin:10px 0}.ew273-actions{flex-wrap:wrap}.ew273-actions>button:first-child{flex-basis:100%}.ew273-actions>button{flex:1 1 140px}.ew266 .option{display:flex;align-items:center;gap:12px;text-align:left}@media(max-width:480px){.ew273-skill{grid-template-columns:65px minmax(0,1fr) 34px;gap:7px;font-size:12px}.ew273-stats small{font-size:11px}.ew273-hero{padding:18px}}
 
 .ew261-chapter summary .ew29-number{flex:0 0 62px;display:grid;place-content:center;text-align:center;gap:3px;background:var(--chapter-bg);border-radius:12px;min-height:58px;color:#285c43}.ew29-number small{font-size:9px}.ew29-number b{font-size:22px}.ew29-chapter-title{flex:1;min-width:0;display:grid;gap:4px;text-align:left}.ew29-chapter-title>span{font-size:13px;color:#597166}.ew29-chapter-title small{font-size:11px}.ew261-chapter summary:after{flex:0 0 20px;text-align:center}
+
+/* V2.9.2 pilot: stable lesson navigation */
+body.ew-focus{overflow-anchor:none;overscroll-behavior-y:none} 
+.ew265 .ew263-hero img{flex-shrink:0;animation:none!important}
+.ew265.stage-0 .ew262-phrase{min-height:295px;align-content:center;box-sizing:border-box}
+.ew265.stage-0 .ew262-phrase h2,.ew265.stage-0 .ew262-phrase p{margin:0}
+.ew265.stage-0 .ew262-phrase p{min-height:3em}
+.ew265 button{transform:none!important;transition:background-color .15s,color .15s}
+@media(max-width:600px){.ew265.stage-0 .ew262-phrase{min-height:280px}}
+@media(prefers-reduced-motion:reduce){.ew265 button{transition:none}}
+
+/* Stable in-place lesson updates: no entrance animation on redraw. */
+body.ew-focus .ew265,body.ew-focus .ew265-body,body.ew-focus .ew265-body *{animation:none!important;scroll-behavior:auto!important}
+.ew265.stage-0 .ew262-phrase{display:grid;grid-template-rows:minmax(3em,auto) minmax(1.5em,auto) minmax(2.8em,auto) minmax(4.5em,auto) auto;align-items:center;align-content:center;gap:8px}
+.ew265.stage-0 .ew263-hero img{width:72px;height:72px;object-fit:contain}
