@@ -221,19 +221,21 @@ function ew299Render(f,expected,heard,final){
  for(const [kind,word] of d.items){const span=document.createElement('span');span.className='ew299-'+kind;span.textContent=word;span.title=({ok:'Trùng câu mẫu',different:'Từ khác câu mẫu',extra:'Từ nhận diện thêm',missing:'Từ thiếu so với câu mẫu'})[kind];marks.append(span)}f.append(marks);
  const hint=document.createElement('p');hint.className='muted';hint.textContent='Chữ là kết quả Chrome dự đoán từ âm thanh; khi phát âm chưa rõ Chrome vẫn có thể tự đoán thành câu đúng.';f.append(hint);
 }
-// V2.9.10: recording is authoritative; speech recognition is optional and independent.
+// V2.9.11: iOS audio-first recording; desktop live transcription preserved.
 let ew2910Session=null;
 function ew2910Mime(){
  if(!window.MediaRecorder?.isTypeSupported)return '';
- return ['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].find(x=>MediaRecorder.isTypeSupported(x))||'';
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const choices=ios?['audio/mp4','audio/webm;codecs=opus','audio/webm']:['audio/webm;codecs=opus','audio/webm','audio/mp4'];
+ return choices.find(x=>MediaRecorder.isTypeSupported(x))||'';
 }
 function ew2910Finish(session){
  if(!session||session.stopping)return;
  session.stopping=true;clearTimeout(ewSpeechTimer);
  const btn=$('ew298-main'),status=$('ew266-record-status');
- if(btn&&session.run===ew298Run){btn.disabled=true;btn.textContent='Đang lưu ghi âm…'}
- if(status&&session.run===ew298Run)status.textContent='Đang hoàn tất và lưu bản ghi âm…';
- if(session.rec&&session.rec.state!=='inactive'){
+ if(btn&&session.run===ew298Run){btn.disabled=true;btn.textContent='Đang hoàn tất…'}
+ if(status&&session.run===ew298Run)status.textContent='Đang hoàn tất bản ghi…';
+ if(session.rec?.state!=='inactive'){
   try{session.rec.requestData()}catch{}
   try{session.rec.stop()}catch{session.closeStream()}
  }else session.closeStream();
@@ -246,39 +248,55 @@ async function ew298Speak(){
  if(ew2910Session?.stopping)return;
  ewSpeechCleanup();const run=++ew298Run;f.replaceChildren();
  const expected=s.pool[s.i]?.[1]||'';
- if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent='Cần HTTPS và trình duyệt có hỗ trợ ghi âm. Hãy mở Safari/Chrome phiên bản mới.';return}
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+  status.textContent='Thiết bị cần HTTPS và hỗ trợ ghi âm. Hãy thử Safari hoặc Chrome mới nhất.';return;
+ }
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  let stream=null;
  try{
-  button.disabled=true;status.textContent='Đang xin quyền micro…';
-  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+  button.disabled=true;status.textContent='Đang kết nối micro…';
+  // Mono and no forced echo processing: some iOS devices produce silent files when
+  // speech recognition and browser audio processing compete for the same microphone.
+  stream=await navigator.mediaDevices.getUserMedia({audio:ios?{channelCount:1}:{echoCancellation:true,noiseSuppression:true}});
   if(run!==ew298Run||!button.isConnected){stream.getTracks().forEach(t=>t.stop());return}
-  const mime=ew2910Mime(),rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream),chunks=[];
-  let closed=false;
+  const mime=ew2910Mime();
+  const rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+  const chunks=[];let closed=false;
   const session={run,rec,recognition:null,stopping:false,closeStream(){if(closed)return;closed=true;stream.getTracks().forEach(t=>t.stop())}};
   ew2910Session=session;ewSpeechRecorder=rec;
-  rec.ondataavailable=e=>{if(e.data&&e.data.size>0)chunks.push(e.data)};
-  rec.onerror=()=>{if(session.run===ew298Run&&status.isConnected)status.textContent='Thiết bị báo lỗi ghi âm. Hãy thử lại hoặc kiểm tra quyền micro.';ew2910Finish(session)};
+  rec.ondataavailable=e=>{if(e.data?.size>0)chunks.push(e.data)};
+  rec.onerror=()=>{if(run===ew298Run&&status.isConnected)status.textContent='Lỗi thu âm trên thiết bị. Hãy thử lại.';ew2910Finish(session)};
+  stream.getAudioTracks().forEach(t=>t.addEventListener('ended',()=>{if(!session.stopping)ew2910Finish(session)},{once:true}));
   rec.onstop=()=>{
    clearTimeout(ewSpeechTimer);session.closeStream();
    if(ewSpeechRecorder===rec)ewSpeechRecorder=null;
    if(ew2910Session===session)ew2910Session=null;
-   if(session.run!==ew298Run||!button.isConnected)return;
+   if(run!==ew298Run||!button.isConnected)return;
    button.disabled=false;button.textContent='🎙️ Nói lại';
-   const blob=new Blob(chunks,{type:rec.mimeType||mime||'audio/webm'});
-   if(blob.size>0){
-    if(ewSpeechAudioUrl)URL.revokeObjectURL(ewSpeechAudioUrl);
-    ewSpeechAudioUrl=URL.createObjectURL(blob);
-    const player=$('ew266-record-playback');if(player){player.src=ewSpeechAudioUrl;player.hidden=false;player.load()}
-    status.textContent='Đã lưu bản ghi âm trên thiết bị. Bấm phát để nghe lại.';
-   }else status.textContent='Không nhận được dữ liệu ghi âm. Hãy thử lại; nếu vẫn lỗi, kiểm tra quyền micro trong cài đặt trình duyệt.';
+   const blob=new Blob(chunks,{type:rec.mimeType||mime||'audio/mp4'});
+   if(blob.size<1000){
+    status.textContent='Bản ghi không có đủ dữ liệu âm thanh. Hãy thử lại.';
+    return;
+   }
+   if(ewSpeechAudioUrl)URL.revokeObjectURL(ewSpeechAudioUrl);
+   ewSpeechAudioUrl=URL.createObjectURL(blob);
+   const player=$('ew266-record-playback');
+   if(!player){status.textContent='Đã ghi âm nhưng không tìm thấy trình phát.';return}
+   player.hidden=false;player.pause();player.src=ewSpeechAudioUrl;
+   player.onloadedmetadata=()=>{if(run===ew298Run&&status.isConnected)status.textContent='Đã ghi âm. Bấm phát để nghe lại.'};
+   player.onerror=()=>{if(run===ew298Run&&status.isConnected)status.textContent='Thiết bị không phát được định dạng ghi âm này. Hãy thử Safari phiên bản mới.'};
+   player.load();
+   status.textContent='Đã ghi âm. Đang kiểm tra khả năng phát lại…';
   };
-  // Start audio recording first. Recognition failure must never cancel the recording.
-  rec.start(1000);
-  button.disabled=false;button.textContent='■ Dừng nói';status.textContent='Đang ghi âm (tối đa 20 giây). Nhận diện chữ là chức năng bổ sung.';
-  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!R){f.textContent='Trình duyệt chưa hỗ trợ phụ đề trực tiếp. Bạn vẫn có thể ghi âm và nghe lại.'}
-  else{
-   try{
+  rec.start(ios?undefined:1000);
+  button.disabled=false;button.textContent='■ Dừng nói';
+  status.textContent=ios?'Đang ghi âm. Trên iPhone ưu tiên thu tiếng ổn định; bấm Dừng nói để nghe lại.':'Đang ghi âm và nhận diện tiếng Anh (tối đa 20 giây).';
+  if(ios){
+   f.textContent='Chế độ iPhone: ưu tiên ghi âm và nghe lại; tạm tắt phụ đề trực tiếp để tránh xung đột micro.';
+  }else{
+   const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!R)f.textContent='Trình duyệt chưa hỗ trợ phụ đề trực tiếp; ghi âm vẫn hoạt động.';
+   else try{
     const r=new R();session.recognition=r;ew299Recognition=r;
     r.lang='en-US';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
     let last='';
@@ -289,24 +307,24 @@ async function ew298Speak(){
      last=[...finals,...interims].join(' ').trim();ew299Render(f,expected,last,false);
     };
     r.onerror=e=>{
-     if(run!==ew298Run||!f.isConnected)return;
-     // 'aborted' is expected if user stops or the browser interrupts recognition.
-     if(session.stopping)return;
-     const note=document.createElement('p');note.className='muted';note.textContent='Phụ đề trực tiếp tạm ngừng ('+e.error+'). Ghi âm vẫn tiếp tục; bạn có thể nghe lại sau.';f.append(note);
+     if(run!==ew298Run||!f.isConnected||session.stopping)return;
+     const note=document.createElement('p');note.className='muted';
+     note.textContent='Nhận diện tạm ngừng ('+e.error+'). Ghi âm vẫn tiếp tục.';f.append(note);
     };
     r.onend=()=>{
      if(run!==ew298Run)return;
      if(ew299Recognition===r)ew299Recognition=null;
      if(last)ew299Render(f,expected,last,true);
-     else if(!f.textContent.trim())f.textContent='Chưa có kết quả nhận diện. Bản ghi âm vẫn hoạt động độc lập.';
+     else if(!f.textContent.trim())f.textContent='Không có kết quả nhận diện. Bạn vẫn có thể nghe lại.';
     };
     r.start();ew299Render(f,expected,'',false);
-   }catch(e){f.textContent='Không thể bật phụ đề trực tiếp trên thiết bị này. Ghi âm vẫn tiếp tục.'}
+   }catch(e){f.textContent='Không bật được nhận diện trực tiếp; ghi âm vẫn tiếp tục.'}
   }
   ewSpeechTimer=setTimeout(()=>{if(run===ew298Run)ew2910Finish(session)},20000);
  }catch(e){
   stream?.getTracks().forEach(t=>t.stop());
-  if(run===ew298Run){button.disabled=false;button.textContent='🎙️ Thử ghi âm lại';status.textContent=e.name==='NotAllowedError'?'Micro bị từ chối. Hãy bật quyền micro cho trang web.':e.name==='NotFoundError'?'Không tìm thấy micro trên thiết bị.':'Không thể bắt đầu ghi âm: '+e.name}
+  if(run===ew298Run){button.disabled=false;button.textContent='🎙️ Thử ghi âm lại';
+   status.textContent=e.name==='NotAllowedError'?'Micro bị từ chối. Hãy kiểm tra quyền micro.':e.name==='NotFoundError'?'Không tìm thấy micro.':'Không thể ghi âm: '+e.name}
  }
 }
 function ew266Draw(){const s=ew266Session;if(!s||s.p!==page)return;document.body.classList.add('ew-focus');const t=ew266Type(s.p),q=s.pool[s.i],a=s.answers[s.i];let body='';if(!q){const n=s.answers.filter(x=>x.ok).length;body=`<div class="ew262-phrase"><h2>Hoàn thành lượt luyện!</h2><h1>${s.p==='speak'?s.answers.length+'/'+s.pool.length:Math.round(n/s.pool.length*100)+'%'}</h1><p>${s.p==='speak'?'Số câu đã tự luyện (không phải điểm phát âm)':n+'/'+s.pool.length+' câu đúng'}</p></div>${s.pool.map((x,i)=>s.answers[i]?.ok===false?`<div class="ew262-note"><b>${esc(x[1])}</b><p>${esc(x[4])}</p><p>Đáp án: ${esc(Array.isArray(x[2])?x[2][x[3]]:x[2])}</p></div>`:'').join('')}<button onclick="ew266Start('${s.p}',${s.id})">Luyện lại</button>`;}else{body=s.p==='speak'?`<h2>${esc(q[1])}</h2>`:ew272Prompt(q);if(s.p==='speak'){body+=`<p>${esc(q[4])}</p><div class="actions">${ew263Sound(q[1])}</div><div class="ew-speech-tools"><button id="ew298-main" onclick="ew298Speak()">🎙️ Bắt đầu nói & ghi âm</button><p class="muted">Ghi âm hoạt động độc lập với phụ đề. Chữ cập nhật khi trình duyệt hỗ trợ nhận diện trực tiếp; nếu nhận diện lỗi, bạn vẫn nghe lại được bản ghi.</p><p id="ew266-voice" role="status" aria-live="polite"></p><p id="ew266-record-status" role="status">Chưa bắt đầu.</p><audio id="ew266-record-playback" controls hidden></audio></div>${a?'':'<button class="secondary" onclick="ew266Submit(\'self\')">Tôi đã tự luyện đọc</button>'}`;}else{if(Array.isArray(q[2]))body+=q[2].map((v,i)=>`<button class="option ${a&&i===q[3]?'right':a&&a.v===i?'wrong':''}" ${a?'disabled':''} onclick="ew266Submit(${i})"><span class="ew272-letter">${String.fromCharCode(65+i)}</span><span>${esc(v)}</span></button>`).join('');else body+=`<input id="ew266-input" aria-label="Câu trả lời" placeholder="Nhập tiếng Anh" value="${esc(a?.v||'')}" ${a?'disabled':''}>${a?'':'<button onclick="if($(\'ew266-input\').value.trim())ew266Submit($(\'ew266-input\').value)">Kiểm tra</button>'}`;if(a)body+=`<div class="ew263-feedback ${a.ok?'ok':'bad'}" role="status"><b>${a.ok?'Chính xác!':'Chưa chính xác'}</b><p>${esc(q[4])}</p><p>Đáp án: ${esc(Array.isArray(q[2])?q[2][q[3]]:q[2])}</p></div>`;}if(a)body+='<button onclick="ew266Next()">Tiếp tục →</button>';}
