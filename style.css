@@ -125,3 +125,8 @@ body.ew-focus .ew265,body.ew-focus .ew265-body,body.ew-focus .ew265-body *{anima
 .ew299-diff{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
 .ew299-diff span{padding:5px 9px;border-radius:8px;font-weight:650}
 .ew299-ok{background:#dcfce7;color:#166534}.ew299-different{background:#fee2e2;color:#991b1b}.ew299-extra{background:#fef3c7;color:#92400e}.ew299-missing{background:#f1f5f9;color:#64748b;text-decoration:line-through}
+
+/* V2.9.12: microphone input level indicator */
+.ew2912-meter{display:flex;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:7px 8px;background:#e6f4ed;border:1px solid #cce4d7;border-radius:14px;margin:12px 0 4px;overflow:hidden}
+.ew2912-bar{display:block;width:5px;min-width:3px;height:5px;background:#258466;border-radius:9px;transition:height .08s ease;flex-shrink:0}
+@media(max-width:400px){.ew2912-meter{gap:2px}.ew2912-bar{width:4px}}
