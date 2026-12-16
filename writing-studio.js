@@ -35,7 +35,7 @@ function patterns(input){const out=[];const s=' '+clean(input).toLowerCase().rep
  return [...new Set(out)];
 }
 function prompts(id){
- const l=window.ewPilotLessons?.[id];if(!l)return [];
+ const l=ewPilotLessons?.[id];if(!l)return [];
  const found=[];const add=(en,vi)=>{en=clean(en);vi=clean(vi);if(en&&vi&&/[a-z]/i.test(en)&&!found.some(x=>x.en===en))found.push({en,vi})};
  // Nội dung giáo trình trên Supabase có thể nằm ở phrases, notes hoặc tasks.
  for(const p of (Array.isArray(l.phrases)?l.phrases:[])){
@@ -49,13 +49,13 @@ function prompts(id){
  }
  return found.slice(0,8);
 }
-function draw(){if(!session||page!=='writing')return;const l=window.ewPilotLessons[session.id];const p=session.list[session.index];const h=history();
- const title=`<div class="section-banner"><small>ENGLISH WORLD · V2.9.16.1</small><h1>✍️ Luyện viết thông minh</h1><p>Viết câu tiếng Anh và xem góp ý bằng tiếng Việt.</p></div><button class="secondary" onclick="ewWritingBack()">← Chọn chủ đề</button>`;
+function draw(){if(!session||page!=='writing')return;const l=ewPilotLessons[session.id]||{title:"Bài luyện viết",vi:""};const p=session.list[session.index];const h=history();
+ const title=`<div class="section-banner"><small>ENGLISH WORLD · V2.9.16.2</small><h1>✍️ Luyện viết thông minh</h1><p>Viết câu tiếng Anh và xem góp ý bằng tiếng Việt.</p></div><button class="secondary" onclick="ewWritingBack()">← Chọn chủ đề</button>`;
  if(!p){app.innerHTML=title+'<section class="card ew-writing-card"><h2>🎉 Hoàn thành lượt luyện!</h2><p>Bạn đã thực hành '+session.list.length+' câu. Kết quả chỉ mang tính tham khảo.</p><button onclick="ewWritingRestart()">Luyện lại</button><button class="secondary" onclick="go(\'library\')">Mở Thư viện cá nhân</button></section>';return}
  const last=session.feedback;
  app.innerHTML=title+`<section class="card ew-writing-card"><div class="ew-writing-meta"><span>${safe(l.title)} · ${safe(l.vi||'')}</span><strong>${session.index+1}/${session.list.length}</strong></div><div class="track"><i style="width:${100*session.index/session.list.length}%"></i></div><p class="muted">${p.en?'Viết câu tiếng Anh tương ứng với ý sau:':'Luyện viết tự do theo chủ đề:'}</p><div class="ew-writing-prompt">${safe(p.vi)}</div><label for="ew-writing-answer">Câu của bạn</label><textarea id="ew-writing-answer" rows="3" maxlength="500" placeholder="Viết tiếng Anh theo cách của bạn…">${safe(session.draft)}</textarea><div class="actions"><button onclick="ewWritingCheck()">Nhận góp ý</button>${p.en?'<button class="secondary" onclick="ewWritingHint()">Xem gợi ý</button>':''}</div><div id="ew-writing-feedback" aria-live="polite">${last||''}</div><div class="actions"><button class="secondary" onclick="ewWritingNext()">Câu tiếp theo →</button></div><p class="muted">Góp ý dựa trên câu mẫu và một số quy tắc thông dụng; chưa phải AI chấm ngữ pháp, không bảo đảm nhận biết mọi cách diễn đạt đúng. Không cộng XP.</p></section><section class="card ew-writing-card"><h3>📝 Viết tự do</h3><p>Thử viết một câu hoặc đoạn văn ngắn của riêng bạn. Chức năng này chỉ kiểm tra vài quy tắc cơ bản.</p><textarea id="ew-writing-free" rows="4" maxlength="1500" placeholder="Today I want to talk about…"></textarea><button onclick="ewWritingFreeCheck()">Xem góp ý cơ bản</button><div id="ew-writing-free-result" aria-live="polite"></div></section><section class="card ew-writing-card"><h3>Lịch sử trên thiết bị này</h3><p class="muted">Tối đa 40 lượt viết, lưu trong trình duyệt theo tài khoản; chưa đồng bộ Supabase.</p>${h.length?h.slice(0,5).map(x=>`<div class="ew-writing-history"><strong>${safe(x.input)}</strong><p class="muted">${safe(x.date)}</p></div>`).join(''):'<p>Chưa có lượt viết nào.</p>'}</section>`;
 }
-window.ew266StartLocal=function(p,id){if(p!=='writing')return oldStart(p,id);if(!ewUser||page!=='writing')return;const list=prompts(id);if(!list.length){const lesson=window.ewPilotLessons?.[id]||{};list.push({en:'',vi:'Hãy tự viết 1–3 câu tiếng Anh về '+clean(lesson.vi||lesson.title||'chủ đề này')+'.'});}session={id,list,index:0,draft:'',feedback:''};draw()};
+window.ew266StartLocal=function(p,id){if(p!=='writing')return oldStart(p,id);if(!ewUser||page!=='writing')return;const list=prompts(id);if(!list.length){const lesson=ewPilotLessons?.[id]||{};list.push({en:'',vi:'Hãy tự viết 1–3 câu tiếng Anh về '+clean(lesson.vi||lesson.title||'chủ đề này')+'.'});}session={id,list,index:0,draft:'',feedback:''};draw()};
 window.ewWritingBack=()=>{session=null;go('writing')};
 window.ewWritingRestart=()=>{if(session){session.index=0;session.draft='';session.feedback='';draw()}};
 window.ewWritingHint=()=>{if(!session)return;session.draft=document.getElementById('ew-writing-answer')?.value||'';session.feedback=`<div class="ew-writing-result"><b>Một cách diễn đạt tham khảo:</b><p>${safe(session.list[session.index].en)}</p><p class="muted">Có thể có nhiều câu đúng khác với ví dụ này.</p></div>`;draw()};
