@@ -194,10 +194,25 @@ window.ewWritingAI=async()=>{
    const fallback=response.status===403?'AI hiện chỉ dành cho tài khoản Admin thử nghiệm.':response.status===429?'Đã hết lượt AI hôm nay. Bạn vẫn có thể dùng góp ý miễn phí.':response.status===401?'Phiên đăng nhập không hợp lệ. Hãy đăng nhập lại.':'AI tạm thời chưa hoạt động. Bạn vẫn có thể dùng góp ý miễn phí.';
    throw new Error(typeof result.error==='string'?result.error:fallback);
   }
-  const meanings={correct:'✅ Đúng ý nghĩa',wrong:'❌ Chưa đúng ý nghĩa',uncertain:'🔎 Chưa xác định rõ ý nghĩa'};
-  const grammars={correct:'✅ Ngữ pháp phù hợp',wrong:'⚠️ Cần sửa ngữ pháp',not_checked:'Chưa chấm ngữ pháp vì chưa xác định câu đúng nghĩa'};
+  const meanings={correct:'Đúng ý nghĩa',wrong:'Chưa đúng ý nghĩa',uncertain:'Chưa xác định rõ ý nghĩa'};
+  const grammars={correct:'Ngữ pháp phù hợp',wrong:'Cần sửa ngữ pháp',not_checked:'Chưa đánh giá ngữ pháp'};
   if(!meanings[result.meaning_status]||!grammars[result.grammar_status]||['meaning_feedback','grammar_feedback','corrected_sentence','reference_answer','full_explanation'].some(k=>typeof result[k]!=='string'))throw new Error('AI trả về dữ liệu chưa đúng định dạng.');
-  const block=`<div class="ew-writing-result"><h3>🤖 Nhận xét từ AI</h3><p><b>Ý nghĩa:</b> ${meanings[result.meaning_status]}</p><p>${safe(result.meaning_feedback)}</p><p><b>Ngữ pháp:</b> ${grammars[result.grammar_status]}</p>${result.grammar_feedback?`<p>${safe(result.grammar_feedback)}</p>`:''}${result.corrected_sentence?`<p><b>Câu gợi ý / sửa:</b> ${safe(result.corrected_sentence)}</p>`:''}<p><b>Đáp án tham khảo:</b> ${safe(result.reference_answer||item.en)}</p><p><b>Giải thích:</b> ${safe(result.full_explanation)}</p><p><b>Câu của bạn:</b> ${safe(input)}</p><p class="muted">AI có thể mắc lỗi; hãy đối chiếu khi cần. Không cộng XP.</p><button class="secondary" onclick="ewWritingRevise()">Sửa và viết lại</button></div>`;
+  const meaningIcon={correct:'✓',wrong:'✕',uncertain:'?'}[result.meaning_status];
+  const grammarIcon={correct:'✓',wrong:'!',not_checked:'—'}[result.grammar_status];
+  const meaningTone=result.meaning_status==='correct'?'ok':result.meaning_status==='wrong'?'error':'neutral';
+  const grammarTone=result.grammar_status==='correct'?'ok':result.grammar_status==='wrong'?'warn':'neutral';
+  const block=`<div class="ew-writing-result ew-ai-result">
+    <div class="ew-ai-heading"><div><span class="ew-ai-eyebrow">ENGLISH WORLD · WRITING STUDIO</span><h3>🤖 Giáo viên AI nhận xét</h3></div><span class="ew-ai-pilot">Admin thử nghiệm</span></div>
+    <div class="ew-ai-status-grid">
+      <section class="ew-ai-status ew-ai-${meaningTone}"><div class="ew-ai-status-top"><span class="ew-ai-status-icon" aria-hidden="true">${meaningIcon}</span><span>Ý nghĩa</span></div><strong>${meanings[result.meaning_status]}</strong></section>
+      <section class="ew-ai-status ew-ai-${grammarTone}"><div class="ew-ai-status-top"><span class="ew-ai-status-icon" aria-hidden="true">${grammarIcon}</span><span>Ngữ pháp</span></div><strong>${grammars[result.grammar_status]}</strong></section>
+    </div>
+    <section class="ew-ai-section"><h4><span aria-hidden="true">💬</span> Đánh giá ý nghĩa</h4><p>${safe(result.meaning_feedback)}</p></section>
+    <section class="ew-ai-section"><h4><span aria-hidden="true">📘</span> Nhận xét ngữ pháp</h4><p>${safe(result.grammar_feedback||(result.grammar_status==='not_checked'?'Chưa đánh giá ngữ pháp của câu bạn viết trong trường hợp này.':'Không có nhận xét bổ sung.'))}</p></section>
+    <section class="ew-ai-section ew-ai-answer-section"><h4><span aria-hidden="true">✍️</span> Câu viết và cách diễn đạt</h4><div class="ew-ai-answer-label">Câu của bạn</div><div class="ew-ai-answer ew-ai-original">${safe(input)}</div>${result.corrected_sentence?`<div class="ew-ai-answer-label">${result.grammar_status==='wrong'?'Câu sửa / gợi ý':'Cách diễn đạt gợi ý'}</div><div class="ew-ai-answer ew-ai-suggested">${safe(result.corrected_sentence)}</div>`:''}<div class="ew-ai-answer-label">Đáp án tham khảo</div><div class="ew-ai-answer">${safe(result.reference_answer||item.en)}</div></section>
+    <section class="ew-ai-section ew-ai-explanation"><h4><span aria-hidden="true">💡</span> Giải thích bài học</h4><p>${safe(result.full_explanation)}</p></section>
+    <div class="ew-ai-footer"><p>AI có thể mắc lỗi; hãy đối chiếu khi cần. Không cộng XP.</p><button class="secondary" onclick="ewWritingRevise()">✏️ Sửa và viết lại</button></div>
+  </div>`;
   session.feedback=block;
   store({input,example:item.en,date:new Date().toLocaleString('vi-VN'),type:'ai'});
   const area=document.getElementById('ew-writing-feedback');if(area)area.innerHTML=block;

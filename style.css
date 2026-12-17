@@ -142,3 +142,30 @@ body.ew-focus .ew265,body.ew-focus .ew265-body,body.ew-focus .ew265-body *{anima
 
 /* V2.9.16 Writing Studio */
 .ew-writing-card{margin-top:16px;max-width:950px}.ew-writing-card textarea{display:block;width:100%;box-sizing:border-box;min-height:110px;margin:12px 0 16px;padding:14px;border:1px solid #b9d0c4;border-radius:12px;font:inherit;resize:vertical;background:#fff;color:#1e4337}.ew-writing-card label{display:block;margin-top:18px;font-weight:650}.ew-writing-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#326d59}.ew-writing-prompt{font-size:clamp(1.2rem,2.8vw,1.7rem);font-weight:700;padding:22px;border-radius:14px;background:#edf7f1;color:#234c3e;margin:12px 0 20px}.ew-writing-result{padding:18px;margin:16px 0;border:1px solid #bcd7c9;background:#f1faf5;border-radius:14px;overflow-wrap:anywhere}.ew-writing-result ul{padding-left:22px}.ew-writing-history{border-top:1px solid #e0e9e2;padding:12px 0;overflow-wrap:anywhere}@media(max-width:640px){.ew-writing-card{padding:16px}.ew-writing-card .actions{display:flex;flex-wrap:wrap}.ew-writing-card .actions button{flex:1;min-width:130px}}
+
+
+/* V2.9.16.5 — Structured AI feedback. Does not alter grading logic. */
+.ew-ai-result{padding:22px;background:#f7fbf8;border-color:#c9e0d4;color:#234338}
+.ew-ai-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.ew-ai-heading h3{margin:4px 0 0;font-size:1.22rem;color:#204b3c}
+.ew-ai-eyebrow{font-size:10px;letter-spacing:.11em;font-weight:750;color:#668979}
+.ew-ai-pilot{font-size:11px;font-weight:650;background:#e6f1e9;border:1px solid #cde1d3;color:#426b58;border-radius:30px;padding:6px 11px}
+.ew-ai-status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.ew-ai-status{border:1px solid #d9e5dd;background:white;border-radius:13px;padding:15px;min-width:0}
+.ew-ai-status-top{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#506c5d;margin-bottom:9px}
+.ew-ai-status-icon{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;background:#e5ede8}
+.ew-ai-status strong{font-size:15px;line-height:1.4;display:block}
+.ew-ai-ok{background:#effaf2;border-color:#bfe3ca;color:#1f7146}.ew-ai-ok .ew-ai-status-icon{background:#ccefd8;color:#1c7544}
+.ew-ai-error{background:#fff2f1;border-color:#f1d0ca;color:#a43c36}.ew-ai-error .ew-ai-status-icon{background:#f9d9d5;color:#a43c36}
+.ew-ai-warn{background:#fff8eb;border-color:#eedcb9;color:#986515}.ew-ai-warn .ew-ai-status-icon{background:#f7e7c5;color:#946313}
+.ew-ai-neutral{background:#f3f5f5;border-color:#dce3e0;color:#526861}
+.ew-ai-section{background:#fff;border:1px solid #e1ebe5;border-radius:13px;padding:17px 19px;margin:12px 0}
+.ew-ai-section h4{font-size:15px;margin:0 0 10px;color:#234b3d;display:flex;align-items:center;gap:8px}
+.ew-ai-section p{margin:0;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}
+.ew-ai-answer-label{font-size:12px;font-weight:700;color:#607b6b;margin:12px 0 6px}
+.ew-ai-answer{background:#f6faf7;border:1px solid #e3eee7;border-radius:9px;padding:11px 13px;white-space:pre-line;overflow-wrap:anywhere;line-height:1.6}
+.ew-ai-original{background:#f7f7f4}.ew-ai-suggested{background:#edf8f1;border-color:#d3e9db;color:#246143}
+.ew-ai-explanation{background:#f0f7f2;border-color:#d4e7d9}
+.ew-ai-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px}
+.ew-ai-footer p{font-size:12px;color:#687e70;margin:0;line-height:1.5}
+@media(max-width:640px){.ew-ai-result{padding:14px}.ew-ai-status-grid{grid-template-columns:1fr;gap:9px}.ew-ai-section{padding:14px}.ew-ai-footer button{width:100%}}
