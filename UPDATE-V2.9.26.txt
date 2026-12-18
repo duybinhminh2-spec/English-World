@@ -1,0 +1,5 @@
+V2.9.26 – Writing curriculum A1/A2 chapters 7, 11, 12
+30 topics; 240 prompts (8 per topic).
+Lesson IDs: A1 230–234, 250–259; A2 330–334, 350–359.
+Based on V2.9.25. No intentional changes to Admin, AI, XP, Premium, Supabase.
+Please back up and test the website on a staging environment first.
