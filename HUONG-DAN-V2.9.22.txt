@@ -1,0 +1,9 @@
+ENGLISH WORLD V2.9.22 – BIG CURRICULUM UPDATE
+
+Nền: V2.9.21.
+Bổ sung 20 chủ đề Luyện viết A1/A2, mỗi chủ đề 8 câu song ngữ (160 câu mới), ID 200–209 và 300–309.
+Giữ nguyên toàn bộ nội dung đã có trong writing-curriculum.js, không ghi đè bài cũ.
+Để kiểm tra: Luyện tập > Luyện viết > chọn A1 hoặc A2 > Chương 1 và 2.
+Không thay đổi Supabase, XP, Premium hoặc logic Admin.
+Lưu ý: Bản này mở rộng Luyện viết, không phải hoàn thiện toàn bộ 150 bài học; chưa kiểm thử trực tiếp hosting.
+Sao lưu website cũ trước khi thay thế, tải toàn bộ file trong ZIP lên hosting.

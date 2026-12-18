@@ -1,0 +1,33 @@
+{
+  "version": "2.9.22",
+  "new_topics": 20,
+  "new_prompts": 160,
+  "ids": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309
+  ],
+  "scope": "Writing practice A1/A2; existing lessons preserved",
+  "limitations": [
+    "No Supabase publication",
+    "No browser end-to-end testing",
+    "Not all 150 topics completed"
+  ]
+}
