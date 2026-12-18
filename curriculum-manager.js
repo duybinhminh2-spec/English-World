@@ -8,7 +8,7 @@ async function rpc(action,c=null,v=record?.version,r=record?.revision){if(page!=
 function field(parent,label,value,change,multi=false){const l=E('label',label),n=E(multi?'textarea':'input');n.value=value??'';if(multi)n.rows=2;n.oninput=()=>{change(n.value);dirty=true;status.textContent='● Có thay đổi chưa lưu';};l.append(n);parent.append(l);return n}
 function moveItem(items,from,to){if(to<0||to>=items.length)return false;[items[from],items[to]]=[items[to],items[from]];opened.clear();return true}
 function validateLesson(c){if(!c||!Array.isArray(c.phrases)||!Array.isArray(c.notes)||!Array.isArray(c.tasks))throw Error('Dữ liệu bài học không hợp lệ');if(!String(c.title||'').trim()||!String(c.vi||'').trim())throw Error('Vui lòng nhập tên bài học');for(let i=0;i<c.tasks.length;i++){const q=c.tasks[i];if(!Array.isArray(q)||!String(q[1]||'').trim())throw Error('Câu hỏi '+(i+1)+' chưa có đề bài');if(Array.isArray(q[2])){if(q[2].length<2||q[2].some(x=>!String(x||'').trim()))throw Error('Câu hỏi '+(i+1)+' cần ít nhất 2 lựa chọn không để trống');if(!Number.isInteger(Number(q[3]))||Number(q[3])<0||Number(q[3])>=q[2].length)throw Error('Câu hỏi '+(i+1)+' chưa chọn đáp án hợp lệ')}else if(!String(q[2]||'').trim())throw Error('Câu hỏi '+(i+1)+' chưa có câu trả lời mẫu')}}
-function draw(){root.replaceChildren();const wrap=E('div');wrap.className='cm-wrap';root.append(wrap);wrap.append(E('small','ENGLISH WORLD · V2.9.32'),E('h1','Quản lý giáo trình'),B('← Quản trị học viên',()=>{if(!dirty||confirm('Bỏ thay đổi chưa lưu?')){session++;ewAdminLoad()}}),E('p','Giáo trình chính thức · 150 bài / 30 chương / 3 cấp độ'));
+function draw(){root.replaceChildren();const wrap=E('div');wrap.className='cm-wrap';root.append(wrap);wrap.append(E('small','ENGLISH WORLD · V2.9.33'),E('h1','Quản lý giáo trình'),B('← Quản trị học viên',()=>{if(!dirty||confirm('Bỏ thay đổi chưa lưu?')){session++;ewAdminLoad()}}),E('p','Giáo trình chính thức · 150 bài / 30 chương / 3 cấp độ'));
 const filter=E('input');filter.placeholder='Tìm tên bài học';const select=E('select');const fill=()=>{select.replaceChildren();for(const [level,chapters] of [['Pre-A1',ew27Chapters],['A1',ew28Chapters],['A2',ew29Chapters]])for(const [i,chapter] of chapters.entries()){const group=E('optgroup');group.label=level+' · Chương '+(i+1);for(const k of chapter){const l=ewPilotLessons[k];const title=`${k} · ${l.title} – ${l.vi}`;if(!title.toLowerCase().includes(filter.value.toLowerCase())&&k!==id)continue;const o=E('option',title);o.value=k;group.append(o)}if(group.children.length)select.append(group)}select.value=id};fill();filter.oninput=fill;select.onchange=()=>{if(dirty&&!confirm('Bỏ thay đổi chưa lưu?')){select.value=id;return}load(Number(select.value))};const side=E("div");side.className="cm-side";side.append(E("h3","Danh sách bài học"),filter,select,status);wrap.append(side);if(!content)return;
 const editor=E('div');editor.className='cm-editor';wrap.append(editor);editor.append(E('h2',content.title+' · '+content.vi),E('p',`Phiên bản ${record.version} · ${record.draft?'Có bản nháp':'Chưa có bản nháp'}`));const tabs=E('div');tabs.className='cm-tabs cm-stage-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Các phần của bài học');['Học','Hiểu','Luyện tập','Vận dụng','Ôn tập','Thông tin'].forEach((t,i)=>{let count=i===0?content.phrases.length:i===5?null:content.tasks.filter(q=>stage(q)===i).length+(i===1?content.notes.length:0);let b=B(t+(count===null?'':' · '+count),()=>{phase=i;draw()});b.className=i===phase?'cm-active':'secondary';b.setAttribute('aria-pressed',String(i===phase));tabs.append(b)});editor.append(tabs);const body=E('div');editor.append(body);
 function redraw(){dirty=true;draw();status.textContent='Có thay đổi chưa lưu'}
@@ -16,82 +16,7 @@ if(phase===5){for(const k of ['title','vi','scene','goal'])field(body,k,content[
 if(phase===0||phase===1){const key=phase===0?'phrases':'notes',labels=phase===0?['Tiếng Anh','IPA','Tiếng Việt','Ghi chú']:['Tiêu đề','Giải thích','Ví dụ','Dịch'];body.append(E('h3',phase===0?'Từ vựng và mẫu câu':'Giải thích kiến thức'));content[key].forEach((r,i)=>{const card=E('article');labels.forEach((l,j)=>field(card,l,r[j],v=>r[j]=v,true));const tools=E('div');tools.className='cm-item-tools';tools.append(B('↑ Lên',()=>{if(moveItem(content[key],i,i-1))redraw()}),B('↓ Xuống',()=>{if(moveItem(content[key],i,i+1))redraw()}),B('Nhân bản',()=>{content[key].splice(i+1,0,clone(r));redraw()}));card.append(tools);card.append(B('Xóa mục',()=>{if(confirm('Xóa mục này?')){content[key].splice(i,1);opened.clear();redraw()}}));body.append(fold(card,key+i,`${i+1}. ${r[0]||'Mục mới'}`))});body.append(B('+ Thêm mục',()=>{opened.add(key+content[key].length);content[key].push(['','','','']);redraw()}))}
 if(phase>0&&phase<5){body.append(E('h3','Câu hỏi · '+content.tasks.filter(q=>stage(q)===phase).length));content.tasks.forEach((q,i)=>{if(stage(q)!==phase)return;const card=E('article');card.append(E('strong',q[0]));if(phase===2){const s=E('select');for(const k of ['Nghe','Đọc','Viết','Sắp xếp']){const o=E('option',k);s.append(o)}s.value=q[0];s.onchange=()=>{q[0]=s.value;redraw()};card.append(s)}field(card,'Đề bài',q[1],v=>q[1]=v,true);const choice=Array.isArray(q[2]);card.append(B(choice?'Đổi sang nhập câu':'Đổi sang trắc nghiệm',()=>{q[2]=choice?'':['',''];q[3]=0;redraw()}));if(choice){q[2].forEach((a,j)=>field(card,'Lựa chọn '+(j+1),a,v=>q[2][j]=v));const correct=E('select');q[2].forEach((_,j)=>{const o=E('option','Đáp án '+(j+1));o.value=j;correct.append(o)});correct.value=q[3];correct.onchange=()=>{q[3]=Number(correct.value);dirty=true};card.append(correct,B('+ Lựa chọn',()=>{q[2].push('');redraw()}),B('Bớt lựa chọn cuối',()=>{if(q[2].length>2){q[2].pop();q[3]=Math.min(q[3],q[2].length-1);redraw()}}))}else field(card,'Câu trả lời mẫu',q[2],v=>q[2]=v,true);field(card,'Giải thích',q[4],v=>q[4]=v,true);field(card,'Ngữ cảnh / nội dung nghe (tùy chọn)',q[5],v=>q[5]=v,true);const tools=E('div');tools.className='cm-item-tools';tools.append(B('↑ Lên',()=>{const j=content.tasks.slice(0,i).map((x,k)=>stage(x)===phase?k:-1).filter(k=>k>=0).pop();if(j!==undefined){[content.tasks[i],content.tasks[j]]=[content.tasks[j],content.tasks[i]];opened.clear();redraw()}}),B('↓ Xuống',()=>{const j=content.tasks.findIndex((x,k)=>k>i&&stage(x)===phase);if(j>=0){[content.tasks[i],content.tasks[j]]=[content.tasks[j],content.tasks[i]];opened.clear();redraw()}}),B('Nhân bản',()=>{content.tasks.splice(i+1,0,clone(q));redraw()}));card.append(tools);card.append(B('Xóa câu',()=>{if(confirm('Xóa câu hỏi này?')){content.tasks.splice(i,1);opened.clear();redraw()}}));body.append(fold(card,'q'+i,`${content.tasks.slice(0,i+1).filter(x=>stage(x)===phase).length}. ${q[1]||'Câu hỏi mới'}`))});body.append(B('+ Thêm câu hỏi',()=>{opened.add('q'+content.tasks.length);const pos=content.tasks.findIndex(q=>stage(q)>phase);const at=pos<0?content.tasks.length:pos;opened.clear();opened.add('q'+at);content.tasks.splice(at,0,[['','Hiểu','Đọc','Hội thoại','Ôn tập'][phase],'',['',''],0,'']);redraw()}))}
 
-// V2.9.20: Optional local editorial package, never writes or publishes automatically.
-if(window.ewPreA1Prepared?.[String(id)]){
-  const importPanel=E('section');importPanel.className='cm-import-panel';
-  importPanel.append(E('h3','📚 Bộ giáo trình Pre-A1 · V2.9.20'),E('p','Nội dung biên tập có sẵn trong website. Chỉ nạp vào trình soạn thảo; KHÔNG tự ghi Supabase. Hãy kiểm tra kỹ trước khi lưu nháp và xuất bản.'),E('small','Lưu ý: một số phiên âm IPA còn thiếu và nội dung chưa qua kiểm định học thuật toàn diện.'));
-  importPanel.append(B('Nạp nội dung biên tập cho bài này',()=>{
-    if(dirty&&!confirm('Bỏ các thay đổi chưa lưu hiện tại?'))return;
-    if(!confirm('Nạp nội dung V2.9.20 cho bài '+id+' vào trình biên tập? Bài đang xuất bản sẽ không bị thay đổi cho tới khi bạn lưu và xuất bản.'))return;
-    content=clone(window.ewPreA1Prepared[String(id)]);dirty=true;phase=0;draw();status.textContent='● Đã nạp nội dung mới — chưa lưu Supabase';
-  }));
-  editor.append(importPanel);
-}
-// V2.9.29: Claude Pre-A1 editorial source; explicitly opt-in, draft only.
-if(window.ewClaudePreA1?.[String(id)]){
- const pack=window.ewClaudePreA1[String(id)];
- const p=E('section');p.className='cm-import-panel';
- p.append(E('h3','📘 Giáo trình Claude · Pre-A1 · V2.9.29'),
- E('p',`Nguồn tham khảo: ${pack.phrases.length} mẫu câu, ${pack.notes.length} ghi chú, ${pack.tasks.length} câu hỏi. Không tự lưu hay xuất bản.`));
- const summary=E('p','Phân bổ: '+['Hiểu','Nghe','Đọc','Sắp xếp','Viết','Hội thoại','Ôn tập'].map(t=>t+' '+pack.tasks.filter(q=>q[0]===t).length).join(' · '));p.append(summary);
- p.append(B('So sánh với bài hiện tại',()=>{
-  const modal=E('dialog');modal.className='cm-preview';
-  modal.append(E('h2','Đối chiếu bài '+id),E('p','Hiện tại: '+content.phrases.length+' mẫu câu, '+content.notes.length+' ghi chú, '+content.tasks.length+' câu hỏi.'),
-   E('p','Claude: '+pack.phrases.length+' mẫu câu, '+pack.notes.length+' ghi chú, '+pack.tasks.length+' câu hỏi.'));
-  const compare=E('div');for(const type of ['Hiểu','Nghe','Đọc','Sắp xếp','Viết','Hội thoại','Ôn tập'])compare.append(E('p',type+': hiện tại '+content.tasks.filter(q=>q[0]===type).length+' · Claude '+pack.tasks.filter(q=>q[0]===type).length));modal.append(compare);
-  modal.append(B('Đóng',()=>modal.close()));document.body.append(modal);modal.onclose=()=>modal.remove();modal.showModal();
- }));
- p.append(B('Nạp nội dung Claude vào bản nháp (chưa lưu)',()=>{
-  if(dirty&&!confirm('Bỏ thay đổi chưa lưu trong trình biên tập?'))return;
-  if(!confirm('Thay nội dung đang biên tập bằng bản Claude cho bài '+id+'? Không tự lưu hoặc xuất bản; hãy kiểm tra trước khi lưu nháp.'))return;
-  const candidate=clone(pack);validateLesson(candidate);content=candidate;dirty=true;phase=0;draw();status.textContent='● Đã nạp bản Claude — CHƯA lưu Supabase';
- }));
- editor.append(p);
-}
-// V2.9.31: non-destructive editorial merge; current Supabase lesson remains the base.
-if(window.ew2930MergedPreA1?.[String(id)]){
- const source=window.ew2930MergedPreA1[String(id)];
- const panel=E('section');panel.className='cm-import-panel';
- panel.append(E('h3','📗 V2.9.32 · Kết hợp và biên tập chất lượng'),
- E('p','Giữ toàn bộ câu hỏi hiện có; bổ sung tối đa 6 câu Vận dụng. Bài 100 có 5 tình huống mới đã biên tập kỹ đáp án và giải thích. Không tự lưu hoặc xuất bản.'));
- const normalize=x=>String(x||'').toLowerCase().normalize('NFKC').replace(/[\s\p{P}]+/gu,' ').trim();
- const merge=(base,addition)=>{
-  const result=clone(base);
-  const addUnique=(key,makeKey)=>{
-   const seen=new Set(result[key].map(makeKey));
-   for(const item of addition[key]||[]){const sig=makeKey(item);if(sig&&!seen.has(sig)){result[key].push(clone(item));seen.add(sig)}}
-  };
-  addUnique('phrases',r=>normalize(r[0]));
-  addUnique('notes',r=>normalize(r[0]));
-  // Keep the original questions, their answers, and the five-stage grouping.
-  const existing=new Set(result.tasks.map(q=>normalize(q[0])+'|'+normalize(q[1])));
-  const appCount=()=>result.tasks.filter(q=>stage(q)===3).length;
-  for(const q of addition.tasks||[]){
-   const sig=normalize(q[0])+'|'+normalize(q[1]);
-   if(existing.has(sig))continue;
-   if(stage(q)===3&&appCount()>=6)continue;
-   if(stage(q)!==3)continue; // avoid padding other stages with template questions
-   result.tasks.push(clone(q));existing.add(sig);
-  }
-  const order={1:1,2:2,3:3,4:4};
-  result.tasks=result.tasks.map((q,i)=>({q,i})).sort((a,b)=>(order[stage(a.q)]||5)-(order[stage(b.q)]||5)||a.i-b.i).map(x=>x.q);
-  return result;
- };
- const candidate=merge(content,source);
- const byStage=c=>[0,1,2,3,4].slice(1).map(n=>c.tasks.filter(q=>stage(q)===n).length);
- panel.append(E('p','Hiện tại: '+byStage(content).join(' / ')+' (Hiểu / Luyện tập / Vận dụng / Ôn tập)'));
- panel.append(E('p','Bản đề xuất: '+byStage(candidate).join(' / ')+' (Hiểu / Luyện tập / Vận dụng / Ôn tập)'));
- panel.append(B('Nạp bản mới, giữ nội dung hiện tại (chưa lưu)',()=>{
-  if(dirty&&!confirm('Bạn có thay đổi chưa lưu. Có tiếp tục nạp bản kết hợp?'))return;
-  if(!confirm('Nạp bản kết hợp dựa trên bài đang mở? Không tự ghi Supabase.'))return;
-  try{validateLesson(candidate)}catch(e){toast('Cần kiểm tra dữ liệu: '+e.message);return}
-  content=clone(candidate);dirty=true;phase=3;draw();status.textContent='● Bản kết hợp V2.9.32 chưa lưu. Kiểm tra trước khi lưu nháp.';
- }));editor.append(panel);
-}
-if(window.ew2930Outline?.[String(id)]){
- const o=window.ew2930Outline[String(id)],p=E('section');p.className='cm-import-panel';
- p.append(E('h3','📖 Đề cương tham khảo '+(id<300?'A1':'A2')),E('p',o.title+' · '+o.vi),E('p',o.focus),E('small','Chưa có nội dung A1/A2 mới được kiểm định; bài học hiện tại không bị thay đổi.'));editor.append(p);
-}
+// V2.9.33: legacy manual import panels removed. Curriculum is managed through Supabase.
 const actions=E('div');actions.className='cm-tabs cm-actions';editor.append(actions);actions.append(B('Xem trước nội dung',()=>{
  const d=E('dialog');d.className='cm-preview cm-preview-lesson';
  const head=E('div');head.className='cm-preview-head';head.append(E('small','ENGLISH WORLD · XEM TRƯỚC BẢN BIÊN TẬP'),E('h2',content.title+' – '+content.vi),E('p',content.goal||''));
