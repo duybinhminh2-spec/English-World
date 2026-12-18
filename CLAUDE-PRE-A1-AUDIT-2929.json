@@ -1,0 +1,19 @@
+{
+  "version": "2.9.29",
+  "scope": "Pre-A1 Claude editorial integration",
+  "lessons": 30,
+  "phrases": 262,
+  "notes": 60,
+  "tasks": 510,
+  "task_types": {
+    "Hiểu": 90,
+    "Nghe": 60,
+    "Đọc": 90,
+    "Sắp xếp": 30,
+    "Viết": 60,
+    "Hội thoại": 60,
+    "Ôn tập": 120
+  },
+  "validation_issues": [],
+  "warning": "No automatic publication. Learner curriculum remains Supabase-based. Existing Pre-A1/A1 pilot supplements remain."
+}

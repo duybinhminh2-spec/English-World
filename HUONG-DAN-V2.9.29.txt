@@ -1,0 +1,6 @@
+ENGLISH WORLD V2.9.29 — KET HOP GIAO TRINH CLAUDE
+
+Admin > Quan ly giao trinh > chon bai Pre-A1 (100–129) > So sanh voi bai hien tai > Nap noi dung Claude vao ban nhap.
+Khong tu dong ghi Supabase. Muon ap dung: kiem tra noi dung > Luu ban nhap > Xuat ban. Hay sao luu truoc khi xuat ban.
+File Claude moi bai co 17 cau, chi 2 cau Hoi thoai; can bien tap them. Ban nay khong tu dong hop nhat noi dung hay thay the bai hoc dang xuat ban.
+Pre-A1/A1 pilot client-side cua V2.9.28 van duoc giu nguyen. Vi client-side bo sung cau hoi khac Supabase, ket qua cham diem server co the khong khop; chi thu tren ban test.

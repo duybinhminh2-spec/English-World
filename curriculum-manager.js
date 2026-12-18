@@ -27,6 +27,27 @@ if(window.ewPreA1Prepared?.[String(id)]){
   }));
   editor.append(importPanel);
 }
+// V2.9.29: Claude Pre-A1 editorial source; explicitly opt-in, draft only.
+if(window.ewClaudePreA1?.[String(id)]){
+ const pack=window.ewClaudePreA1[String(id)];
+ const p=E('section');p.className='cm-import-panel';
+ p.append(E('h3','📘 Giáo trình Claude · Pre-A1 · V2.9.29'),
+ E('p',`Nguồn tham khảo: ${pack.phrases.length} mẫu câu, ${pack.notes.length} ghi chú, ${pack.tasks.length} câu hỏi. Không tự lưu hay xuất bản.`));
+ const summary=E('p','Phân bổ: '+['Hiểu','Nghe','Đọc','Sắp xếp','Viết','Hội thoại','Ôn tập'].map(t=>t+' '+pack.tasks.filter(q=>q[0]===t).length).join(' · '));p.append(summary);
+ p.append(B('So sánh với bài hiện tại',()=>{
+  const modal=E('dialog');modal.className='cm-preview';
+  modal.append(E('h2','Đối chiếu bài '+id),E('p','Hiện tại: '+content.phrases.length+' mẫu câu, '+content.notes.length+' ghi chú, '+content.tasks.length+' câu hỏi.'),
+   E('p','Claude: '+pack.phrases.length+' mẫu câu, '+pack.notes.length+' ghi chú, '+pack.tasks.length+' câu hỏi.'));
+  const compare=E('div');for(const type of ['Hiểu','Nghe','Đọc','Sắp xếp','Viết','Hội thoại','Ôn tập'])compare.append(E('p',type+': hiện tại '+content.tasks.filter(q=>q[0]===type).length+' · Claude '+pack.tasks.filter(q=>q[0]===type).length));modal.append(compare);
+  modal.append(B('Đóng',()=>modal.close()));document.body.append(modal);modal.onclose=()=>modal.remove();modal.showModal();
+ }));
+ p.append(B('Nạp nội dung Claude vào bản nháp (chưa lưu)',()=>{
+  if(dirty&&!confirm('Bỏ thay đổi chưa lưu trong trình biên tập?'))return;
+  if(!confirm('Thay nội dung đang biên tập bằng bản Claude cho bài '+id+'? Không tự lưu hoặc xuất bản; hãy kiểm tra trước khi lưu nháp.'))return;
+  const candidate=clone(pack);validateLesson(candidate);content=candidate;dirty=true;phase=0;draw();status.textContent='● Đã nạp bản Claude — CHƯA lưu Supabase';
+ }));
+ editor.append(p);
+}
 const actions=E('div');actions.className='cm-tabs cm-actions';editor.append(actions);actions.append(B('Xem trước nội dung',()=>{
  const d=E('dialog');d.className='cm-preview cm-preview-lesson';
  const head=E('div');head.className='cm-preview-head';head.append(E('small','ENGLISH WORLD · XEM TRƯỚC BẢN BIÊN TẬP'),E('h2',content.title+' – '+content.vi),E('p',content.goal||''));
