@@ -3,7 +3,12 @@ const root=document.getElementById('ew-admin'), entry=document.getElementById('e
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const btn=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b};
 async function allowed(){if(!ewUser||!ewReady)return false;const {data,error}=await ewClient.rpc('is_admin');return !error&&data===true}
-window.ewAdminCheck=async()=>{try{entry.hidden=!(await allowed())}catch{entry.hidden=true}};
+let previewOwner=null,previewAllowed=false,previewOn=false;
+window.ewAdminPreviewEnabled=()=>Boolean(ewUser&&previewOwner===ewUser.id&&previewAllowed&&previewOn);
+window.ewAdminPreviewSet=async(on)=>{if(!ewUser)return;const verified=await allowed();previewOwner=ewUser.id;previewAllowed=verified;previewOn=Boolean(on&&verified);if(!verified)return;try{sessionStorage.setItem('ew_admin_preview_'+ewUser.id,previewOn?'1':'0')}catch{};if(page==='road'||page==='writing')render()};
+window.ewAdminCheck=async()=>{try{const verified=await allowed();entry.hidden=!verified;previewOwner=ewUser?.id||null;previewAllowed=verified;try{previewOn=verified&&sessionStorage.getItem('ew_admin_preview_'+previewOwner)==='1'}catch{previewOn=false}}catch{entry.hidden=true;previewAllowed=false;previewOn=false}};
+window.ewAdminPreviewControl=()=>window.ewAdminPreviewEnabled?.()||previewAllowed?`<section class="card ew-admin-preview"><strong>🛡 Chế độ kiểm tra Admin</strong><p>Mở bài và chọn câu để kiểm tra, không tự động cộng XP hoặc hoàn thành bài.</p><label><input type="checkbox" ${window.ewAdminPreviewEnabled()?'checked':''} onchange="ewAdminPreviewSet(this.checked)"> Bỏ qua điều kiện mở khóa trong giao diện</label></section>`:'';
+
 entry.onclick=()=>go('admin');
 let generation=0;
 async function all(table,fields,key){let rows=[];for(let offset=0;;offset+=500){const {data,error}=await ewClient.from(table).select(fields).order(key).range(offset,offset+499);if(error)throw error;rows.push(...data);if(data.length<500)return rows}}
