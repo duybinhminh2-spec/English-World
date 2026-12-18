@@ -1,0 +1,9 @@
+English World V2.9.23 — Mở rộng Luyện viết A1/A2
+
+20 chủ đề mới (A1: 210–219; A2: 310–319), mỗi chủ đề 8 câu, tổng 160 câu.
+Giữ nguyên 50 chủ đề đã có từ V2.9.22. Tổng dự kiến: 70/150 chủ đề có bài viết.
+
+Cài đặt: sao lưu website; giải nén và tải toàn bộ nội dung ZIP lên môi trường thử nghiệm.
+Kiểm tra Luyện tập > Luyện viết > A1 chương 3–4 và A2 chương 3–4.
+Không có thay đổi schema Supabase hoặc cơ chế chấm bài.
+Chưa kiểm thử trực tiếp trên hosting; các câu mẫu là đáp án tham khảo, không phải đáp án duy nhất.

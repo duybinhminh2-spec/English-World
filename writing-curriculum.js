@@ -7,3 +7,687 @@ Object.assign(window.ewWritingCurriculum, {"200": [{"vi": "Tôi sống cùng gia
 
 /* V2.9.22: 20 new manually authored A1/A2 bilingual writing lessons (160 prompts). */
 Object.assign(window.ewWritingCurriculum, {"200": [{"vi": "Họ và tên của tôi là Linh Trần.", "en": "My full name is Linh Tran."}, {"vi": "Tôi 24 tuổi.", "en": "I am twenty-four years old."}, {"vi": "Tôi sinh ra ở Đà Nẵng.", "en": "I was born in Da Nang."}, {"vi": "Hiện tôi sống ở Thành phố Hồ Chí Minh.", "en": "I live in Ho Chi Minh City now."}, {"vi": "Tôi là người Việt Nam.", "en": "I am Vietnamese."}, {"vi": "Tiếng mẹ đẻ của tôi là tiếng Việt.", "en": "My first language is Vietnamese."}, {"vi": "Tôi đang học tiếng Anh để phục vụ công việc.", "en": "I am learning English for work."}, {"vi": "Bạn có thể gọi tôi là Linh.", "en": "You can call me Linh."}], "201": [{"vi": "Địa chỉ email của tôi là linh@example.com.", "en": "My email address is linh@example.com."}, {"vi": "Bạn có thể đánh vần họ của bạn được không?", "en": "Could you spell your last name, please?"}, {"vi": "Số điện thoại của tôi có mười chữ số.", "en": "My phone number has ten digits."}, {"vi": "Vui lòng viết địa chỉ của bạn vào đây.", "en": "Please write your address here."}, {"vi": "Tôi không còn sử dụng số này nữa.", "en": "I do not use this number anymore."}, {"vi": "Bạn có thể liên hệ với tôi qua email.", "en": "You can contact me by email."}, {"vi": "Đây có phải địa chỉ chính xác của bạn không?", "en": "Is this your correct address?"}, {"vi": "Tôi sẽ gửi cho bạn thông tin liên hệ của tôi.", "en": "I will send you my contact details."}], "202": [{"vi": "Tôi làm nhân viên bán hàng.", "en": "I work as a sales assistant."}, {"vi": "Tôi làm việc tại một công ty nhỏ.", "en": "I work at a small company."}, {"vi": "Tôi thường bắt đầu làm việc lúc tám giờ.", "en": "I usually start work at eight."}, {"vi": "Văn phòng của tôi gần nhà ga.", "en": "My office is near the station."}, {"vi": "Tôi thích làm việc với mọi người.", "en": "I enjoy working with people."}, {"vi": "Tôi đang tìm một công việc mới.", "en": "I am looking for a new job."}, {"vi": "Bạn làm nghề gì?", "en": "What do you do for a living?"}, {"vi": "Hiện tại tôi là sinh viên.", "en": "I am a student at the moment."}], "203": [{"vi": "Tôi nói tiếng Việt và một chút tiếng Anh.", "en": "I speak Vietnamese and a little English."}, {"vi": "Tôi có thể hiểu những câu hỏi đơn giản.", "en": "I can understand simple questions."}, {"vi": "Vui lòng nói chậm hơn.", "en": "Please speak more slowly."}, {"vi": "Tôi luyện tiếng Anh mỗi tối.", "en": "I practice English every evening."}, {"vi": "Tôi muốn cải thiện phát âm của mình.", "en": "I want to improve my pronunciation."}, {"vi": "Bạn có thể nhắc lại điều đó không?", "en": "Could you repeat that, please?"}, {"vi": "Tôi chưa biết từ này.", "en": "I do not know this word yet."}, {"vi": "Học một ngôn ngữ cần thời gian.", "en": "Learning a language takes time."}], "204": [{"vi": "Xin chào, tôi tên là Minh.", "en": "Hello, my name is Minh."}, {"vi": "Tôi đến từ Việt Nam nhưng sống ở Nhật Bản.", "en": "I am from Vietnam, but I live in Japan."}, {"vi": "Tôi làm việc trong một nhà hàng.", "en": "I work in a restaurant."}, {"vi": "Tôi nói tiếng Việt và một ít tiếng Nhật.", "en": "I speak Vietnamese and some Japanese."}, {"vi": "Tôi đang học tiếng Anh trực tuyến.", "en": "I am studying English online."}, {"vi": "Tôi có thể xin địa chỉ email của bạn không?", "en": "Could I have your email address?"}, {"vi": "Rất vui được trò chuyện với bạn.", "en": "It was nice talking to you."}, {"vi": "Tôi hy vọng chúng ta có thể sớm gặp lại.", "en": "I hope we can meet again soon."}], "205": [{"vi": "Gia đình tôi có bốn người.", "en": "There are four people in my family."}, {"vi": "Bố mẹ tôi sống ở vùng nông thôn.", "en": "My parents live in the countryside."}, {"vi": "Tôi có một chị gái.", "en": "I have one older sister."}, {"vi": "Em trai tôi nhỏ tuổi hơn tôi.", "en": "My brother is younger than me."}, {"vi": "Chúng tôi thường ăn tối cùng nhau.", "en": "We often have dinner together."}, {"vi": "Bà tôi kể những câu chuyện thú vị.", "en": "My grandmother tells interesting stories."}, {"vi": "Tôi gọi điện cho bố mẹ mỗi cuối tuần.", "en": "I call my parents every weekend."}, {"vi": "Gia đình rất quan trọng đối với tôi.", "en": "Family is very important to me."}], "206": [{"vi": "Bạn thân nhất của tôi tên là Hoa.", "en": "My best friend is called Hoa."}, {"vi": "Chúng tôi gặp nhau ở trường năm năm trước.", "en": "We met at school five years ago."}, {"vi": "Cô ấy tốt bụng và rất kiên nhẫn.", "en": "She is kind and very patient."}, {"vi": "Chúng tôi thích xem phim cùng nhau.", "en": "We like watching films together."}, {"vi": "Cô ấy luôn lắng nghe khi tôi cần giúp đỡ.", "en": "She always listens when I need help."}, {"vi": "Bây giờ chúng tôi không sống cùng thành phố.", "en": "We do not live in the same city now."}, {"vi": "Chúng tôi nhắn tin gần như mỗi ngày.", "en": "We send messages almost every day."}, {"vi": "Tôi may mắn có một người bạn tốt như vậy.", "en": "I am lucky to have such a good friend."}], "207": [{"vi": "Bố tôi cao và đeo kính.", "en": "My father is tall and wears glasses."}, {"vi": "Chị gái tôi có mái tóc đen ngắn.", "en": "My sister has short black hair."}, {"vi": "Bạn tôi thân thiện và hòa đồng.", "en": "My friend is friendly and outgoing."}, {"vi": "Anh ấy trông mệt sau giờ làm.", "en": "He looks tired after work."}, {"vi": "Cô ấy ít nói hơn anh trai mình.", "en": "She is quieter than her brother."}, {"vi": "Anh chị em họ của tôi có nụ cười ấm áp.", "en": "My cousin has a warm smile."}, {"vi": "Hôm nay anh ấy mặc áo sơ mi xanh.", "en": "He is wearing a blue shirt today."}, {"vi": "Giáo viên mới của bạn trông như thế nào?", "en": "What does your new teacher look like?"}], "208": [{"vi": "Tôi đã đến thăm dì vào Chủ nhật trước.", "en": "I visited my aunt last Sunday."}, {"vi": "Chúng tôi đã ăn trưa ở nhà dì.", "en": "We had lunch at her house."}, {"vi": "Các anh chị em họ của tôi đã chơi trò chơi trong vườn.", "en": "My cousins played games in the garden."}, {"vi": "Tôi đã giúp chú chuẩn bị bữa tối.", "en": "I helped my uncle prepare dinner."}, {"vi": "Chúng tôi đã nói về những kỷ niệm gia đình.", "en": "We talked about our family memories."}, {"vi": "Mọi người đều tận hưởng buổi chiều đó.", "en": "Everyone enjoyed the afternoon."}, {"vi": "Tôi đã chụp vài bức ảnh cùng anh chị em họ.", "en": "I took some photos with my cousins."}, {"vi": "Tôi hy vọng sớm đến thăm họ lần nữa.", "en": "I hope to visit them again soon."}], "209": [{"vi": "Gia đình tôi nhỏ nhưng gắn bó.", "en": "My family is small but close."}, {"vi": "Mẹ tôi làm việc tại bệnh viện.", "en": "My mother works at a hospital."}, {"vi": "Bạn thân nhất của tôi sống gần đây.", "en": "My best friend lives nearby."}, {"vi": "Chúng tôi thường gặp nhau vào thứ Bảy.", "en": "We usually meet on Saturdays."}, {"vi": "Anh trai tôi hòa đồng hơn tôi.", "en": "My brother is more outgoing than me."}, {"vi": "Hôm qua tôi đã giúp em gái làm bài tập.", "en": "I helped my sister with her homework yesterday."}, {"vi": "Chúng tôi đang lên kế hoạch đi dã ngoại cùng gia đình.", "en": "We are planning a family picnic."}, {"vi": "Tôi thích dành thời gian với những người tôi yêu quý.", "en": "I enjoy spending time with the people I love."}], "300": [{"vi": "Tôi đã đến Hội An vào mùa hè năm ngoái.", "en": "I visited Hoi An last summer."}, {"vi": "Tôi đã đi đến đó cùng hai người bạn.", "en": "I traveled there with two friends."}, {"vi": "Chúng tôi đã ở một khách sạn nhỏ gần sông.", "en": "We stayed in a small hotel near the river."}, {"vi": "Thời tiết nóng nhưng dễ chịu.", "en": "The weather was hot but pleasant."}, {"vi": "Chúng tôi đã thử một số món ăn địa phương.", "en": "We tried several local dishes."}, {"vi": "Tôi đã chụp nhiều ảnh phố cổ.", "en": "I took many photos of the old town."}, {"vi": "Điều tôi thích nhất là chợ đêm.", "en": "My favorite part was the evening market."}, {"vi": "Tôi rất muốn quay lại vào một ngày nào đó.", "en": "I would love to go back someday."}], "301": [{"vi": "Tôi bắt đầu học tiếng Anh hai năm trước.", "en": "I started learning English two years ago."}, {"vi": "Ban đầu tôi thấy việc nói rất khó.", "en": "At first, I found speaking very difficult."}, {"vi": "Tôi đã luyện tập mười lăm phút mỗi ngày.", "en": "I practiced for fifteen minutes every day."}, {"vi": "Lúc đầu tôi đã mắc nhiều lỗi.", "en": "I made many mistakes in the beginning."}, {"vi": "Giáo viên đã cho tôi những lời khuyên hữu ích.", "en": "My teacher gave me useful advice."}, {"vi": "Tôi dần trở nên tự tin hơn.", "en": "I gradually became more confident."}, {"vi": "Tháng trước tôi đã nói chuyện với một du khách nước ngoài.", "en": "Last month, I spoke to a foreign visitor."}, {"vi": "Trải nghiệm đó khuyến khích tôi tiếp tục học.", "en": "That experience encouraged me to keep learning."}], "302": [{"vi": "Tôi chưa từng đi nước ngoài một mình.", "en": "I have never traveled abroad alone."}, {"vi": "Tôi đã đến Thái Lan hai lần.", "en": "I have visited Thailand twice."}, {"vi": "Bạn đã từng thử món ăn Hàn Quốc chưa?", "en": "Have you ever tried Korean food?"}, {"vi": "Cô ấy đã làm xong bài tập rồi.", "en": "She has already finished her homework."}, {"vi": "Chúng tôi vẫn chưa xem bộ phim đó.", "en": "We have not seen that film yet."}, {"vi": "Tôi đã sống ở đây được ba năm.", "en": "I have lived here for three years."}, {"vi": "Anh ấy đã làm ở công ty này từ năm 2022.", "en": "He has worked at this company since 2022."}, {"vi": "Đây là bữa ăn ngon nhất tôi từng ăn.", "en": "This is the best meal I have ever had."}], "303": [{"vi": "Tôi đang nấu ăn thì bạn tôi gọi điện.", "en": "I was cooking when my friend called."}, {"vi": "Khi chúng tôi đang đi bộ thì trời bắt đầu mưa.", "en": "While we were walking, it started to rain."}, {"vi": "Tôi đã làm mất chìa khóa trên đường về nhà.", "en": "I lost my keys on the way home."}, {"vi": "May mắn là có người đã tìm thấy chúng.", "en": "Fortunately, someone found them."}, {"vi": "Tôi đã cảm thấy lo lắng trước buổi phỏng vấn đầu tiên.", "en": "I felt nervous before my first interview."}, {"vi": "Buổi phỏng vấn diễn ra tốt hơn tôi mong đợi.", "en": "The interview went better than I expected."}, {"vi": "Tôi đã học được một bài học quan trọng hôm đó.", "en": "I learned an important lesson that day."}, {"vi": "Tôi sẽ không bao giờ quên trải nghiệm đó.", "en": "I will never forget that experience."}], "304": [{"vi": "Năm ngoái tôi đã tham gia một lớp nấu ăn.", "en": "Last year, I joined a cooking class."}, {"vi": "Trước đó tôi chưa từng nấu món ấy.", "en": "I had never cooked that dish before."}, {"vi": "Giáo viên đã chỉ cho chúng tôi từng bước cẩn thận.", "en": "The teacher showed us each step carefully."}, {"vi": "Ban đầu tôi đã mắc vài lỗi.", "en": "I made a few mistakes at first."}, {"vi": "Sau một thời gian luyện tập, món ăn ngon hơn nhiều.", "en": "After some practice, the dish tasted much better."}, {"vi": "Kể từ đó tôi đã nấu món ấy vài lần.", "en": "I have cooked it several times since then."}, {"vi": "Giờ tôi tự tin nấu ăn cho gia đình.", "en": "Now I feel confident cooking for my family."}, {"vi": "Thử một điều mới có thể rất đáng giá.", "en": "Trying something new can be very rewarding."}], "305": [{"vi": "Tôi dự định thăm ông bà cuối tuần này.", "en": "I am going to visit my grandparents this weekend."}, {"vi": "Chúng tôi dự định khởi hành sớm vào thứ Bảy.", "en": "We are planning to leave early on Saturday."}, {"vi": "Tôi đã đặt vé tàu rồi.", "en": "I have already booked the train tickets."}, {"vi": "Tôi cần chuẩn bị hành lý tối nay.", "en": "I need to pack my bag tonight."}, {"vi": "Có thể chúng tôi sẽ ở lại hai đêm.", "en": "We might stay for two nights."}, {"vi": "Tôi hy vọng thời tiết sẽ đẹp.", "en": "I hope the weather will be nice."}, {"vi": "Bà tôi định nấu món tôi thích nhất.", "en": "My grandmother is going to cook my favorite dish."}, {"vi": "Tôi thực sự rất mong chờ chuyến đi.", "en": "I am really looking forward to the trip."}], "306": [{"vi": "Bạn có rảnh chiều thứ Sáu không?", "en": "Are you free on Friday afternoon?"}, {"vi": "Chúng ta có thể gặp nhau lúc ba giờ không?", "en": "Could we meet at three o’clock?"}, {"vi": "Tôi có cuộc họp đến hai giờ rưỡi.", "en": "I have a meeting until half past two."}, {"vi": "Chúng ta gặp nhau ở quán cà phê gần văn phòng bạn nhé.", "en": "Let us meet at the café near your office."}, {"vi": "Tôi sẽ gửi địa chỉ cho bạn.", "en": "I will send you the address."}, {"vi": "Vui lòng báo tôi nếu bạn đến muộn.", "en": "Please let me know if you are running late."}, {"vi": "Chúng ta có thể dời lịch hẹn sang thứ Hai không?", "en": "Can we move our appointment to Monday?"}, {"vi": "Cảm ơn bạn đã linh hoạt về lịch trình.", "en": "Thanks for being flexible with the schedule."}], "307": [{"vi": "Tôi đã quyết định tham gia một khóa học trực tuyến.", "en": "I have decided to take an online course."}, {"vi": "Tôi muốn cải thiện kỹ năng trong năm nay.", "en": "I want to improve my skills this year."}, {"vi": "Tôi dự định học ba buổi tối mỗi tuần.", "en": "I plan to study three evenings a week."}, {"vi": "Tôi sẽ đặt lời nhắc trên điện thoại.", "en": "I will set a reminder on my phone."}, {"vi": "Nếu duy trì đều đặn, tôi sẽ tiến bộ.", "en": "If I stay consistent, I will make progress."}, {"vi": "Có thể tôi sẽ rủ một người bạn học cùng.", "en": "I might ask a friend to study with me."}, {"vi": "Mục tiêu của tôi là hoàn thành khóa học trước tháng Sáu.", "en": "My goal is to finish the course by June."}, {"vi": "Tôi hy vọng sử dụng những kỹ năng này trong công việc.", "en": "I hope to use these skills at work."}], "308": [{"vi": "Chúng tôi đang tổ chức một bữa tiệc sinh nhật nhỏ.", "en": "We are organizing a small birthday party."}, {"vi": "Bữa tiệc sẽ diễn ra vào tối thứ Bảy.", "en": "The party will take place on Saturday evening."}, {"vi": "Chúng tôi đã mời khoảng mười người bạn.", "en": "We have invited about ten friends."}, {"vi": "Tôi phụ trách mua bánh kem.", "en": "I am responsible for buying the cake."}, {"vi": "Em gái tôi sẽ trang trí căn phòng.", "en": "My sister is going to decorate the room."}, {"vi": "Chúng tôi nên chuẩn bị một ít món chay.", "en": "We should prepare some vegetarian food."}, {"vi": "Ngày mai tôi sẽ xác nhận số khách cuối cùng.", "en": "I will confirm the final number of guests tomorrow."}, {"vi": "Tôi hy vọng mọi người có khoảng thời gian tuyệt vời.", "en": "I hope everyone has a wonderful time."}], "309": [{"vi": "Tôi đang lên kế hoạch cho một chuyến đi ngắn vào tháng tới.", "en": "I am planning a short trip next month."}, {"vi": "Tôi đã so sánh một số khách sạn trên mạng.", "en": "I have compared several hotels online."}, {"vi": "Tôi định đặt phòng tối nay.", "en": "I am going to book a room this evening."}, {"vi": "Bạn tôi có thể đi cùng nếu cô ấy rảnh.", "en": "My friend might join me if she is free."}, {"vi": "Chúng tôi sẽ đi tàu để tiết kiệm tiền.", "en": "We will travel by train to save money."}, {"vi": "Tôi cần xem thời tiết trước khi chuẩn bị hành lý.", "en": "I need to check the weather before packing."}, {"vi": "Nếu trời mưa, chúng tôi sẽ tham quan bảo tàng.", "en": "If it rains, we will visit a museum."}, {"vi": "Tôi háo hức khám phá một nơi mới.", "en": "I am excited about exploring a new place."}]});
+
+/* V2.9.23: 20 additional authored A1/A2 writing topics; existing lessons preserved. */
+Object.assign(window.ewWritingCurriculum, {
+ "210": [
+  {
+   "vi": "Nhà tôi có hai phòng ngủ.",
+   "en": "My home has two bedrooms."
+  },
+  {
+   "vi": "Phòng khách nằm cạnh nhà bếp.",
+   "en": "The living room is next to the kitchen."
+  },
+  {
+   "vi": "Có một phòng tắm ở tầng trên.",
+   "en": "There is a bathroom upstairs."
+  },
+  {
+   "vi": "Tôi thường đọc sách trong phòng ngủ.",
+   "en": "I usually read books in my bedroom."
+  },
+  {
+   "vi": "Chúng tôi ăn tối trong phòng ăn.",
+   "en": "We have dinner in the dining room."
+  },
+  {
+   "vi": "Phòng của tôi có một cửa sổ lớn.",
+   "en": "My room has a large window."
+  },
+  {
+   "vi": "Nhà bếp nhỏ nhưng sạch sẽ.",
+   "en": "The kitchen is small but clean."
+  },
+  {
+   "vi": "Bạn thích phòng nào nhất trong nhà?",
+   "en": "Which room do you like best in your home?"
+  }
+ ],
+ "211": [
+  {
+   "vi": "Có một chiếc bàn cạnh cửa sổ.",
+   "en": "There is a table next to the window."
+  },
+  {
+   "vi": "Tôi để đèn trên bàn học.",
+   "en": "I put the lamp on my desk."
+  },
+  {
+   "vi": "Ghế sofa ở trước ti vi.",
+   "en": "The sofa is in front of the television."
+  },
+  {
+   "vi": "Tủ quần áo của tôi màu trắng.",
+   "en": "My wardrobe is white."
+  },
+  {
+   "vi": "Chúng tôi cần mua một chiếc giường mới.",
+   "en": "We need to buy a new bed."
+  },
+  {
+   "vi": "Có hai chiếc ghế trong nhà bếp.",
+   "en": "There are two chairs in the kitchen."
+  },
+  {
+   "vi": "Tôi cất sách trên giá sách.",
+   "en": "I keep my books on the bookshelf."
+  },
+  {
+   "vi": "Chiếc bàn này quá lớn cho căn phòng.",
+   "en": "This table is too big for the room."
+  }
+ ],
+ "212": [
+  {
+   "vi": "Có một công viên gần nhà tôi.",
+   "en": "There is a park near my home."
+  },
+  {
+   "vi": "Tôi sống trên một con phố yên tĩnh.",
+   "en": "I live on a quiet street."
+  },
+  {
+   "vi": "Siêu thị cách nhà tôi năm phút đi bộ.",
+   "en": "The supermarket is a five-minute walk from my home."
+  },
+  {
+   "vi": "Có một quán cà phê đối diện ngân hàng.",
+   "en": "There is a café opposite the bank."
+  },
+  {
+   "vi": "Hàng xóm của tôi rất thân thiện.",
+   "en": "My neighbors are very friendly."
+  },
+  {
+   "vi": "Tôi thường đi bộ trong khu phố vào buổi tối.",
+   "en": "I often walk around my neighborhood in the evening."
+  },
+  {
+   "vi": "Trạm xe buýt ở cuối đường.",
+   "en": "The bus stop is at the end of the road."
+  },
+  {
+   "vi": "Khu phố của bạn có thư viện không?",
+   "en": "Is there a library in your neighborhood?"
+  }
+ ],
+ "213": [
+  {
+   "vi": "Tôi rửa bát sau bữa tối.",
+   "en": "I wash the dishes after dinner."
+  },
+  {
+   "vi": "Anh trai tôi đổ rác mỗi tối.",
+   "en": "My brother takes out the trash every evening."
+  },
+  {
+   "vi": "Chúng tôi dọn phòng vào thứ Bảy.",
+   "en": "We clean our rooms on Saturdays."
+  },
+  {
+   "vi": "Bạn có thể giúp tôi quét nhà không?",
+   "en": "Can you help me sweep the floor?"
+  },
+  {
+   "vi": "Tôi giặt quần áo hai lần một tuần.",
+   "en": "I do the laundry twice a week."
+  },
+  {
+   "vi": "Bố tôi thường nấu bữa sáng.",
+   "en": "My father usually makes breakfast."
+  },
+  {
+   "vi": "Tôi phải dọn giường trước khi đi học.",
+   "en": "I have to make my bed before school."
+  },
+  {
+   "vi": "Hôm nay đến lượt tôi lau bàn.",
+   "en": "It is my turn to wipe the table today."
+  }
+ ],
+ "214": [
+  {
+   "vi": "Nhà tôi có một phòng khách sáng sủa.",
+   "en": "My home has a bright living room."
+  },
+  {
+   "vi": "Có một chiếc ghế cạnh bàn học.",
+   "en": "There is a chair next to the desk."
+  },
+  {
+   "vi": "Công viên nằm giữa trường học và ngân hàng.",
+   "en": "The park is between the school and the bank."
+  },
+  {
+   "vi": "Tôi thường đi mua sắm ở siêu thị gần nhà.",
+   "en": "I usually shop at the supermarket near my home."
+  },
+  {
+   "vi": "Em gái tôi dọn giường mỗi sáng.",
+   "en": "My sister makes her bed every morning."
+  },
+  {
+   "vi": "Chúng tôi không có máy rửa bát.",
+   "en": "We do not have a dishwasher."
+  },
+  {
+   "vi": "Bạn có thường giúp làm việc nhà không?",
+   "en": "Do you often help with the housework?"
+  },
+  {
+   "vi": "Tôi thích khu phố này vì nó yên tĩnh.",
+   "en": "I like this neighborhood because it is quiet."
+  }
+ ],
+ "215": [
+  {
+   "vi": "Tôi thức dậy lúc sáu giờ rưỡi.",
+   "en": "I wake up at half past six."
+  },
+  {
+   "vi": "Tôi đánh răng trước khi ăn sáng.",
+   "en": "I brush my teeth before breakfast."
+  },
+  {
+   "vi": "Mẹ tôi thường uống trà vào buổi sáng.",
+   "en": "My mother usually drinks tea in the morning."
+  },
+  {
+   "vi": "Tôi đi làm bằng xe buýt.",
+   "en": "I go to work by bus."
+  },
+  {
+   "vi": "Tôi rời nhà lúc bảy giờ mười lăm.",
+   "en": "I leave home at seven fifteen."
+  },
+  {
+   "vi": "Tôi không xem điện thoại ngay khi thức dậy.",
+   "en": "I do not check my phone as soon as I wake up."
+  },
+  {
+   "vi": "Bạn thường ăn gì vào bữa sáng?",
+   "en": "What do you usually have for breakfast?"
+  },
+  {
+   "vi": "Cuối tuần tôi dậy muộn hơn.",
+   "en": "I get up later on weekends."
+  }
+ ],
+ "216": [
+  {
+   "vi": "Tôi luôn mang theo chai nước.",
+   "en": "I always carry a water bottle."
+  },
+  {
+   "vi": "Tôi thường tập thể dục sau giờ làm.",
+   "en": "I usually exercise after work."
+  },
+  {
+   "vi": "Chúng tôi thỉnh thoảng ăn ngoài.",
+   "en": "We sometimes eat out."
+  },
+  {
+   "vi": "Anh ấy hiếm khi uống cà phê.",
+   "en": "He rarely drinks coffee."
+  },
+  {
+   "vi": "Tôi không bao giờ đi ngủ sau nửa đêm.",
+   "en": "I never go to bed after midnight."
+  },
+  {
+   "vi": "Bạn đi bơi bao lâu một lần?",
+   "en": "How often do you go swimming?"
+  },
+  {
+   "vi": "Tôi học tiếng Anh ba lần một tuần.",
+   "en": "I study English three times a week."
+  },
+  {
+   "vi": "Cô ấy thường đến đúng giờ.",
+   "en": "She is usually on time."
+  }
+ ],
+ "217": [
+  {
+   "vi": "Bạn bắt đầu làm việc lúc mấy giờ?",
+   "en": "What time do you start work?"
+  },
+  {
+   "vi": "Bạn ăn trưa ở đâu?",
+   "en": "Where do you have lunch?"
+  },
+  {
+   "vi": "Bạn thường làm gì sau giờ học?",
+   "en": "What do you usually do after class?"
+  },
+  {
+   "vi": "Bạn đi đến trường bằng cách nào?",
+   "en": "How do you get to school?"
+  },
+  {
+   "vi": "Ai nấu bữa tối trong gia đình bạn?",
+   "en": "Who cooks dinner in your family?"
+  },
+  {
+   "vi": "Bạn có làm việc vào Chủ nhật không?",
+   "en": "Do you work on Sundays?"
+  },
+  {
+   "vi": "Bạn dành bao nhiêu thời gian để đọc sách?",
+   "en": "How much time do you spend reading?"
+  },
+  {
+   "vi": "Bạn thường gặp bạn bè khi nào?",
+   "en": "When do you usually meet your friends?"
+  }
+ ],
+ "218": [
+  {
+   "vi": "Tôi không uống cà phê vào buổi tối.",
+   "en": "I do not drink coffee in the evening."
+  },
+  {
+   "vi": "Cô ấy không đi làm bằng ô tô.",
+   "en": "She does not go to work by car."
+  },
+  {
+   "vi": "Chúng tôi không ăn tối quá muộn.",
+   "en": "We do not have dinner too late."
+  },
+  {
+   "vi": "Anh ấy không xem ti vi vào buổi sáng.",
+   "en": "He does not watch television in the morning."
+  },
+  {
+   "vi": "Tôi không làm việc vào Chủ nhật.",
+   "en": "I do not work on Sundays."
+  },
+  {
+   "vi": "Em gái tôi không thích dậy sớm.",
+   "en": "My sister does not like getting up early."
+  },
+  {
+   "vi": "Bạn tôi không thường xuyên đi xe buýt.",
+   "en": "My friend does not often take the bus."
+  },
+  {
+   "vi": "Tôi không quên làm bài tập về nhà.",
+   "en": "I do not forget to do my homework."
+  }
+ ],
+ "219": [
+  {
+   "vi": "Tôi thường dậy sớm nhưng không tập thể dục mỗi ngày.",
+   "en": "I usually get up early, but I do not exercise every day."
+  },
+  {
+   "vi": "Bạn đi làm bằng cách nào vào thứ Hai?",
+   "en": "How do you get to work on Mondays?"
+  },
+  {
+   "vi": "Cô ấy luôn ăn sáng trước khi ra ngoài.",
+   "en": "She always has breakfast before going out."
+  },
+  {
+   "vi": "Chúng tôi hiếm khi về nhà muộn.",
+   "en": "We rarely get home late."
+  },
+  {
+   "vi": "Bạn học tiếng Anh bao lâu một lần?",
+   "en": "How often do you study English?"
+  },
+  {
+   "vi": "Anh trai tôi không uống trà.",
+   "en": "My brother does not drink tea."
+  },
+  {
+   "vi": "Tôi làm việc nhà sau khi ăn tối.",
+   "en": "I do the housework after dinner."
+  },
+  {
+   "vi": "Cuối tuần bạn thường làm gì?",
+   "en": "What do you usually do on weekends?"
+  }
+ ],
+ "310": [
+  {
+   "vi": "Căn hộ này rộng hơn căn hộ cũ của tôi.",
+   "en": "This apartment is larger than my old one."
+  },
+  {
+   "vi": "Nhà của chị tôi gần trung tâm hơn.",
+   "en": "My sister’s house is closer to the city center."
+  },
+  {
+   "vi": "Phòng khách mới sáng hơn phòng trước.",
+   "en": "The new living room is brighter than the previous one."
+  },
+  {
+   "vi": "Tiền thuê ở đây đắt hơn tôi nghĩ.",
+   "en": "The rent here is more expensive than I expected."
+  },
+  {
+   "vi": "Ngôi nhà này có nhiều không gian hơn.",
+   "en": "This house has more space."
+  },
+  {
+   "vi": "Căn hộ nhỏ hơn nhưng tiện lợi hơn.",
+   "en": "The apartment is smaller but more convenient."
+  },
+  {
+   "vi": "Tôi thích khu vực yên tĩnh hơn.",
+   "en": "I prefer a quieter area."
+  },
+  {
+   "vi": "Trong ba căn hộ, căn này phù hợp nhất.",
+   "en": "Of the three apartments, this one is the most suitable."
+  }
+ ],
+ "311": [
+  {
+   "vi": "Vòi nước trong bếp đang bị rò rỉ.",
+   "en": "The kitchen tap is leaking."
+  },
+  {
+   "vi": "Máy điều hòa đã ngừng hoạt động tối qua.",
+   "en": "The air conditioner stopped working last night."
+  },
+  {
+   "vi": "Tôi không thể mở cửa sổ phòng ngủ.",
+   "en": "I cannot open the bedroom window."
+  },
+  {
+   "vi": "Đèn hành lang cứ nhấp nháy.",
+   "en": "The hallway light keeps flickering."
+  },
+  {
+   "vi": "Tôi đã báo sự cố cho chủ nhà.",
+   "en": "I have reported the problem to the landlord."
+  },
+  {
+   "vi": "Thợ sửa chữa sẽ đến vào sáng mai.",
+   "en": "The repair technician will come tomorrow morning."
+  },
+  {
+   "vi": "Chúng tôi phải tắt nước trong một giờ.",
+   "en": "We had to turn off the water for an hour."
+  },
+  {
+   "vi": "Bạn có thể cho tôi biết khi nào sửa xong không?",
+   "en": "Could you tell me when the repair will be finished?"
+  }
+ ],
+ "312": [
+  {
+   "vi": "Bạn có thể giúp tôi chuyển chiếc bàn này không?",
+   "en": "Could you help me move this table?"
+  },
+  {
+   "vi": "Bạn có phiền đóng cửa sổ không?",
+   "en": "Would you mind closing the window?"
+  },
+  {
+   "vi": "Tôi muốn nhờ bạn kiểm tra máy sưởi.",
+   "en": "I would like to ask you to check the heater."
+  },
+  {
+   "vi": "Bạn có thể gửi cho tôi hướng dẫn sử dụng không?",
+   "en": "Could you send me the instructions?"
+  },
+  {
+   "vi": "Xin hãy cho tôi biết nếu bạn cần thêm thông tin.",
+   "en": "Please let me know if you need more information."
+  },
+  {
+   "vi": "Tôi rất biết ơn nếu bạn có thể đến sớm.",
+   "en": "I would appreciate it if you could come early."
+  },
+  {
+   "vi": "Bạn có thể giải thích cách sử dụng thiết bị này không?",
+   "en": "Could you explain how to use this device?"
+  },
+  {
+   "vi": "Cảm ơn bạn đã giúp tôi giải quyết vấn đề.",
+   "en": "Thank you for helping me solve the problem."
+  }
+ ],
+ "313": [
+  {
+   "vi": "Chúng tôi phải giữ hành lang sạch sẽ.",
+   "en": "We have to keep the hallway clean."
+  },
+  {
+   "vi": "Khách không được hút thuốc trong tòa nhà.",
+   "en": "Guests must not smoke in the building."
+  },
+  {
+   "vi": "Bạn có thể sử dụng nhà bếp chung.",
+   "en": "You can use the shared kitchen."
+  },
+  {
+   "vi": "Chúng tôi không được gây tiếng ồn sau mười giờ tối.",
+   "en": "We must not make noise after ten at night."
+  },
+  {
+   "vi": "Người thuê nhà nên khóa cửa khi ra ngoài.",
+   "en": "Tenants should lock the door when they leave."
+  },
+  {
+   "vi": "Bạn không cần mang giày trong nhà.",
+   "en": "You do not need to wear shoes indoors."
+  },
+  {
+   "vi": "Chúng tôi phải phân loại rác đúng cách.",
+   "en": "We have to sort the rubbish correctly."
+  },
+  {
+   "vi": "Tôi cần hỏi quản lý trước khi nuôi thú cưng.",
+   "en": "I need to ask the manager before keeping a pet."
+  }
+ ],
+ "314": [
+  {
+   "vi": "Căn hộ mới yên tĩnh hơn căn hộ cũ.",
+   "en": "The new apartment is quieter than the old one."
+  },
+  {
+   "vi": "Máy giặt đã hỏng từ hôm qua.",
+   "en": "The washing machine has been broken since yesterday."
+  },
+  {
+   "vi": "Bạn có thể giúp tôi liên hệ với chủ nhà không?",
+   "en": "Could you help me contact the landlord?"
+  },
+  {
+   "vi": "Chúng tôi không được để xe đạp ở hành lang.",
+   "en": "We must not leave bicycles in the hallway."
+  },
+  {
+   "vi": "Tôi muốn biết khi nào thợ sửa chữa đến.",
+   "en": "I would like to know when the repair technician will arrive."
+  },
+  {
+   "vi": "Phòng này không rộng bằng phòng bên cạnh.",
+   "en": "This room is not as spacious as the one next door."
+  },
+  {
+   "vi": "Bạn nên đọc nội quy trước khi chuyển vào.",
+   "en": "You should read the rules before moving in."
+  },
+  {
+   "vi": "Cảm ơn vì đã xử lý sự cố nhanh chóng.",
+   "en": "Thank you for dealing with the problem quickly."
+  }
+ ],
+ "315": [
+  {
+   "vi": "Tôi phụ trách chuẩn bị báo cáo hằng tuần.",
+   "en": "I am responsible for preparing the weekly report."
+  },
+  {
+   "vi": "Chúng tôi phải hoàn thành công việc trước thứ Sáu.",
+   "en": "We have to finish the task by Friday."
+  },
+  {
+   "vi": "Tôi cần trao đổi với quản lý về thời hạn.",
+   "en": "I need to speak to my manager about the deadline."
+  },
+  {
+   "vi": "Đồng nghiệp của tôi sẽ kiểm tra số liệu.",
+   "en": "My colleague will check the figures."
+  },
+  {
+   "vi": "Tôi đã gửi tài liệu cho cả nhóm.",
+   "en": "I have sent the documents to the whole team."
+  },
+  {
+   "vi": "Mỗi người có một nhiệm vụ khác nhau.",
+   "en": "Everyone has a different responsibility."
+  },
+  {
+   "vi": "Chúng tôi nên phân chia công việc rõ ràng.",
+   "en": "We should divide the work clearly."
+  },
+  {
+   "vi": "Bạn có thể cập nhật tiến độ cho tôi không?",
+   "en": "Could you update me on the progress?"
+  }
+ ],
+ "316": [
+  {
+   "vi": "Tôi có thể sử dụng phần mềm này khá tốt.",
+   "en": "I can use this software quite well."
+  },
+  {
+   "vi": "Trước đây tôi không thể nói tiếng Anh tự tin.",
+   "en": "I could not speak English confidently before."
+  },
+  {
+   "vi": "Tôi đang học cách trình bày trước đám đông.",
+   "en": "I am learning how to give presentations."
+  },
+  {
+   "vi": "Cô ấy có khả năng giải quyết vấn đề nhanh chóng.",
+   "en": "She is able to solve problems quickly."
+  },
+  {
+   "vi": "Tôi muốn cải thiện kỹ năng viết email.",
+   "en": "I want to improve my email-writing skills."
+  },
+  {
+   "vi": "Bạn có thể hướng dẫn người mới không?",
+   "en": "Can you train new employees?"
+  },
+  {
+   "vi": "Tôi chưa biết cách tạo bảng tính.",
+   "en": "I do not know how to create a spreadsheet yet."
+  },
+  {
+   "vi": "Sau khóa học, tôi đã có thể làm việc độc lập.",
+   "en": "After the course, I was able to work independently."
+  }
+ ],
+ "317": [
+  {
+   "vi": "Chúng tôi đã hoàn thành phần đầu của dự án.",
+   "en": "We have completed the first part of the project."
+  },
+  {
+   "vi": "Tôi vẫn đang chờ phản hồi từ khách hàng.",
+   "en": "I am still waiting for feedback from the client."
+  },
+  {
+   "vi": "Nhóm đã giải quyết được hai vấn đề lớn.",
+   "en": "The team has solved two major problems."
+  },
+  {
+   "vi": "Chúng tôi chưa kiểm tra phiên bản cuối cùng.",
+   "en": "We have not tested the final version yet."
+  },
+  {
+   "vi": "Tiến độ chậm hơn dự kiến một chút.",
+   "en": "Progress is a little slower than expected."
+  },
+  {
+   "vi": "Tôi sẽ gửi bản cập nhật vào chiều nay.",
+   "en": "I will send an update this afternoon."
+  },
+  {
+   "vi": "Chúng tôi cần thêm thời gian để sửa lỗi.",
+   "en": "We need more time to fix the bugs."
+  },
+  {
+   "vi": "Nếu mọi thứ ổn, chúng tôi sẽ hoàn thành vào thứ Hai.",
+   "en": "If everything goes well, we will finish on Monday."
+  }
+ ],
+ "318": [
+  {
+   "vi": "Bạn nên luyện nghe ít nhất mười phút mỗi ngày.",
+   "en": "You should practice listening for at least ten minutes a day."
+  },
+  {
+   "vi": "Đừng lo nếu bạn mắc lỗi.",
+   "en": "Do not worry if you make mistakes."
+  },
+  {
+   "vi": "Hãy thử viết một đoạn ngắn mỗi tối.",
+   "en": "Try writing a short paragraph every evening."
+  },
+  {
+   "vi": "Bạn có thể ghi lại những từ mới trong sổ.",
+   "en": "You can write down new words in a notebook."
+  },
+  {
+   "vi": "Nếu không hiểu, hãy hỏi giáo viên.",
+   "en": "If you do not understand, ask your teacher."
+  },
+  {
+   "vi": "Bạn nên ôn lại bài trước khi học chủ đề mới.",
+   "en": "You should review the lesson before starting a new topic."
+  },
+  {
+   "vi": "Tôi khuyên bạn nên luyện nói với một người bạn.",
+   "en": "I recommend practicing speaking with a friend."
+  },
+  {
+   "vi": "Học đều đặn sẽ hiệu quả hơn học dồn.",
+   "en": "Studying regularly is more effective than cramming."
+  }
+ ],
+ "319": [
+  {
+   "vi": "Tôi đã hoàn thành báo cáo nhưng chưa gửi đi.",
+   "en": "I have finished the report, but I have not sent it yet."
+  },
+  {
+   "vi": "Bạn nên hỏi đồng nghiệp nếu cần giúp đỡ.",
+   "en": "You should ask a colleague if you need help."
+  },
+  {
+   "vi": "Tôi có thể trình bày bằng tiếng Anh tốt hơn trước.",
+   "en": "I can give presentations in English better than before."
+  },
+  {
+   "vi": "Chúng tôi phải cập nhật kế hoạch trước cuộc họp.",
+   "en": "We have to update the plan before the meeting."
+  },
+  {
+   "vi": "Tôi vẫn đang học cách sử dụng công cụ mới.",
+   "en": "I am still learning how to use the new tool."
+  },
+  {
+   "vi": "Nhóm đã giải quyết xong vấn đề khó nhất.",
+   "en": "The team has solved the most difficult problem."
+  },
+  {
+   "vi": "Nếu có thêm thời gian, tôi sẽ kiểm tra lại bài.",
+   "en": "If I have more time, I will check the work again."
+  },
+  {
+   "vi": "Tôi muốn cải thiện cả kỹ năng nói và viết.",
+   "en": "I want to improve both my speaking and writing skills."
+  }
+ ]
+});
