@@ -1,0 +1,1 @@
+A1 pilot: local-only supplement of Apply questions (IDs 200-259) up to 8, when fewer than 6 exist. Original Pre-A1 unchanged. No Supabase publishing or A2. Generated prompts require editorial review. Server grading and local question counts may differ. Staging testing only.
