@@ -1,0 +1,5 @@
+English World V2.9.24 — A1 & A2 Writing Chapters 5–6
+20 topics, 160 Vietnamese-to-English prompts (8 per topic).
+A1 IDs 220–229; A2 IDs 320–329.
+Existing lessons, accounts, Supabase, XP, Premium and AI grading logic unchanged.
+Test on staging before publishing.
