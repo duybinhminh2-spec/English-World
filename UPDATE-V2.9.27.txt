@@ -1,0 +1,6 @@
+V2.9.27 – PRE-A1 APPLY PILOT
+Locally supplements Apply questions up to six for Pre-A1 lessons 100–129 where fewer than five exist.
+Does not overwrite Supabase, XP, Premium, Admin or other lessons.
+Only in-browser: Admin curriculum manager does not publish these additions.
+Questions generated from existing lesson phrases need editorial review.
+Back up and test on staging. Previous saved progress may show new counts.
