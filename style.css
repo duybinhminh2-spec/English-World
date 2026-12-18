@@ -270,3 +270,15 @@ main>header small{font-size:12px;letter-spacing:1.5px;color:#2b6652}
 
 /* Pre-A1 content importer */
 .cm-import-panel{padding:16px;margin:16px 0;border:1px solid #b8d6ca;border-radius:14px;background:#f2faf6;color:#183d2e}.cm-import-panel p{margin:8px 0}.cm-import-panel small{display:block;margin-bottom:12px;color:#755a1c}.cm-import-panel button{max-width:100%;white-space:normal}
+
+/* V2.9.21: readable curriculum preview; scoped to admin dialog only */
+.cm-preview-lesson{width:min(760px,calc(100vw - 24px));max-width:760px;max-height:88dvh;padding:0;border:1px solid #dbe4ee;border-radius:18px;overflow-y:auto;color:#1e293b;background:#fff}
+.cm-preview-lesson::backdrop{background:rgba(15,23,42,.65)}
+.cm-preview-head{position:sticky;top:0;z-index:2;background:#fff;padding:20px 24px;border-bottom:1px solid #e2e8f0}
+.cm-preview-head h2{margin:6px 0;font-size:1.35rem}.cm-preview-head p{margin:6px 0 12px;color:#475569}.cm-preview-head button{margin:0}
+.cm-preview-section{padding:18px 24px}.cm-preview-section h3{font-size:1.05rem;margin:0 0 14px}
+.cm-phrase-card{border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;padding:16px;margin:0 0 12px;overflow-wrap:anywhere}
+.cm-phrase-card small{color:#64748b;font-weight:700;letter-spacing:.04em}.cm-phrase-card h4{font-size:1.15rem;margin:8px 0;color:#0f172a}
+.cm-phrase-card p{line-height:1.65;margin:8px 0}.cm-phrase-card .cm-ipa{color:#475569;font-style:italic}.cm-phrase-card .cm-meaning{color:#0f766e;font-weight:600}.cm-phrase-card .cm-missing{color:#b45309}
+.cm-phrase-card blockquote{margin:12px 0 4px;padding:10px 14px;border-left:3px solid #0d9488;background:#fff}.cm-phrase-card details{margin-top:12px}.cm-phrase-card summary{cursor:pointer;font-weight:600}
+@media(max-width:600px){.cm-preview-head,.cm-preview-section{padding:14px}.cm-phrase-card{padding:12px}.cm-preview-lesson{max-height:92dvh}}
