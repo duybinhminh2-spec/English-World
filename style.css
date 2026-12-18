@@ -214,3 +214,56 @@ body.ew-focus .ew265,body.ew-focus .ew265-body,body.ew-focus .ew265-body *{anima
   }
   .ew265 .ew262-steps > :is(span,button.ew-admin-stage-button) svg{width:18px;height:18px}
 }
+
+/* V2.9.18.3 — polish: icons, active states, readable labels, stat cards, chevrons */
+
+/* 5. Icons: one tinted chip per menu item so every glyph looks the same size and weight */
+nav .nav-main>span:first-child{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#edf4ee;font-size:17px;line-height:1}
+nav .nav-main:hover>span:first-child,nav .nav-main.active>span:first-child{background:#fff}
+nav .nav-group>.nav-main{padding-top:7px;padding-bottom:7px}
+
+/* 6. Active state: only the page you are on is filled; its parent group is just bold */
+nav .nav-main.active:not([aria-current]){background:transparent;box-shadow:none;color:#1f5a45;font-weight:700}
+nav .nav-main.active:not([aria-current])>span:first-child{background:#dcefe4}
+nav .nav-main.active:not([aria-current]):hover{background:#eef5ef}
+nav .nav-children button.active{background:#dcefe4;color:#1f5a45;box-shadow:inset 3px 0 #286b55;font-weight:700}
+
+/* 9. Chevrons: larger, darker, one glyph that rotates when the group is open */
+.nav-arrow,.ew-chev{display:inline-grid;place-items:center;width:26px;height:26px;flex:0 0 26px;font-size:24px;font-weight:600;line-height:1;color:#4d7563;transition:transform .15s ease}
+nav .nav-main[aria-expanded="true"] .nav-arrow{transform:rotate(90deg);color:#245b48}
+.ew-chev{margin-left:auto;font-size:26px}
+@media(prefers-reduced-motion:reduce){.nav-arrow,.ew-chev{transition:none}}
+
+/* 7. Labels: bigger and darker (the old #438e76 on a pale background was too faint) */
+main>header small{font-size:12px;letter-spacing:1.5px;color:#2b6652}
+.home-intro span,.road-heading>small,.section-banner small{font-size:12px;letter-spacing:1.4px;color:#2b6652}
+.hero>div>small{font-size:12px;font-weight:750;letter-spacing:1.4px;color:#2b6652}
+.home-stats small{font-size:12px;letter-spacing:.6px;color:#2b6652}
+.category-status{font-size:12px;color:#4f625a}
+.category-status.ready{color:#1f5a45}
+.category-desc{color:#3f5a4d}
+.category-link{font-size:14px;font-weight:700;color:#1f5a45}
+.muted,footer{color:#4f665b}
+.ew261-level small{color:#3f5a4d;font-size:13px}
+.section-banner p,.road-heading p{color:#3f5a4d}
+/* back button inside gradient banners was nearly invisible */
+.section-banner .secondary,.road-heading .secondary{background:#fff;color:#1f5a45;border:1px solid #b9d4c3;font-weight:650;box-shadow:0 1px 2px #24523f14}
+.section-banner .secondary:hover,.road-heading .secondary:hover{background:#f3faf5;border-color:#8fbca2}
+.home-stats .secondary{border:1px solid #c3dccb;color:#1f5a45;font-weight:650}
+
+/* 8. Home: three equal stat cards, each with an action; mascot centred in the free space */
+@media(min-width:761px){
+  .home-stats .card{display:flex;flex-direction:column;align-items:stretch}
+  .home-stats .track{margin-bottom:16px}
+  .home-stats .card>button{margin-top:auto;align-self:flex-start}
+  .hero>div{flex:0 1 56%}
+  .hero img{margin:0 auto;max-width:34%}
+}
+@media(max-width:760px){
+  .home-stats .card>button{margin-top:10px}
+  .home-stats .card:last-child>button{margin-top:0}
+  .home-stats small{font-size:11px}
+  main>header small{font-size:11px}
+  .category-status{font-size:11px}
+  .category-link{font-size:12px}
+}
