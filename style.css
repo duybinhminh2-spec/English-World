@@ -175,3 +175,8 @@ body.ew-focus .ew265,body.ew-focus .ew265-body,body.ew-focus .ew265-body *{anima
 
 /* V2.9.18 */
 .ew-admin-preview{margin:12px 0 18px;border:1px solid #a9d9c4;background:#f1fbf5}.ew-admin-preview p{margin:5px 0 12px;color:#56736a}.ew-admin-preview label{display:flex;align-items:center;gap:10px;font-weight:600}.ew-admin-preview input{width:18px;height:18px;accent-color:#319c77}.ew-write-steps button.ew-write-step{cursor:pointer;font:inherit}.ew-write-steps button.ew-write-step:disabled{cursor:default;opacity:.55}.ew-write-admin-jump{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 15px;color:#386b59;font-weight:600}.ew-write-admin-jump select{width:auto;min-width:125px;padding:8px;border:1px solid #b5d6c9;border-radius:10px;background:#fff}
+
+/* V2.9.18.1: Admin can click any curriculum stage directly. */
+.ew262-steps button.ew-admin-stage-button{font:inherit;color:inherit;cursor:pointer;appearance:none;-webkit-appearance:none;border:1px solid transparent;min-width:0;transition:background .15s,border-color .15s}
+.ew262-steps button.ew-admin-stage-button:hover,.ew262-steps button.ew-admin-stage-button:focus-visible{background:#d8efe3;border-color:#70b99a;outline:2px solid #91cbb0;outline-offset:2px}
+.ew262-steps button.ew-admin-stage-button.current{border-color:#a8d6c1}
