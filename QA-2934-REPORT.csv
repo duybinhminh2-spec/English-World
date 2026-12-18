@@ -1,0 +1,31 @@
+﻿lesson_id,title,phrases,notes,tasks,dialogue,expected_current_version,new_scenario
+100,Greetings,25,6,40,6,5,no
+101,Introducing Yourself,20,7,40,6,1,no
+102,Introducing Others,24,7,40,6,1,no
+103,Thanks & Apologies,21,7,40,6,1,no
+104,Review & Practice,23,9,46,6,1,no
+105,Numbers,33,7,58,6,1,yes
+106,Age & Phone Numbers,24,5,40,6,1,yes
+107,Countries,27,7,43,6,1,yes
+108,Jobs,22,6,40,6,1,yes
+109,Review & Practice,22,9,45,7,1,yes
+110,Family Members,24,7,40,6,1,yes
+111,Relationships,22,7,40,6,1,yes
+112,Appearance,24,7,40,6,1,yes
+113,Feelings,26,7,40,6,1,yes
+114,Review & Practice,24,9,47,7,1,yes
+115,Everyday Objects,24,7,40,6,1,yes
+116,Colors,26,7,40,6,1,yes
+117,Places,26,7,40,6,1,yes
+118,Locations,26,7,40,6,1,yes
+119,Review & Practice,23,9,47,7,1,yes
+120,Time,25,7,40,6,1,yes
+121,Days & Dates,27,7,49,6,1,yes
+122,Daily Activities,26,7,40,6,1,yes
+123,Likes & Dislikes,25,7,40,6,1,yes
+124,Review & Practice,23,9,46,7,1,yes
+125,Food & Drinks,27,7,43,6,1,yes
+126,At a Café,24,7,40,6,1,yes
+127,Shopping,24,7,40,6,1,yes
+128,Asking for Help,27,7,43,6,1,yes
+129,Final Review,26,9,46,7,1,yes

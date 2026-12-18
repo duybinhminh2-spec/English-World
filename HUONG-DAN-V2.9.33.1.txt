@@ -1,0 +1,16 @@
+ENGLISH WORLD V2.9.33.1 - DIRECT CURRICULUM UPDATE
+
+WEBSITE ZIP: No manual curriculum import. The website and grading read published Supabase content. Does NOT automatically write to Supabase.
+
+PRE-A1: Includes 30 proposed merged lessons from V2.9.33, with edited dialogue scenarios for Greetings (lesson 100). Other original tasks preserved. These contents are proposed, NOT independently certified pedagogically complete.
+A1/A2: 120 lessons remain unchanged; not yet editorially rewritten.
+
+SAFE DEPLOYMENT:
+1. Backup the current website ZIP and Supabase database. Verify the CSV snapshot versions are still current (exported 2026-12-18).
+2. Inspect CURRICULUM-PRE-A1-2933.json and compare lesson 100 to expected content.
+3. Deploy the ZIP on staging and test Admin, Premium, XP and progress.
+4. In the CORRECT Supabase project, run 01-APPLY-PRE-A1-29331.sql in SQL Editor. It backs up all 30 previous lessons into ew_pre_a1_backup_29331 and stops if any lesson version changed.
+5. Verify lesson 100 Vận dụng shows six dialogue questions and check grading/XP. Deploy website ZIP to production when ready.
+6. If rollback is needed and no lessons were edited since migration, run 02-ROLLBACK-PRE-A1-29331.sql.
+
+IMPORTANT: This build was checked statically only, not tested against a live Supabase account. Database changes are NOT applied by uploading ZIP.
