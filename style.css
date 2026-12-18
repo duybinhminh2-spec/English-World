@@ -267,3 +267,6 @@ main>header small{font-size:12px;letter-spacing:1.5px;color:#2b6652}
   .category-status{font-size:11px}
   .category-link{font-size:12px}
 }
+
+/* Pre-A1 content importer */
+.cm-import-panel{padding:16px;margin:16px 0;border:1px solid #b8d6ca;border-radius:14px;background:#f2faf6;color:#183d2e}.cm-import-panel p{margin:8px 0}.cm-import-panel small{display:block;margin-bottom:12px;color:#755a1c}.cm-import-panel button{max-width:100%;white-space:normal}

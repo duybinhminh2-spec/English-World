@@ -1,0 +1,15 @@
+ENGLISH WORLD V2.9.20 — BẢN WEBSITE + BỘ GIÁO TRÌNH PRE-A1
+
+1. Sao lưu ZIP website đang chạy và dữ liệu ew_curriculum_v3 trên Supabase trước khi thay đổi.
+2. Giải nén toàn bộ ZIP này và tải các file lên hosting (không tải nguyên ZIP nếu hosting không hỗ trợ giải nén).
+3. Đăng nhập tài khoản Admin > Quản lý giáo trình > chọn bài 100–129.
+4. Bấm "Nạp nội dung biên tập cho bài này", xem trước và kiểm tra.
+5. Nếu chấp nhận: "Lưu bản nháp", sau đó "Xuất bản". Lặp lại từng bài.
+6. Kiểm tra bằng tài khoản Admin và tài khoản học viên trước khi xuất bản diện rộng.
+
+LƯU Ý QUAN TRỌNG
+- Không tự cập nhật Supabase khi tải website lên. Không thay đổi quyền Admin, Premium, XP hoặc bảng dữ liệu.
+- Bộ 30 bài là dữ liệu biên tập CHƯA ĐẠT CHUẨN XUẤT BẢN: còn thiếu IPA, một số bài cần kiểm tra ngôn ngữ và đáp án.
+- Chỉ sử dụng nút xuất bản sau khi bạn đã kiểm tra từng bài.
+- Bản này chưa được thử nghiệm trực tiếp với Supabase thật.
+- Bộ dữ liệu gốc đầy đủ các ghi chú biên tập nằm ở các ZIP V2.9.19.x trước đó; bản này dùng trường tương thích với trình học.
