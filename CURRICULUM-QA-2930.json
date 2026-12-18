@@ -1,0 +1,609 @@
+{
+  "outline_lessons": 120,
+  "pre_a1": [
+    {
+      "id": "100",
+      "title": "Greetings",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 18,
+      "application_tasks": 10,
+      "added_dialogue": 8,
+      "issues": [
+        "task 18 options"
+      ],
+      "editorial_status": "curated application pilot"
+    },
+    {
+      "id": "101",
+      "title": "Introducing Yourself",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 18,
+      "application_tasks": 10,
+      "added_dialogue": 8,
+      "issues": [
+        "task 18 options",
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "curated application pilot"
+    },
+    {
+      "id": "102",
+      "title": "Introducing Others",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 18,
+      "application_tasks": 10,
+      "added_dialogue": 8,
+      "issues": [
+        "task 18 options",
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "curated application pilot"
+    },
+    {
+      "id": "103",
+      "title": "Thanks & Apologies",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 18,
+      "application_tasks": 10,
+      "added_dialogue": 8,
+      "issues": [
+        "task 18 options",
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "curated application pilot"
+    },
+    {
+      "id": "104",
+      "title": "Review & Practice",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "task 12 options",
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "105",
+      "title": "Numbers",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "106",
+      "title": "Age & Phone Numbers",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "107",
+      "title": "Countries",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "108",
+      "title": "Jobs",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "109",
+      "title": "Review & Practice",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "110",
+      "title": "Family Members",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "111",
+      "title": "Relationships",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "112",
+      "title": "Appearance",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "113",
+      "title": "Feelings",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "114",
+      "title": "Review & Practice",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "115",
+      "title": "Everyday Objects",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "116",
+      "title": "Colors",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "117",
+      "title": "Places",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "118",
+      "title": "Locations",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "119",
+      "title": "Review & Practice",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "120",
+      "title": "Time",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "121",
+      "title": "Days & Dates",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "122",
+      "title": "Daily Activities",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "123",
+      "title": "Likes & Dislikes",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "124",
+      "title": "Review & Practice",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "125",
+      "title": "Food & Drinks",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "126",
+      "title": "At a Café",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "127",
+      "title": "Shopping",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "128",
+      "title": "Asking for Help",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    },
+    {
+      "id": "129",
+      "title": "Final Review",
+      "base_tasks": 10,
+      "claude_tasks": 17,
+      "merged_tasks": 12,
+      "application_tasks": 4,
+      "added_dialogue": 2,
+      "issues": [
+        "phrase 1 IPA",
+        "phrase 2 IPA",
+        "phrase 3 IPA",
+        "phrase 4 IPA",
+        "phrase 5 IPA",
+        "phrase 6 IPA",
+        "phrase 7 IPA",
+        "phrase 8 IPA"
+      ],
+      "editorial_status": "merged reference; application needs human review"
+    }
+  ],
+  "summary": {
+    "pre_a1_lessons": 30,
+    "a1_outline": 60,
+    "a2_outline": 60,
+    "curated_pre_a1_application_lessons": 4,
+    "automatic_publication": false
+  }
+}
