@@ -8,7 +8,7 @@ async function rpc(action,c=null,v=record?.version,r=record?.revision){if(page!=
 function field(parent,label,value,change,multi=false){const l=E('label',label),n=E(multi?'textarea':'input');n.value=value??'';if(multi)n.rows=2;n.oninput=()=>{change(n.value);dirty=true;status.textContent='● Có thay đổi chưa lưu';};l.append(n);parent.append(l);return n}
 function moveItem(items,from,to){if(to<0||to>=items.length)return false;[items[from],items[to]]=[items[to],items[from]];opened.clear();return true}
 function validateLesson(c){if(!c||!Array.isArray(c.phrases)||!Array.isArray(c.notes)||!Array.isArray(c.tasks))throw Error('Dữ liệu bài học không hợp lệ');if(!String(c.title||'').trim()||!String(c.vi||'').trim())throw Error('Vui lòng nhập tên bài học');for(let i=0;i<c.tasks.length;i++){const q=c.tasks[i];if(!Array.isArray(q)||!String(q[1]||'').trim())throw Error('Câu hỏi '+(i+1)+' chưa có đề bài');if(Array.isArray(q[2])){if(q[2].length<2||q[2].some(x=>!String(x||'').trim()))throw Error('Câu hỏi '+(i+1)+' cần ít nhất 2 lựa chọn không để trống');if(!Number.isInteger(Number(q[3]))||Number(q[3])<0||Number(q[3])>=q[2].length)throw Error('Câu hỏi '+(i+1)+' chưa chọn đáp án hợp lệ')}else if(!String(q[2]||'').trim())throw Error('Câu hỏi '+(i+1)+' chưa có câu trả lời mẫu')}}
-function draw(){root.replaceChildren();const wrap=E('div');wrap.className='cm-wrap';root.append(wrap);wrap.append(E('small','ENGLISH WORLD · V2.9.30'),E('h1','Quản lý giáo trình'),B('← Quản trị học viên',()=>{if(!dirty||confirm('Bỏ thay đổi chưa lưu?')){session++;ewAdminLoad()}}),E('p','Giáo trình chính thức · 150 bài / 30 chương / 3 cấp độ'));
+function draw(){root.replaceChildren();const wrap=E('div');wrap.className='cm-wrap';root.append(wrap);wrap.append(E('small','ENGLISH WORLD · V2.9.31'),E('h1','Quản lý giáo trình'),B('← Quản trị học viên',()=>{if(!dirty||confirm('Bỏ thay đổi chưa lưu?')){session++;ewAdminLoad()}}),E('p','Giáo trình chính thức · 150 bài / 30 chương / 3 cấp độ'));
 const filter=E('input');filter.placeholder='Tìm tên bài học';const select=E('select');const fill=()=>{select.replaceChildren();for(const [level,chapters] of [['Pre-A1',ew27Chapters],['A1',ew28Chapters],['A2',ew29Chapters]])for(const [i,chapter] of chapters.entries()){const group=E('optgroup');group.label=level+' · Chương '+(i+1);for(const k of chapter){const l=ewPilotLessons[k];const title=`${k} · ${l.title} – ${l.vi}`;if(!title.toLowerCase().includes(filter.value.toLowerCase())&&k!==id)continue;const o=E('option',title);o.value=k;group.append(o)}if(group.children.length)select.append(group)}select.value=id};fill();filter.oninput=fill;select.onchange=()=>{if(dirty&&!confirm('Bỏ thay đổi chưa lưu?')){select.value=id;return}load(Number(select.value))};const side=E("div");side.className="cm-side";side.append(E("h3","Danh sách bài học"),filter,select,status);wrap.append(side);if(!content)return;
 const editor=E('div');editor.className='cm-editor';wrap.append(editor);editor.append(E('h2',content.title+' · '+content.vi),E('p',`Phiên bản ${record.version} · ${record.draft?'Có bản nháp':'Chưa có bản nháp'}`));const tabs=E('div');tabs.className='cm-tabs cm-stage-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Các phần của bài học');['Học','Hiểu','Luyện tập','Vận dụng','Ôn tập','Thông tin'].forEach((t,i)=>{let count=i===0?content.phrases.length:i===5?null:content.tasks.filter(q=>stage(q)===i).length+(i===1?content.notes.length:0);let b=B(t+(count===null?'':' · '+count),()=>{phase=i;draw()});b.className=i===phase?'cm-active':'secondary';b.setAttribute('aria-pressed',String(i===phase));tabs.append(b)});editor.append(tabs);const body=E('div');editor.append(body);
 function redraw(){dirty=true;draw();status.textContent='Có thay đổi chưa lưu'}
@@ -48,41 +48,49 @@ if(window.ewClaudePreA1?.[String(id)]){
  }));
  editor.append(p);
 }
-// V2.9.30: merge preview only, no automatic database write.
+// V2.9.31: non-destructive editorial merge; current Supabase lesson remains the base.
 if(window.ew2930MergedPreA1?.[String(id)]){
- const merged=window.ew2930MergedPreA1[String(id)];
+ const source=window.ew2930MergedPreA1[String(id)];
  const panel=E('section');panel.className='cm-import-panel';
- const cnt=t=>merged.tasks.filter(q=>q[0]===t).length;
- panel.append(E('h3','🚀 V2.9.30 · Bản kết hợp Pre-A1'),E('p',`Bản tham khảo kết hợp: ${merged.phrases.length} mẫu câu, ${merged.notes.length} ghi chú, ${merged.tasks.length} bài tập; Vận dụng: ${cnt('Hội thoại')+cnt('Vận dụng')} câu.`));
- panel.append(E('small',id<=103?'Bài 100–103 có thêm tình huống được biên tập riêng.':'Bài này mới được kết hợp nội dung, phần Vận dụng chưa được kiểm định hoàn thiện.'));
- panel.append(B('Nạp bản kết hợp để xem và chỉnh sửa (chưa lưu)',()=>{
-  if(dirty&&!confirm('Bỏ thay đổi chưa lưu?'))return;
-  if(!confirm('Nạp bản kết hợp Pre-A1 cho bài '+id+'? Chưa lưu hoặc xuất bản.'))return;
-  content=clone(merged);dirty=true;phase=3;draw();status.textContent='● Đang xem bản kết hợp V2.9.30 — chưa lưu Supabase';
+ panel.append(E('h3','📗 V2.9.31 · Kết hợp với giáo trình hiện tại'),
+ E('p','Giữ toàn bộ câu hỏi đang có; chỉ thêm nội dung tham khảo không trùng. Giới hạn Vận dụng 6 câu trong bản đề xuất. Không tự lưu hoặc xuất bản.'));
+ const normalize=x=>String(x||'').toLowerCase().normalize('NFKC').replace(/[\s\p{P}]+/gu,' ').trim();
+ const merge=(base,addition)=>{
+  const result=clone(base);
+  const addUnique=(key,makeKey)=>{
+   const seen=new Set(result[key].map(makeKey));
+   for(const item of addition[key]||[]){const sig=makeKey(item);if(sig&&!seen.has(sig)){result[key].push(clone(item));seen.add(sig)}}
+  };
+  addUnique('phrases',r=>normalize(r[0]));
+  addUnique('notes',r=>normalize(r[0]));
+  // Keep the original questions, their answers, and the five-stage grouping.
+  const existing=new Set(result.tasks.map(q=>normalize(q[0])+'|'+normalize(q[1])));
+  const appCount=()=>result.tasks.filter(q=>stage(q)===3).length;
+  for(const q of addition.tasks||[]){
+   const sig=normalize(q[0])+'|'+normalize(q[1]);
+   if(existing.has(sig))continue;
+   if(stage(q)===3&&appCount()>=6)continue;
+   if(stage(q)!==3)continue; // avoid padding other stages with template questions
+   result.tasks.push(clone(q));existing.add(sig);
+  }
+  const order={1:1,2:2,3:3,4:4};
+  result.tasks=result.tasks.map((q,i)=>({q,i})).sort((a,b)=>(order[stage(a.q)]||5)-(order[stage(b.q)]||5)||a.i-b.i).map(x=>x.q);
+  return result;
+ };
+ const candidate=merge(content,source);
+ const byStage=c=>[0,1,2,3,4].slice(1).map(n=>c.tasks.filter(q=>stage(q)===n).length);
+ panel.append(E('p','Hiện tại: '+byStage(content).join(' / ')+' (Hiểu / Luyện tập / Vận dụng / Ôn tập)'));
+ panel.append(E('p','Bản đề xuất: '+byStage(candidate).join(' / ')+' (Hiểu / Luyện tập / Vận dụng / Ôn tập)'));
+ panel.append(B('Nạp bản mới, giữ nội dung hiện tại (chưa lưu)',()=>{
+  if(dirty&&!confirm('Bạn có thay đổi chưa lưu. Có tiếp tục nạp bản kết hợp?'))return;
+  if(!confirm('Nạp bản kết hợp dựa trên bài đang mở? Không tự ghi Supabase.'))return;
+  try{validateLesson(candidate)}catch(e){toast('Cần kiểm tra dữ liệu: '+e.message);return}
+  content=clone(candidate);dirty=true;phase=3;draw();status.textContent='● Bản kết hợp V2.9.31 chưa lưu. Kiểm tra trước khi lưu nháp.';
  }));editor.append(panel);
 }
 if(window.ew2930Outline?.[String(id)]){
- const outline=window.ew2930Outline[String(id)];const p=E('section');p.className='cm-import-panel';
- p.append(E('h3','📖 V2.9.30 · Đề cương '+(id<300?'A1':'A2')),E('p','Tên bài: '+outline.title+' · '+outline.vi),E('p','Trọng tâm: '+outline.focus),E('small','Đây chỉ là đề cương tham khảo, chưa phải giáo trình hoàn chỉnh; không có nút ghi đè.'));
- editor.append(p);
-}
-// V2.9.30: merge preview only, no automatic database write.
-if(window.ew2930MergedPreA1?.[String(id)]){
- const merged=window.ew2930MergedPreA1[String(id)];
- const panel=E('section');panel.className='cm-import-panel';
- const cnt=t=>merged.tasks.filter(q=>q[0]===t).length;
- panel.append(E('h3','🚀 V2.9.30 · Bản kết hợp Pre-A1'),E('p',`Bản tham khảo kết hợp: ${merged.phrases.length} mẫu câu, ${merged.notes.length} ghi chú, ${merged.tasks.length} bài tập; Vận dụng: ${cnt('Hội thoại')+cnt('Vận dụng')} câu.`));
- panel.append(E('small',id<=103?'Bài 100–103 có thêm tình huống được biên tập riêng.':'Bài này mới được kết hợp nội dung, phần Vận dụng chưa được kiểm định hoàn thiện.'));
- panel.append(B('Nạp bản kết hợp để xem và chỉnh sửa (chưa lưu)',()=>{
-  if(dirty&&!confirm('Bỏ thay đổi chưa lưu?'))return;
-  if(!confirm('Nạp bản kết hợp Pre-A1 cho bài '+id+'? Chưa lưu hoặc xuất bản.'))return;
-  content=clone(merged);dirty=true;phase=3;draw();status.textContent='● Đang xem bản kết hợp V2.9.30 — chưa lưu Supabase';
- }));editor.append(panel);
-}
-if(window.ew2930Outline?.[String(id)]){
- const outline=window.ew2930Outline[String(id)];const p=E('section');p.className='cm-import-panel';
- p.append(E('h3','📖 V2.9.30 · Đề cương '+(id<300?'A1':'A2')),E('p','Tên bài: '+outline.title+' · '+outline.vi),E('p','Trọng tâm: '+outline.focus),E('small','Đây chỉ là đề cương tham khảo, chưa phải giáo trình hoàn chỉnh; không có nút ghi đè.'));
- editor.append(p);
+ const o=window.ew2930Outline[String(id)],p=E('section');p.className='cm-import-panel';
+ p.append(E('h3','📖 Đề cương tham khảo '+(id<300?'A1':'A2')),E('p',o.title+' · '+o.vi),E('p',o.focus),E('small','Chưa có nội dung A1/A2 mới được kiểm định; bài học hiện tại không bị thay đổi.'));editor.append(p);
 }
 const actions=E('div');actions.className='cm-tabs cm-actions';editor.append(actions);actions.append(B('Xem trước nội dung',()=>{
  const d=E('dialog');d.className='cm-preview cm-preview-lesson';
