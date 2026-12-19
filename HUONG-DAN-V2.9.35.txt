@@ -1,0 +1,25 @@
+HUONG DAN TRIEN KHAI V2.9.35 (DANH CHO NGUOI KHONG BIET LAP TRINH)
+
+PHAN A - DUA BAN SUA LOI LEN WEBSITE (an toan, khong dong vao du lieu hoc vien)
+1. Sao luu: tai ve ban website hien tai tu GitHub (Code > Download ZIP). Cat giu file nay.
+2. Giai nen ZIP V2.9.35. Chi 4 file khac ban cu: script.js, style.css, index.html va START-HERE-V2.9.35.txt (+ file huong dan nay).
+3. Tren GitHub, vao repo website > Add file > Upload files > keo tha script.js, style.css, index.html > Commit.
+   (Neu dung Netlify/Vercel/Pages, cho 1-2 phut website tu cap nhat.)
+4. Kiem tra bang tai khoan Admin: mo mot bai A1 (vi du bai 201) > phan Van dung phai hien dung 'Cau 1/n' den 'Cau n/n'
+   va khong tu nhay phan khi con cau chua tra loi. Thu mot bai Pre-A1 va mot bai A2.
+5. Neu co su co: tren GitHub, vao file script.js > History > chon ban truoc > Revert; hoac upload lai 3 file tu ban sao luu o buoc 1.
+
+PHAN B - NAP 3 BAI MAU (CHI LAM SAU KHI BAN DA DUYET NOI DUNG VA HOAN TAT PHAN A)
+1. Supabase > Database > Backups: xac nhan co ban sao luu moi (hoac Project Settings > Database > Backups).
+2. Supabase > SQL Editor > New query. Truoc het chay de kiem tra:
+     select id, version from public.ew_curriculum_v3 where id in (126,201,300);
+   Ket qua phai la 3 dong, version = 1 ca ba. Neu khac, DUNG LAI va hoi lai.
+3. Dan toan bo noi dung file 03-APPLY-3-SAMPLE-LESSONS-2935.sql > Run (chi chay MOT lan).
+   File tu dung va khong doi gi neu phien ban khong dung hoac da chay roi.
+4. Kiem tra: chay lai cau truy van o buoc 2: phai thay version = 2. Mo 3 bai tren website bang Admin va hoc thu den het.
+5. Khoi phuc neu can: dan file 04-ROLLBACK-3-SAMPLE-LESSONS-2935.sql > Run. Chi hoat dong khi 3 bai chua bi sua them.
+
+LUU Y QUAN TRONG
+- KHONG chay 01-APPLY-PRE-A1-2934.sql truoc khi hoan thanh Phan A.
+- Cac file SQL nay khong dong vao bang ew_results_v3 (tien do, XP), tai khoan, Premium hay Admin.
+- Bai 126 da co trong goi V2.9.34. Neu ban chay goi do truoc, file 03 se tu dung (version khac 1) - day la co che bao ve, hay hoi lai de hop nhat.

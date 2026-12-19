@@ -282,3 +282,6 @@ main>header small{font-size:12px;letter-spacing:1.5px;color:#2b6652}
 .cm-phrase-card p{line-height:1.65;margin:8px 0}.cm-phrase-card .cm-ipa{color:#475569;font-style:italic}.cm-phrase-card .cm-meaning{color:#0f766e;font-weight:600}.cm-phrase-card .cm-missing{color:#b45309}
 .cm-phrase-card blockquote{margin:12px 0 4px;padding:10px 14px;border-left:3px solid #0d9488;background:#fff}.cm-phrase-card details{margin-top:12px}.cm-phrase-card summary{cursor:pointer;font-weight:600}
 @media(max-width:600px){.cm-preview-head,.cm-preview-section{padding:14px}.cm-phrase-card{padding:12px}.cm-preview-lesson{max-height:92dvh}}
+
+/* V2.9.35: show line breaks in multi-line dialogue prompts and reading passages */
+.ew272-prompt>div:not(.actions){white-space:pre-line}
