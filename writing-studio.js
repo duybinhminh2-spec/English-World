@@ -139,7 +139,7 @@ function draw(){if(!session||page!=='writing')return;const l=ewPilotLessons[sess
  if(!p){app.innerHTML=title+'<section class="card ew-writing-card"><h2>🎉 Hoàn thành lượt luyện!</h2><p>Bạn đã thực hành '+session.list.length+' câu. Kết quả chỉ mang tính tham khảo.</p><button onclick="ewWritingRestart()">Luyện lại</button><button class="secondary" onclick="go(\'library\')">Mở Thư viện cá nhân</button></section>';return}
  const last=session.feedback;
  const steps=session.list.map((_,i)=>`<button type="button" class="ew-write-step ${i===session.index?'active':session.completed.has(i)?'passed':''}" aria-label="Câu ${i+1}${session.completed.has(i)?' đã luyện':''}" onclick="ewWritingJump(${i})" ${window.ewAdminPreviewEnabled?.()||session.completed.has(i)||i===session.index?'':'disabled'}>${session.completed.has(i)?'✓':i+1}</button>`).join('');
- app.innerHTML=title+`<section class="ew-write-lesson"><div class="ew-write-lesson-icon" aria-hidden="true">${ewWritingTopicIcon(l,session.id)}</div><div class="ew-write-lesson-name"><small>${level} · ${safe(l.title)}</small><h2>${safe(l.vi||l.title)}</h2><span>${session.list.length} câu thực hành</span></div><div class="ew-write-lesson-progress"><strong>${session.completed.size}/${session.list.length} câu đã luyện</strong><div class="track"><i style="width:${done}%"></i></div><small>Chỉ tính câu đã nhận góp ý</small></div></section><section class="card ew-writing-card ew-write-exercise"><div class="ew-write-steps" aria-label="Tiến trình câu hỏi">${steps}</div>${window.ewAdminPreviewEnabled?.()?`<div class="ew-write-admin-jump"><label for="ew-write-jump">🛡 Admin · Đến câu</label><select id="ew-write-jump" onchange="ewWritingJump(Number(this.value))">${session.list.map((_,i)=>`<option value="${i}" ${i===session.index?'selected':''}>Câu ${i+1}</option>`).join('')}</select></div>`:''}<span class="ew-write-question-badge">✍️ Câu ${session.index+1}/${session.list.length}</span><p class="ew-write-instruction">${p.en?'Viết câu tiếng Anh tương ứng với ý sau:':'Luyện viết tự do theo chủ đề:'}</p><div class="ew-writing-prompt"><span aria-hidden="true">💬</span>${safe(p.vi)}</div><label for="ew-writing-answer">Câu của bạn</label><textarea id="ew-writing-answer" rows="3" maxlength="500" placeholder="Viết tiếng Anh theo cách của bạn…">${safe(session.draft)}</textarea><div class="actions ew-write-actions"><button onclick="ewWritingCheck()">🌱 Nhận góp ý miễn phí</button>${p.en?`<button id="ew-writing-ai-button" class="secondary" onclick="ewWritingAI()" ${aiPending?'disabled':''}>🤖 ${aiPending?'AI đang chấm…':'Chấm bằng AI · Admin thử nghiệm'}</button>`:''}${p.en?'<button class="secondary" onclick="ewWritingHint()">💡 Xem gợi ý</button>':''}</div><div id="ew-writing-feedback" aria-live="polite">${last||''}</div><div class="ew-write-nav"><button class="secondary" onclick="ewWritingBack()">← Danh sách bài</button><button onclick="ewWritingNext()">Câu tiếp theo →</button></div><p class="muted ew-write-disclaimer">Chế độ miễn phí dùng quy tắc cơ bản. AI chỉ dành cho Admin thử nghiệm, tối đa 30 lượt/ngày; mỗi lần bấm gửi câu viết và đề bài tới OpenAI qua máy chủ Supabase. Không cộng XP.</p></section><section class="card ew-writing-card ew-write-extra"><h3>📝 Viết tự do</h3><p>Thử viết một câu hoặc đoạn văn ngắn của riêng bạn. Chức năng này chỉ kiểm tra vài quy tắc cơ bản.</p><textarea id="ew-writing-free" rows="4" maxlength="1500" placeholder="Today I want to talk about…"></textarea><button onclick="ewWritingFreeCheck()">Xem góp ý cơ bản</button><div id="ew-writing-free-result" aria-live="polite"></div></section><section class="card ew-writing-card ew-write-extra"><h3>🕘 Lịch sử luyện viết</h3><p class="muted">Tối đa 40 lượt viết, lưu trong trình duyệt theo tài khoản; chưa đồng bộ Supabase.</p>${h.length?h.slice(0,5).map(x=>`<div class="ew-writing-history"><strong>${safe(x.input)}</strong><p class="muted">${safe(x.date)}</p></div>`).join(''):'<p>Chưa có lượt viết nào.</p>'}</section>`;
+ app.innerHTML=title+`<section class="ew-write-lesson"><div class="ew-write-lesson-icon" aria-hidden="true">${ewWritingTopicIcon(l,session.id)}</div><div class="ew-write-lesson-name"><small>${level} · ${safe(l.title)}</small><h2>${safe(l.vi||l.title)}</h2><span>${session.list.length} câu thực hành</span></div><div class="ew-write-lesson-progress"><strong>${session.completed.size}/${session.list.length} câu đã luyện</strong><div class="track"><i style="width:${done}%"></i></div><small>Chỉ tính câu đã nhận góp ý</small></div></section><section class="card ew-writing-card ew-write-exercise"><div class="ew-write-steps" aria-label="Tiến trình câu hỏi">${steps}</div>${window.ewAdminPreviewEnabled?.()?`<div class="ew-write-admin-jump"><label for="ew-write-jump">🛡 Admin · Đến câu</label><select id="ew-write-jump" onchange="ewWritingJump(Number(this.value))">${session.list.map((_,i)=>`<option value="${i}" ${i===session.index?'selected':''}>Câu ${i+1}</option>`).join('')}</select></div>`:''}<span class="ew-write-question-badge">✍️ Câu ${session.index+1}/${session.list.length}</span><p class="ew-write-instruction">${p.en?'Viết câu tiếng Anh tương ứng với ý sau:':'Luyện viết tự do theo chủ đề:'}</p><div class="ew-writing-prompt"><span aria-hidden="true">💬</span>${safe(p.vi)}</div><label for="ew-writing-answer">Câu của bạn</label><textarea id="ew-writing-answer" rows="3" maxlength="500" placeholder="Viết tiếng Anh theo cách của bạn…">${safe(session.draft)}</textarea><div class="actions ew-write-actions"><button id="ew-writing-ai-button" onclick="ewWritingAI()" ${aiPending?'disabled':''}>✨ ${aiPending?'AI đang chấm…':'Chấm bài bằng AI'}</button>${p.en?'<button class="secondary" onclick="ewWritingHint()">💡 Xem gợi ý</button>':''}</div><div id="ew-writing-feedback" aria-live="polite">${last||''}</div><div class="ew-write-nav"><button class="secondary" onclick="ewWritingBack()">← Danh sách bài</button><button onclick="ewWritingNext()">Câu tiếp theo →</button></div><p class="muted ew-write-disclaimer">AI dành cho Premium và Admin; máy chủ xác minh quyền và giới hạn lượt sử dụng. Nội dung bài viết được gửi tới dịch vụ AI để nhận góp ý. Không cộng XP.</p></section><section class="card ew-writing-card ew-write-extra"><h3>📝 Viết tự do</h3><p>Thử viết một câu hoặc đoạn văn ngắn của riêng bạn. AI sẽ góp ý về ngữ pháp, từ vựng, độ tự nhiên và cách diễn đạt.</p><textarea id="ew-writing-free" rows="4" maxlength="1500" placeholder="Today I want to talk about…"></textarea><button id="ew-writing-free-ai-button" onclick="ewWritingFreeAI()">✨ Chấm bài tự do bằng AI</button><div id="ew-writing-free-result" aria-live="polite"></div></section><section class="card ew-writing-card ew-write-extra"><h3>🕘 Lịch sử luyện viết</h3><p class="muted">Tối đa 40 lượt viết, lưu trong trình duyệt theo tài khoản; chưa đồng bộ Supabase.</p>${h.length?h.slice(0,5).map(x=>`<div class="ew-writing-history"><strong>${safe(x.input)}</strong><p class="muted">${safe(x.date)}</p></div>`).join(''):'<p>Chưa có lượt viết nào.</p>'}</section>`;
 }
 
 // Writing-only topic browser; all other practice sections keep their original hub.
@@ -199,13 +199,13 @@ window.ewWritingCheck=()=>{
 window.ewWritingAI=async()=>{
  if(!session||aiPending||page!=='writing')return;
  const item=session.list[session.index];
- if(!item?.en)return;
+
  const input=clean(document.getElementById('ew-writing-answer')?.value);
  const target=document.getElementById('ew-writing-feedback');
  if(!input){if(target)target.textContent='Hãy viết câu tiếng Anh trước nhé.';return;}
  if(input.length>500){if(target)target.textContent='Câu viết quá dài (tối đa 500 ký tự).';return;}
  if(typeof ewClient==='undefined'||!ewClient||typeof ewUser==='undefined'||!ewUser){
-  if(target)target.textContent='Vui lòng đăng nhập tài khoản Admin để thử AI.';return;
+  if(target)target.textContent='Vui lòng đăng nhập tài khoản Premium hoặc Admin để sử dụng AI.';return;
  }
  const {data:authData,error:authError}=await ewClient.auth.getSession();
  if(authError||!authData?.session?.access_token){
@@ -221,13 +221,13 @@ window.ewWritingAI=async()=>{
   const response=await fetch('https://nqqcscssmeacyurogjyn.supabase.co/functions/v1/ew-writing-ai',{
    method:'POST',
    headers:{'Content-Type':'application/json','apikey':'sb_publishable_fVS9s0yn9DolsOqxtF2-7w_Eit15j45','Authorization':'Bearer '+authData.session.access_token},
-   body:JSON.stringify({prompt:item.vi,answer:input,reference:item.en}),
+   body:JSON.stringify({prompt:item.vi,answer:input,reference:item.en||'',mode:item.en?'guided':'free'}),
    cache:'no-store'
   });
   const result=await response.json().catch(()=>({}));
   if(session!==currentSession||session.index!==currentIndex||sequence!==aiSequence||page!=='writing')return;
   if(!response.ok){
-   const fallback=response.status===403?'AI hiện chỉ dành cho tài khoản Admin thử nghiệm.':response.status===429?'Đã hết lượt AI hôm nay. Bạn vẫn có thể dùng góp ý miễn phí.':response.status===401?'Phiên đăng nhập không hợp lệ. Hãy đăng nhập lại.':'AI tạm thời chưa hoạt động. Bạn vẫn có thể dùng góp ý miễn phí.';
+   const fallback=response.status===403?'AI dành cho tài khoản Premium hoặc Admin.':response.status===429?'Đã hết lượt AI hôm nay. Vui lòng thử lại sau.':response.status===401?'Phiên đăng nhập không hợp lệ. Hãy đăng nhập lại.':'AI tạm thời chưa hoạt động. Vui lòng thử lại sau.';
    throw new Error(typeof result.error==='string'?result.error:fallback);
   }
   const meanings={correct:'Đúng ý nghĩa',wrong:'Chưa đúng ý nghĩa',uncertain:'Chưa xác định rõ ý nghĩa'};
@@ -238,7 +238,7 @@ window.ewWritingAI=async()=>{
   const meaningTone=result.meaning_status==='correct'?'ok':result.meaning_status==='wrong'?'error':'neutral';
   const grammarTone=result.grammar_status==='correct'?'ok':result.grammar_status==='wrong'?'warn':'neutral';
   const block=`<div class="ew-writing-result ew-ai-result">
-    <div class="ew-ai-heading"><div><span class="ew-ai-eyebrow">ENGLISH WORLD · WRITING STUDIO</span><h3>🤖 Giáo viên AI nhận xét</h3></div><span class="ew-ai-pilot">Admin thử nghiệm</span></div>
+    <div class="ew-ai-heading"><div><span class="ew-ai-eyebrow">ENGLISH WORLD · WRITING STUDIO</span><h3>🤖 Giáo viên AI nhận xét</h3></div><span class="ew-ai-pilot">AI hỗ trợ học tập</span></div>
     <div class="ew-ai-status-grid">
       <section class="ew-ai-status ew-ai-${meaningTone}"><div class="ew-ai-status-top"><span class="ew-ai-status-icon" aria-hidden="true">${meaningIcon}</span><span>Ý nghĩa</span></div><strong>${meanings[result.meaning_status]}</strong></section>
       <section class="ew-ai-status ew-ai-${grammarTone}"><div class="ew-ai-status-top"><span class="ew-ai-status-icon" aria-hidden="true">${grammarIcon}</span><span>Ngữ pháp</span></div><strong>${grammars[result.grammar_status]}</strong></section>
@@ -256,13 +256,40 @@ window.ewWritingAI=async()=>{
  }catch(error){
   if(session!==currentSession||session.index!==currentIndex||sequence!==aiSequence||page!=='writing')return;
   const area=document.getElementById('ew-writing-feedback');
-  if(area)area.innerHTML=`<div class="ew-writing-result"><b>Chưa chấm được bằng AI</b><p>${safe(error?.message||'Lỗi kết nối. Vui lòng thử lại.')}</p><p class="muted">Bạn có thể chọn “Nhận góp ý miễn phí”.</p></div>`;
+  if(area)area.innerHTML=`<div class="ew-writing-result"><b>Chưa chấm được bằng AI</b><p>${safe(error?.message||'Lỗi kết nối. Vui lòng thử lại.')}</p><p class="muted">Vui lòng thử lại sau.</p></div>`;
  }finally{
-  if(sequence===aiSequence){aiPending=false;const button=document.getElementById('ew-writing-ai-button');if(button){button.disabled=false;button.textContent='🤖 Chấm bằng AI · Admin thử nghiệm';}}
+  if(sequence===aiSequence){aiPending=false;const button=document.getElementById('ew-writing-ai-button');if(button){button.disabled=false;button.textContent='✨ Chấm bài bằng AI';}}
  }
 };
 
 window.ewWritingRevise=()=>{if(!session)return;session.feedback='';draw();document.getElementById('ew-writing-answer')?.focus()};
 window.ewWritingNext=()=>{if(aiPending)return;if(!session)return;aiSequence++;session.index++;session.draft='';session.feedback='';saveProgress();draw();window.scrollTo(0,0)};
+window.ewWritingFreeAI=async()=>{
+ if(aiPending||page!=='writing')return;
+ const el=document.getElementById('ew-writing-free-result');
+ const input=clean(document.getElementById('ew-writing-free')?.value);
+ if(!el)return;
+ if(!input){el.textContent='Hãy viết một câu hoặc đoạn văn trước nhé.';return;}
+ if(input.length>1500){el.textContent='Đoạn viết tối đa 1500 ký tự.';return;}
+ if(!ewClient||!ewUser){el.textContent='Vui lòng đăng nhập Premium hoặc Admin để sử dụng AI.';return;}
+ const {data,error}=await ewClient.auth.getSession();
+ if(error||!data?.session?.access_token){el.textContent='Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.';return;}
+ aiPending=true;
+ const button=document.getElementById('ew-writing-free-ai-button');
+ if(button){button.disabled=true;button.textContent='⏳ AI đang chấm…';}
+ el.textContent='AI đang phân tích bài viết…';
+ try{
+  const response=await fetch('https://nqqcscssmeacyurogjyn.supabase.co/functions/v1/ew-writing-ai',{
+   method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_fVS9s0yn9DolsOqxtF2-7w_Eit15j45','Authorization':'Bearer '+data.session.access_token},
+   body:JSON.stringify({mode:'free',prompt:'Luyện viết tự do theo chủ đề học tiếng Anh',answer:input,reference:''}),cache:'no-store'
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw Error(typeof result.error==='string'?result.error:response.status===403?'Chức năng AI chỉ dành cho Premium và Admin.':response.status===429?'Đã hết lượt AI hôm nay.':'Không thể chấm bài lúc này.');
+  if(typeof result.grammar_feedback!=='string'||typeof result.corrected_sentence!=='string'||typeof result.full_explanation!=='string')throw Error('Máy chủ AI chưa hỗ trợ chấm bài viết tự do. Cần cập nhật Edge Function.');
+  el.innerHTML='<div class="ew-writing-result ew-ai-result"><h3>✨ Nhận xét từ giáo viên AI</h3><h4>Ngữ pháp và diễn đạt</h4><p>'+safe(result.grammar_feedback)+'</p><h4>Bài viết gợi ý</h4><p>'+safe(result.corrected_sentence)+'</p><h4>Giải thích</h4><p>'+safe(result.full_explanation)+'</p><p class="muted">AI có thể mắc lỗi. Không cộng XP.</p></div>';
+  store({input,example:'',date:new Date().toLocaleString('vi-VN'),type:'ai-free'});
+ }catch(e){el.textContent='Chưa chấm được: '+e.message;}
+ finally{aiPending=false;if(button){button.disabled=false;button.textContent='✨ Chấm bài tự do bằng AI';}}
+};
 window.ewWritingFreeCheck=()=>{const el=document.getElementById('ew-writing-free-result'),input=clean(document.getElementById('ew-writing-free')?.value);if(!el)return;if(!input){el.textContent='Hãy viết một câu hoặc đoạn ngắn trước nhé.';return}const n=patterns(input);el.innerHTML=`<div class="ew-writing-result"><b>${n.length?'Một số điểm nên kiểm tra:':'Chưa phát hiện lỗi thuộc các quy tắc cơ bản đang hỗ trợ.'}</b>${n.length?`<ul>${n.map(x=>`<li>${safe(x)}</li>`).join('')}</ul>`:''}<p class="muted">Chưa thể đánh giá đầy đủ ngữ pháp, ý nghĩa hay độ tự nhiên của đoạn văn.</p></div>`};
 })();
