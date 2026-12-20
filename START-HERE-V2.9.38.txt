@@ -1,0 +1,25 @@
+ENGLISH WORLD V2.9.38 - SUA LOI CHUYEN PHAN + MAN HINH KET QUA (CHI SUA WEBSITE, KHONG DONG VAO DATABASE)
+
+THAY DOI (so voi V2.9.34):
+1. script.js: viec chuyen phan Hoc/Hieu/Luyen tap/Van dung/On tap gio dua tren NHAN CUA TUNG CAU HOI,
+   khong con dua tren vi tri trong danh sach. Hoc vien phai tra loi het cau cua phan hien tai moi duoc sang phan sau.
+   - Sua loi: 120 bai A1/A2 (id 200-259, 300-359) co cau hoi xen ke nen hoc vien chi thay 1-8 cau roi bi day sang phan sau;
+     cac cau Hoi thoai moi them o cuoi bai (A1/A2 va 25 bai Pre-A1) khong bao gio hien thi. Doi chieu CSV moi: 145/150 bai bi anh huong, 4.217 cau bi bo sot.
+   - Bo dem "Cau x/y" gio dem theo tung phan.
+   - Chot chan: neu con cau chua lam, khong the roi phan.
+   - Nhan "Van dung" cung duoc tinh la phan 3 (de dung cho noi dung moi sau nay).
+2. (V2.9.38) script.js: man hinh ket qua khi KHONG DAT 60% (theo may chu) hien 'Chua dat, hay hoc lai bai nay' va noi ro bai chua duoc tinh hoan thanh/chua cong XP
+   (truoc day van hien cup va 'Hoan thanh bai hoc!'). Bai dat, che do luyen tap va Admin preview khong doi.
+3. (V2.9.38) script.js: phan Sap xep tu gio XAO TRON cac o chu (truoc day luon dao nguoc thu tu cau). Cach cham diem khong doi.
+4. (V2.9.38) MO KHOA TUNG BAI MOT: trong moi cap do (Pre-A1, A1, A2), bai N+1 chi mo sau khi hoc vien DAT bai N (>=60%).
+   - Bai dau cua moi cap (100, 200, 300) luon mo; bai da hoan thanh luon mo lai duoc; Admin preview khong bi khoa.
+   - Quy tac Premium cu (bai >102 la Premium) KHONG doi.
+   - Day la khoa o giao dien website (khong phai bao mat may chu).
+   - Doi them: learning-v3.js (v=29338).
+5. style.css: hien thi xuong dong trong de bai hoi thoai nhieu dong / doan doc.
+6. index.html: doi so phien ban (script.js?v=29238, style.css?v=29235) de trinh duyet tai ban moi.
+KHONG doi: ID bai hoc, XP, tien do, Admin/Premium, learning-v3.js, bang Supabase, cach cham diem.
+
+TRIEN KHAI: xem HUONG-DAN-V2.9.35.txt (chay thu tren staging/Admin Preview truoc khi dua len production).
+KIEM THU DA LAM: mo phong luong hoc bang chinh cac ham trong script.js tren 150 bai hien tai (CSV moi) + 3 bai mau:
+ban cu loi 145/150 bai cua du lieu hien tai (bo sot 4.217 cau); ban moi loi 0. CHUA kiem thu tren trinh duyet that voi tai khoan that.

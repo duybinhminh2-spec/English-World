@@ -1,0 +1,28 @@
+HUONG DAN TRIEN KHAI V2.9.38 (DANH CHO NGUOI KHONG BIET LAP TRINH)
+
+PHAN A - DUA BAN SUA LOI LEN WEBSITE (an toan, khong dong vao du lieu hoc vien)
+1. Sao luu: tai ve ban website hien tai tu GitHub (Code > Download ZIP). Cat giu file nay.
+2. Giai nen ZIP V2.9.38. Chi 4 file khac ban cu: script.js, learning-v3.js, style.css, index.html va START-HERE-V2.9.38.txt (+ file huong dan nay).
+3. Tren GitHub, vao repo website > Add file > Upload files > keo tha script.js, learning-v3.js, style.css, index.html > Commit.
+   (Neu dung Netlify/Vercel/Pages, cho 1-2 phut website tu cap nhat.)
+4. Kiem tra bang tai khoan Admin: mo mot bai A1 (vi du bai 201) > phan Van dung phai hien dung 'Cau 1/n' den 'Cau n/n'
+   va khong tu nhay phan khi con cau chua tra loi. Thu mot bai Pre-A1 va mot bai A2.
+5. Neu co su co: tren GitHub, vao file script.js > History > chon ban truoc > Revert; hoac upload lai 3 file tu ban sao luu o buoc 1.
+
+PHAN B - NAP 3 BAI MAU (CHI LAM SAU KHI BAN DA DUYET NOI DUNG VA HOAN TAT PHAN A)
+Du lieu hien tai (CSV ban gui sau 19/12): ca 3 bai 126, 201, 300 dang o version = 2. File SQL da duoc viet cho dung tinh trang nay.
+1. Supabase: xac nhan co ban sao luu moi (Project Settings > Database > Backups) hoac xuat CSV bang ew_curriculum_v3.
+2. SQL Editor > New query. Chay de kiem tra (chi doc):
+     select id, version, md5(content::text) from public.ew_curriculum_v3 where id in (126,201,300) order by id;
+   Ket qua phai la:  126 | 2 | 605b1460d47d061555f59dc4afd0c252
+                     201 | 2 | dd59f24dd37f2da923adc6847c3a76ca
+                     300 | 2 | 9fc5b2cdec0759620f79a6b850aed22c
+   Neu KHAC, DUNG LAI: co nghia la noi dung da duoc sua tiep. Xuat CSV moi va nho ho tro doi chieu.
+3. Dan toan bo file 03-APPLY-3-SAMPLE-LESSONS-2935.sql > Run (chi chay MOT lan). File tu dung neu version/noi dung khac, hoac da chay roi.
+4. Kiem tra: version cua 3 bai phai la 3. Mo 3 bai tren website bang Admin va hoc thu den het.
+5. Khoi phuc neu can: dan file 04-ROLLBACK-3-SAMPLE-LESSONS-2935.sql > Run (chi hoat dong khi 3 bai chua bi sua them).
+
+LUU Y QUAN TRONG
+- File 01-APPLY-PRE-A1-2934.sql DA DUOC CHAY (bai 100 = v6, cac bai Pre-A1 khac = v2). KHONG chay lai.
+- Cac file SQL nay khong dong vao bang ew_results_v3 (tien do, XP), tai khoan, Premium hay Admin.
+- 3 bai mau se THAY THE noi dung hien tai cua 126 (ban V2.9.34), 201 va 300 (ban cap nhat v2). Hay so sanh truoc khi chay.
