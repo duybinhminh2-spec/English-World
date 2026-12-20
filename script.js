@@ -252,13 +252,13 @@ function ew2912Wave(samples, sampleRate){
  for(let i=0;i<length;i++){const x=Math.max(-1,Math.min(1,samples[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}
  return new Blob([out],{type:'audio/wav'});
 }
-function ew2912Meter(session,stream,ios){
+function ew2912Meter(session,stream,ios,pre){
  const el=$('ew2912-meter'),caption=$('ew2912-level');
- if(!el)return;
+ if(!el){try{pre?.close?.()}catch{}return}
  const AudioCtx=window.AudioContext||window.webkitAudioContext;
  if(!AudioCtx){if(caption)caption.textContent='Không hỗ trợ đo âm lượng trên trình duyệt này.';return}
  try{
-  const ctx=new AudioCtx(),source=ctx.createMediaStreamSource(stream),analyser=ctx.createAnalyser();
+  const ctx=pre||new AudioCtx(),source=ctx.createMediaStreamSource(stream),analyser=ctx.createAnalyser();
   analyser.fftSize=1024;analyser.smoothingTimeConstant=.7;source.connect(analyser);
   const bars=Array.from(el.querySelectorAll('.ew2912-bar'));
   const data=new Uint8Array(analyser.fftSize);let frame=0,peak=0;
@@ -313,6 +313,8 @@ function ew2912PcmBlob(session){
  }
  return ew2912Wave(resampled,targetRate);
 }
+// V2.9.39: detect phone / in-app browsers for the speaking recorder.
+function ew2939Env(){const ua=navigator.userAgent||'';const ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const android=/Android/i.test(ua);const inApp=/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|MicroMessenger|TikTok|Snapchat|; wv\)/i.test(ua);return {ios,android,mobile:ios||android,inApp}}
 let ew2910Session=null;
 function ew2910Mime(){
  if(!window.MediaRecorder?.isTypeSupported)return '';
@@ -340,27 +342,30 @@ async function ew298Speak(){
  ewSpeechCleanup();const run=++ew298Run;f.replaceChildren();
  const expected=s.pool[s.i]?.[1]||'';
  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){
-  status.textContent='Thiết bị cần HTTPS và quyền micro. Hãy thử Safari hoặc Chrome mới nhất.';return;
+  status.textContent=ew2939Env().inApp?'Bạn đang mở trang trong một ứng dụng (Zalo, Facebook, Messenger…); các ứng dụng này thường chặn micro. Hãy bấm nút ⋮ hoặc “Mở bằng trình duyệt” để mở bằng Chrome hoặc Safari rồi ghi âm.':'Thiết bị cần HTTPS và quyền micro. Hãy thử Safari hoặc Chrome mới nhất.';return;
  }
- const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const env=ew2939Env(),ios=env.ios;
+ // Create the AudioContext inside the tap, before any await: iOS keeps a late one suspended and records silence.
+ let preCtx=null;if(env.mobile){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){preCtx=new AC();preCtx.resume?.().catch(()=>{})}}catch{}}
  let stream=null;
  try{
   button.disabled=true;status.textContent='Đang kết nối micro…';
   // Mono and no forced echo processing: some iOS devices produce silent files when
   // speech recognition and browser audio processing compete for the same microphone.
-  stream=await navigator.mediaDevices.getUserMedia({audio:ios?{channelCount:1}:{echoCancellation:true,noiseSuppression:true}});
+  const wanted={audio:ios?{channelCount:1}:{echoCancellation:true,noiseSuppression:true}};
+   try{stream=await navigator.mediaDevices.getUserMedia(wanted)}catch(e0){if(e0&&(e0.name==='OverconstrainedError'||e0.name==='TypeError'))stream=await navigator.mediaDevices.getUserMedia({audio:true});else throw e0}
   if(run!==ew298Run||!button.isConnected){stream.getTracks().forEach(t=>t.stop());return}
   const mime=ew2910Mime();
   // On iOS use Web Audio PCM capture and WAV playback; MediaRecorder is a fallback.
   const session={run,rec:null,iosPcm:false,recognition:null,stopping:false,
    closeStream(){if(this.closed)return;this.closed=true;stream.getTracks().forEach(t=>t.stop())}};
   ew2910Session=session;
-  ew2912Meter(session,stream,ios);
+  ew2912Meter(session,stream,ios,preCtx);preCtx=null;
   session.iosPcm=!!(ios&&session.processor);
   const chunks=[];
   if(!session.iosPcm){
    if(!window.MediaRecorder)throw new Error('MediaRecorderUnavailable');
-   session.rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+   try{session.rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream)}catch{session.rec=new MediaRecorder(stream)}
    ewSpeechRecorder=session.rec;
    session.rec.ondataavailable=e=>{if(e.data?.size>0)chunks.push(e.data)};
    session.rec.onerror=()=>{if(run===ew298Run&&status.isConnected)status.textContent='Lỗi thu âm trên thiết bị.';ew2910Finish(session)};
@@ -375,7 +380,7 @@ async function ew298Speak(){
    if(ew2910Session===session)ew2910Session=null;
    if(run!==ew298Run||!button.isConnected)return;
    button.disabled=false;button.textContent='🎙️ Nói lại';
-   if(!blob||blob.size<1500){status.textContent='Không nhận được dữ liệu âm thanh. Hãy thử lại hoặc kiểm tra micro.';return}
+   if(!blob||blob.size<1500){status.textContent='Không nhận được dữ liệu âm thanh. Micro có thể đang bị ứng dụng khác chiếm dụng (cuộc gọi, ghi màn hình…) hoặc trình duyệt chưa được cấp quyền micro. Hãy thử lại.';return}
    if(ewSpeechAudioUrl)URL.revokeObjectURL(ewSpeechAudioUrl);
    ewSpeechAudioUrl=URL.createObjectURL(blob);
    const player=$('ew266-record-playback');
@@ -389,9 +394,9 @@ async function ew298Speak(){
   stream.getAudioTracks().forEach(t=>t.addEventListener('ended',()=>{if(!session.stopping)ew2910Finish(session)},{once:true}));
   if(session.rec)session.rec.start(ios?undefined:1000);
   button.disabled=false;button.textContent='■ Dừng nói';
-  status.textContent=ios?'Đang thu âm WAV trên iPhone. Nói để kiểm tra thanh âm lượng.':'Đang ghi âm và nhận diện tiếng Anh (tối đa 20 giây).';
-  if(ios){
-   f.textContent='Chế độ iPhone: ưu tiên ghi âm và nghe lại; tạm tắt phụ đề trực tiếp để tránh xung đột micro.';
+  status.textContent=ios?'Đang thu âm WAV trên iPhone. Nói để kiểm tra thanh âm lượng.':env.android?'Đang ghi âm (tối đa 20 giây). Hãy nói rồi bấm Dừng nói.':'Đang ghi âm và nhận diện tiếng Anh (tối đa 20 giây).';
+  if(env.mobile){
+   f.textContent=ios?'Chế độ iPhone: ưu tiên ghi âm và nghe lại; tạm tắt phụ đề trực tiếp để tránh xung đột micro.':'Chế độ điện thoại: ưu tiên ghi âm và nghe lại; tạm tắt phụ đề trực tiếp vì Chrome trên điện thoại thường không cho nhận diện giọng nói và ghi âm cùng lúc.';
   }else{
    const R=window.SpeechRecognition||window.webkitSpeechRecognition;
    if(!R)f.textContent='Trình duyệt chưa hỗ trợ phụ đề trực tiếp; ghi âm vẫn hoạt động.';
@@ -421,9 +426,10 @@ async function ew298Speak(){
   }
   ewSpeechTimer=setTimeout(()=>{if(run===ew298Run)ew2910Finish(session)},20000);
  }catch(e){
-  stream?.getTracks().forEach(t=>t.stop());
+  stream?.getTracks().forEach(t=>t.stop());try{preCtx?.close?.()}catch{}
   if(run===ew298Run){button.disabled=false;button.textContent='🎙️ Thử ghi âm lại';
-   status.textContent=e.name==='NotAllowedError'?'Micro bị từ chối. Hãy kiểm tra quyền micro.':e.name==='NotFoundError'?'Không tìm thấy micro.':'Không thể ghi âm: '+e.name}
+   const inAppHint=env.inApp?' Bạn đang mở trong ứng dụng (Zalo, Facebook…): hãy mở bằng Chrome hoặc Safari.':'';
+   status.textContent=(e.name==='NotAllowedError'?'Micro bị từ chối. Hãy cấp quyền micro cho trình duyệt (Cài đặt › Quyền của trang web › Micro).':e.name==='NotFoundError'?'Không tìm thấy micro.':e.name==='NotReadableError'?'Micro đang được ứng dụng khác sử dụng. Hãy tắt ứng dụng đó rồi thử lại.':'Không thể ghi âm: '+e.name)+inAppHint}
  }
 }
 function ew266Draw(){const s=ew266Session;if(!s||s.p!==page)return;document.body.classList.add('ew-focus');const t=ew266Type(s.p),q=s.pool[s.i],a=s.answers[s.i];let body='';if(!q){const n=s.answers.filter(x=>x.ok).length;body=`<div class="ew262-phrase"><h2>Hoàn thành lượt luyện!</h2><h1>${s.p==='speak'?s.answers.length+'/'+s.pool.length:Math.round(n/s.pool.length*100)+'%'}</h1><p>${s.p==='speak'?'Số câu đã tự luyện (không phải điểm phát âm)':n+'/'+s.pool.length+' câu đúng'}</p></div>${s.pool.map((x,i)=>s.answers[i]?.ok===false?`<div class="ew262-note"><b>${esc(x[1])}</b><p>${esc(x[4])}</p><p>Đáp án: ${esc(Array.isArray(x[2])?x[2][x[3]]:x[2])}</p></div>`:'').join('')}<button onclick="ew266Start('${s.p}',${s.id})">Luyện lại</button>`;}else{body=s.p==='speak'?`<h2>${esc(q[1])}</h2>`:ew272Prompt(q);if(s.p==='speak'){body+=`<p>${esc(q[4])}</p><div class="actions">${ew263Sound(q[1])}</div><div class="ew-speech-tools"><button id="ew298-main" onclick="ew298Speak()">🎙️ Bắt đầu nói & ghi âm</button><p class="muted">Ghi âm hoạt động độc lập với phụ đề. Chữ cập nhật khi trình duyệt hỗ trợ nhận diện trực tiếp; nếu nhận diện lỗi, bạn vẫn nghe lại được bản ghi.</p><div id="ew2912-meter" class="ew2912-meter" aria-hidden="true">${Array.from({length:19},()=>'<i class="ew2912-bar"></i>').join('')}</div><p id="ew2912-level" class="muted">Thanh âm lượng sẽ chuyển động khi micro thu được tiếng.</p><p id="ew266-voice" role="status" aria-live="polite"></p><p id="ew266-record-status" role="status">Chưa bắt đầu.</p><audio id="ew266-record-playback" controls hidden></audio></div>${a?'':'<button class="secondary" onclick="ew266Submit(\'self\')">Tôi đã tự luyện đọc</button>'}`;}else{if(Array.isArray(q[2]))body+=q[2].map((v,i)=>`<button class="option ${a&&i===q[3]?'right':a&&a.v===i?'wrong':''}" ${a?'disabled':''} onclick="ew266Submit(${i})"><span class="ew272-letter">${String.fromCharCode(65+i)}</span><span>${esc(v)}</span></button>`).join('');else body+=`<input id="ew266-input" aria-label="Câu trả lời" placeholder="Nhập tiếng Anh" value="${esc(a?.v||'')}" ${a?'disabled':''}>${a?'':'<button onclick="if($(\'ew266-input\').value.trim())ew266Submit($(\'ew266-input\').value)">Kiểm tra</button>'}`;if(a)body+=`<div class="ew263-feedback ${a.ok?'ok':'bad'}" role="status"><b>${a.ok?'Chính xác!':'Chưa chính xác'}</b><p>${esc(q[4])}</p><p>Đáp án: ${esc(Array.isArray(q[2])?q[2][q[3]]:q[2])}</p></div>`;}if(a)body+='<button onclick="ew266Next()">Tiếp tục →</button>';}
