@@ -60,8 +60,42 @@ const chatNorm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''
 // Anchored intent patterns: conservative offline alternatives, not AI semantic scoring.
 let grading={};
 function evaluateChat(q,a,si,ti){const n=chatNorm(a);if(!n)return {kind:'unknown',msg:'Hãy nhập câu trả lời.'};const matches=[q[2],...(q[4]||[])].some(x=>chatNorm(x)===n)||!!grading.patterns?.[ti]&&new RegExp(grading.patterns[ti]).test(n);const extra=(grading.extra||[]).find(r=>r[0]===ti&&r[3]===(matches?'style':'wrong')&&new RegExp(r[2]).test(n)!==r[1]);if(matches)return extra?{kind:extra[3],msg:extra[4],sample:extra[5]||q[2]}:{kind:'ok',msg:'Đúng nghĩa theo mẫu nhận diện. Cách diễn đạt phù hợp.'};const rule=(grading.rules||[]).find(r=>r[0]===ti&&new RegExp(r[1]).test(n));if(rule)return {kind:'grammar',msg:rule[2],sample:rule[3]};return extra?{kind:extra[3],msg:extra[4],sample:extra[5]||q[2]}:{kind:'unknown',msg:'Chưa đủ dữ liệu để đánh giá câu này. Câu có thể đúng; hãy đối chiếu với mẫu.',sample:q[2]};}
-function checkChat(){if(chatOK)return;let q=scenarios[scene][3][turn],a=$('chatInput').value.trim();if(!a)return;let r=evaluateChat(q,a,scene,turn);let labels={ok:'✓ Đúng nghĩa',style:'✓ Đúng nghĩa – Có thể nói hay hơn',grammar:'✓ Đúng ý – Cần sửa ngữ pháp',wrong:'✗ Chưa đúng ý nghĩa',unknown:'? Chưa xác định'};let pass=['ok','style','grammar'].includes(r.kind);if(pass)acceptChat(q,a,'');let f=$('chatFeedback');f.className='smart-feedback '+r.kind;f.replaceChildren();let h=document.createElement('strong');h.textContent=labels[r.kind];let d=document.createElement('span');d.textContent=r.msg;f.append(h,d);if(r.sample){let sample=document.createElement('b');sample.textContent='Gợi ý: '+r.sample;let listen=document.createElement('button');listen.type='button';listen.className='secondary';listen.textContent='🔊 Nghe câu gợi ý';listen.onclick=()=>say(r.sample);f.append(sample,listen)}if(r.kind==='unknown'){let btn=document.createElement('button');btn.type='button';btn.className='secondary';btn.textContent='Tôi đã đối chiếu và câu đúng nghĩa';btn.onclick=()=>{acceptChat(q,a,'Đã tự xác nhận đúng nghĩa.');f.className='smart-feedback unknown'};f.append(btn)}}
+async function checkChat(){if(chatOK)return;const q=scenarios[scene][3][turn],a=$('chatInput').value.trim();if(!a)return;const btn=document.querySelector('#chatForm button:not([type])');if(btn){btn.disabled=true;btn.textContent='🤖 AI đang chấm…'}const tk=chatToken;let res;try{res=await chatAI(q,a)}catch(e){res={ok:false,why:'Lỗi kết nối.'}}if(tk!==chatToken)return;if(btn){btn.textContent='Kiểm tra';btn.disabled=!!chatOK}if(!res.ok){const bx=$('chatAI');if(bx)bx.replaceChildren();checkChatLocal('AI chưa chấm được ('+res.why+') nên dùng bộ chấm tự động.')}}
+function checkChatLocal(note){if(chatOK)return;let q=scenarios[scene][3][turn],a=$('chatInput').value.trim();if(!a)return;let r=evaluateChat(q,a,scene,turn);let labels={ok:'✓ Đúng nghĩa',style:'✓ Đúng nghĩa – Có thể nói hay hơn',grammar:'✓ Đúng ý – Cần sửa ngữ pháp',wrong:'✗ Chưa đúng ý nghĩa',unknown:'? Chưa xác định'};let pass=['ok','style','grammar'].includes(r.kind);if(pass)acceptChat(q,a,'');let f=$('chatFeedback');f.className='smart-feedback '+r.kind;f.replaceChildren();if(note){let nn=document.createElement('small');nn.textContent=note;f.append(nn)}let h=document.createElement('strong');h.textContent=labels[r.kind];let d=document.createElement('span');d.textContent=r.msg;f.append(h,d);if(r.sample){let sample=document.createElement('b');sample.textContent='Gợi ý: '+r.sample;let listen=document.createElement('button');listen.type='button';listen.className='secondary';listen.textContent='🔊 Nghe câu gợi ý';listen.onclick=()=>say(r.sample);f.append(sample,listen)}if(r.kind==='unknown'){let btn=document.createElement('button');btn.type='button';btn.className='secondary';btn.textContent='Tôi đã đối chiếu và câu đúng nghĩa';btn.onclick=()=>{acceptChat(q,a,'Đã tự xác nhận đúng nghĩa.');f.className='smart-feedback unknown'};f.append(btn)}}
 function acceptChat(q,a,msg){if(chatOK)return;chatOK=true;chatLog.push([q[0],a]);$('chatFeedback').textContent=msg;$('chatNext').disabled=false;$('chatInput').disabled=true;$('chatRecord').disabled=true}
+async function chatAI(q,a){
+ let box=$('chatAI');if(!box){box=document.createElement('div');box.id='chatAI';box.setAttribute('aria-live','polite');$('chatFeedback').after(box)}
+ box.replaceChildren();$('chatFeedback').replaceChildren();$('chatFeedback').className='';
+ const fail=why=>({ok:false,why});
+ if(a.length>500)return fail('câu quá dài, tối đa 500 ký tự');
+ if(typeof ewClient==='undefined'||!ewClient||!ewUser)return fail('chưa đăng nhập');
+ const {data:au,error:ae}=await ewClient.auth.getSession();
+ if(ae||!au?.session?.access_token)return fail('phiên đăng nhập hết hạn');
+ const tk=chatToken;
+ let res,r;
+ try{
+  res=await fetch('https://nqqcscssmeacyurogjyn.supabase.co/functions/v1/ew-writing-ai',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_fVS9s0yn9DolsOqxtF2-7w_Eit15j45','Authorization':'Bearer '+au.session.access_token},body:JSON.stringify({prompt:'Tình huống hội thoại. Nhân vật nói: "'+q[0]+'" Người học cần nói ý: '+q[3],answer:a,reference:q[2]}),cache:'no-store'});
+  r=await res.json().catch(()=>({}));
+ }catch(e){return fail('lỗi kết nối')}
+ if(tk!==chatToken)return {ok:true};
+ if(!res.ok)return fail(res.status===403?'AI chưa mở cho tài khoản này':res.status===429?'đã hết lượt AI hôm nay':res.status===401?'phiên đăng nhập không hợp lệ':'AI tạm thời chưa hoạt động');
+ const M={correct:'Đúng ý nghĩa',wrong:'Chưa đúng ý nghĩa',uncertain:'Chưa xác định rõ ý nghĩa'},G={correct:'Ngữ pháp phù hợp',wrong:'Cần sửa ngữ pháp',not_checked:'Chưa đánh giá ngữ pháp'};
+ if(!M[r.meaning_status]||!G[r.grammar_status]||['meaning_feedback','grammar_feedback','corrected_sentence','full_explanation'].some(k=>typeof r[k]!=='string'))return fail('AI trả dữ liệu chưa đúng định dạng');
+ const w=document.createElement('div');w.className='ew-writing-result ew-ai-result';
+ const add=(tag,t,cls)=>{const e=document.createElement(tag);e.textContent=t;if(cls)e.className=cls;w.append(e);return e};
+ add('h3','🤖 Giáo viên AI nhận xét');
+ add('p',(r.meaning_status==='correct'?'✓ ':r.meaning_status==='wrong'?'✕ ':'? ')+M[r.meaning_status]+' · '+(r.grammar_status==='wrong'?'! ':r.grammar_status==='correct'?'✓ ':'')+G[r.grammar_status]).style.fontWeight='700';
+ if(r.meaning_feedback)add('p',r.meaning_feedback);
+ if(r.grammar_feedback)add('p',r.grammar_feedback);
+ if(r.corrected_sentence){const c=add('p','Câu sửa / gợi ý: '+r.corrected_sentence);c.style.fontWeight='700';const l=document.createElement('button');l.type='button';l.className='secondary';l.textContent='🔊 Nghe';l.onclick=()=>say(r.corrected_sentence);w.append(l)}
+ if(r.full_explanation)add('p',r.full_explanation);
+ if(r.meaning_status==='uncertain'){const u=document.createElement('button');u.type='button';u.className='secondary';u.textContent='Tôi đã đối chiếu và câu đúng nghĩa';u.onclick=()=>{acceptChat(q,a,'Đã tự xác nhận đúng nghĩa.')};w.append(u)}
+ if(r.meaning_status==='wrong'){add('p','Bạn thử viết lại câu nhé. Gợi ý: '+q[2],'muted')}
+ add('p','AI có thể mắc lỗi; hãy đối chiếu khi cần. Không cộng XP.','muted');
+ box.append(w);
+ if(r.meaning_status==='correct'&&!chatOK){acceptChat(q,a,r.grammar_status==='wrong'?'✓ Đúng ý – cần sửa ngữ pháp (xem nhận xét AI bên dưới).':'✓ Đúng ý nghĩa.')}
+ return {ok:true};
+}
 function recordChat(){voiceStart($('chatFeedback'),$('chatRecord'),t=>{if(chatOK||!$('chatInput'))return;$('chatInput').value=t;checkChat()})}
 function nextChat(){if(!chatOK)return;turn++;if(turn<scenarios[scene][3].length){newChatTurn();return}chatToken++;let seconds=Math.round((Date.now()-chatStart)/1000);let old=chatStats[scene]||{count:0};chatStats[scene]={count:old.count+1,seconds};save('ew_chat_v1',chatStats);app.innerHTML=`<div class="panel"><h1>🎉 Well done!</h1><p>Hoàn thành ${turn} lượt hội thoại trong ${seconds} giây.</p><p>Thời gian gồm cả lúc đọc và xem gợi ý.</p><button onclick="go('chat')">Chọn tình huống khác</button> <button class="secondary" onclick="startChat(${scene})">Luyện lại</button></div>`}
 
