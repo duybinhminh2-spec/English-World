@@ -55,7 +55,7 @@ function chatHub(){voiceCancel();chatToken++;chatMic?.abort();const art=['home',
 function lessonChatList(){app.innerHTML='<h1>Hội thoại theo bài học</h1><div class="card">'+lessons.map((l,i)=>`<button class="option" ${l.is_premium&&!premium?'':unlocked(i)?'':'disabled'} onclick="begin(${i},'chat')">${esc(l.title)}</button>`).join('')+'</div>'}
 async function startChat(i){if(!ewUser||!ewReady){go('account');return}if(!scenarios[i])return;clearContent();app.innerHTML='<div class="panel">Đang tải hội thoại…</div>';const pending=requestToken+1;try{const c=await getContent('conversation_contents','conversation_id',scenarios[i].id);if(c===undefined)return;if(!c){lockedContent();return}scenarios[i][3]=c.turns||c;grading=c.grading||{};scene=i;turn=0;chatLog=[];chatStart=Date.now();newChatTurn()}catch(e){if(pending===requestToken)app.textContent='Không tải được hội thoại. Hãy thử lại.'}}
 function newChatTurn(){voiceCancel();chatToken++;chatHint=false;chatOK=false;drawChat();say(scenarios[scene][3][turn][0])}
-function drawChat(){let s=scenarios[scene],q=s[3][turn];app.innerHTML=`<div class="panel"><button class="secondary" onclick="go('chat')">← Tình huống</button><h2>${s[0]} ${s[1]}</h2><p>Lượt ${turn+1}/${s[3].length}</p><div class="track"><i style="width:${turn/s[3].length*100}%"></i></div><label><input type="checkbox" id="chatSub" ${chatSub?'checked':''}> Phụ đề tiếng Việt</label><div class="chat-log">${chatLog.map(([a,b])=>`<div class="bubble">${esc(a)}</div><div class="bubble mine">${esc(b)}</div>`).join('')}<div class="bubble"><b>Nhân vật</b><p>${esc(q[0])}</p><small id="chatTranslation" ${chatSub?'':'hidden'}>${esc(q[1])}</small><div class="actions"><button id="chatAudio" class="secondary">🔊 Nghe</button><button id="chatSlow" class="secondary">Nghe chậm</button></div></div></div><p>Mục tiêu: ${esc(q[3])}</p><form id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Nhập câu tiếng Anh" ${chatOK?'disabled':''}><div class="actions"><button ${chatOK?'disabled':''}>Kiểm tra</button><button type="button" class="secondary" id="chatRecord" ${chatOK?'disabled':''}>🎙️ Nói</button><button type="button" class="secondary" id="chatHelp">Gợi ý</button></div></form><div id="chatFeedback" aria-live="polite"></div><p id="chatHint" hidden>${esc(q[2])}</p><button id="chatNext" onclick="nextChat()" ${chatOK?'':'disabled'}>Tiếp tục →</button></div>`;$('chatSub').onchange=e=>{chatSub=e.target.checked;$('chatTranslation').hidden=!chatSub};$('chatAudio').onclick=()=>say(q[0]);$('chatSlow').onclick=()=>say(q[0],.6);$('chatHelp').onclick=()=>{chatHint=true;$('chatHint').hidden=false;say(q[2])};$('chatForm').onsubmit=e=>{e.preventDefault();checkChat()};$('chatRecord').onclick=recordChat}
+function drawChat(){let s=scenarios[scene],q=s[3][turn];app.innerHTML=`<div class="panel"><button class="secondary" onclick="go('chat')">← Tình huống</button><h2>${s[0]} ${s[1]}</h2><p>Lượt ${turn+1}/${s[3].length}</p><div class="track"><i style="width:${turn/s[3].length*100}%"></i></div>${(q[5]&&q[5].stage)?`<p><b>Chặng ${q[5].stage}/3 · ${['Khởi động','Tình huống thật','Thử thách'][q[5].stage-1]||''}</b></p>`:''}<label><input type="checkbox" id="chatSub" ${chatSub?'checked':''}> Phụ đề tiếng Việt</label><div class="chat-log">${chatLog.map(([a,b])=>`<div class="bubble">${esc(a)}</div><div class="bubble mine">${esc(b)}</div>`).join('')}<div class="bubble"><b>Nhân vật</b><p>${esc(q[0])}</p><small id="chatTranslation" ${chatSub?'':'hidden'}>${esc(q[1])}</small><div class="actions"><button id="chatAudio" class="secondary">🔊 Nghe</button><button id="chatSlow" class="secondary">Nghe chậm</button></div></div></div>${(q[5]&&/^[a-z0-9-]+$/.test(q[5].img||''))?`<p style="text-align:center"><img src="images/${q[5].img}.svg" alt="" style="max-width:220px;width:100%;border-radius:14px" onerror="this.parentNode.hidden=true"></p>`:''}<p>Mục tiêu: ${esc(q[3])}</p><form id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Nhập câu tiếng Anh" ${chatOK?'disabled':''}><div class="actions"><button ${chatOK?'disabled':''}>Kiểm tra</button><button type="button" class="secondary" id="chatRecord" ${chatOK?'disabled':''}>🎙️ Nói</button><button type="button" class="secondary" id="chatHelp">Gợi ý</button></div></form><div id="chatFeedback" aria-live="polite"></div><p id="chatHint" hidden>${esc(q[2])}</p><button id="chatNext" onclick="nextChat()" ${chatOK?'':'disabled'}>Tiếp tục →</button></div>`;$('chatSub').onchange=e=>{chatSub=e.target.checked;$('chatTranslation').hidden=!chatSub};$('chatAudio').onclick=()=>say(q[0]);$('chatSlow').onclick=()=>say(q[0],.6);$('chatHelp').onclick=()=>{chatHint=true;$('chatHint').hidden=false;say(q[2])};$('chatForm').onsubmit=e=>{e.preventDefault();checkChat()};$('chatRecord').onclick=recordChat}
 const chatNorm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").replace(/\bi'd\b/g,'i would').replace(/\bi'm\b/g,'i am').replace(/\bit's\b/g,'it is').replace(/\bthat's\b/g,'that is').replace(/[^a-z0-9 ]/g,' ').trim().replace(/\s+/g,' ');
 // Anchored intent patterns: conservative offline alternatives, not AI semantic scoring.
 let grading={};
@@ -77,7 +77,7 @@ function voiceStart(f,button,done,onInterim){
  const v={r,button,label:button.textContent,timer:null};activeVoice=v;let finished=false;
  const valid=()=>activeVoice===v&&f.isConnected;
  const cleanup=()=>{if(activeVoice===v){activeVoice=null;clearTimeout(v.timer);button.textContent=v.label}};
- const errors={'network':'Chrome không kết nối được máy chủ nhận diện giọng nói. Micro có thể vẫn ghi âm tốt. Thử cập nhật Chrome, kiểm tra mạng/VPN, hoặc dùng ghi âm nghe lại.','not-allowed':'Trình duyệt hoặc hệ điều hành từ chối quyền nhận diện. Kiểm tra quyền micro của Chrome/Safari.','service-not-allowed':'Dịch vụ nhận diện bị từ chối. Trên iPhone: vào Cài đặt › Cài đặt chung › Bàn phím, bật “Đọc chính tả” (và Siri). Hoặc thử trình duyệt khác.','audio-capture':'Không lấy được âm thanh từ micro. Kiểm tra thiết bị đầu vào.','no-speech':'Không nghe thấy lời nói. Hãy thử lại và nói gần micro.','aborted':'Chrome đã hủy nhận diện. Nếu ghi âm nghe lại vẫn tốt, lỗi có thể nằm ở dịch vụ nhận diện chứ không phải micro. Hãy thử lại sau.','language-not-supported':'Dịch vụ không hỗ trợ ngôn ngữ đã chọn.'};
+ const errors={'network':'Chrome không kết nối được máy chủ nhận diện giọng nói. Micro có thể vẫn ghi âm tốt. Thử cập nhật Chrome, kiểm tra mạng/VPN, hoặc dùng ghi âm nghe lại.','not-allowed':'Trình duyệt hoặc hệ điều hành từ chối quyền nhận diện. Kiểm tra quyền micro của Chrome/Safari.','service-not-allowed':'Dịch vụ nhận diện bị trình duyệt từ chối. Thử trình duyệt khác.','audio-capture':'Không lấy được âm thanh từ micro. Kiểm tra thiết bị đầu vào.','no-speech':'Không nghe thấy lời nói. Hãy thử lại và nói gần micro.','aborted':'Chrome đã hủy nhận diện. Nếu ghi âm nghe lại vẫn tốt, lỗi có thể nằm ở dịch vụ nhận diện chứ không phải micro. Hãy thử lại sau.','language-not-supported':'Dịch vụ không hỗ trợ ngôn ngữ đã chọn.'};
  r.lang='en-US';r.continuous=false;r.interimResults=!!onInterim;r.maxAlternatives=1;
  r.onstart=()=>{if(valid())f.textContent='Đang nghe… Hãy nói tiếng Anh.'};
  r.onaudiostart=()=>{if(valid())f.textContent='Micro đã nhận âm thanh. Hãy nói tiếng Anh.'};
@@ -232,13 +232,13 @@ function ew299Diff(expected,heard){
 }
 function ew299Render(f,expected,heard,final){
  if(!f?.isConnected)return;
- f.replaceChildren();const heading=document.createElement('p');heading.textContent=final?'Trình duyệt nhận diện được:':'Đang nhận diện trực tiếp (có thể thay đổi):';f.append(heading);
+ f.replaceChildren();const heading=document.createElement('p');heading.textContent=final?'Chrome nhận diện được:':'Đang nhận diện trực tiếp (có thể thay đổi):';f.append(heading);
  const spoken=document.createElement('div');spoken.className='ew299-live';spoken.textContent=heard||'Đang chờ lời nói…';f.append(spoken);
  if(!final||!heard)return;
  const d=ew299Diff(expected,heard),score=document.createElement('p');score.textContent='Khớp nội dung nhận diện: '+d.pct+'% ('+d.matched+'/'+d.total+' từ mẫu). Không phải điểm phát âm.';f.append(score);
  const marks=document.createElement('div');marks.className='ew299-diff';marks.setAttribute('aria-label','Đối chiếu từ');
  for(const [kind,word] of d.items){const span=document.createElement('span');span.className='ew299-'+kind;span.textContent=word;span.title=({ok:'Trùng câu mẫu',different:'Từ khác câu mẫu',extra:'Từ nhận diện thêm',missing:'Từ thiếu so với câu mẫu'})[kind];marks.append(span)}f.append(marks);
- const hint=document.createElement('p');hint.className='muted';hint.textContent='Chữ là kết quả trình duyệt dự đoán từ âm thanh; khi phát âm chưa rõ, trình duyệt vẫn có thể tự đoán thành câu đúng.';f.append(hint);
+ const hint=document.createElement('p');hint.className='muted';hint.textContent='Chữ là kết quả Chrome dự đoán từ âm thanh; khi phát âm chưa rõ Chrome vẫn có thể tự đoán thành câu đúng.';f.append(hint);
 }
 // V2.9.11: iOS audio-first recording; desktop live transcription preserved.
 // V2.9.12: live audio level meter + iOS uncompressed WAV fallback.
@@ -252,13 +252,13 @@ function ew2912Wave(samples, sampleRate){
  for(let i=0;i<length;i++){const x=Math.max(-1,Math.min(1,samples[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}
  return new Blob([out],{type:'audio/wav'});
 }
-function ew2912Meter(session,stream,ios,pre){
+function ew2912Meter(session,stream,ios){
  const el=$('ew2912-meter'),caption=$('ew2912-level');
- if(!el){try{pre?.close?.()}catch{}return}
+ if(!el)return;
  const AudioCtx=window.AudioContext||window.webkitAudioContext;
  if(!AudioCtx){if(caption)caption.textContent='Không hỗ trợ đo âm lượng trên trình duyệt này.';return}
  try{
-  const ctx=pre||new AudioCtx(),source=ctx.createMediaStreamSource(stream),analyser=ctx.createAnalyser();
+  const ctx=new AudioCtx(),source=ctx.createMediaStreamSource(stream),analyser=ctx.createAnalyser();
   analyser.fftSize=1024;analyser.smoothingTimeConstant=.7;source.connect(analyser);
   const bars=Array.from(el.querySelectorAll('.ew2912-bar'));
   const data=new Uint8Array(analyser.fftSize);let frame=0,peak=0;
@@ -313,15 +313,6 @@ function ew2912PcmBlob(session){
  }
  return ew2912Wave(resampled,targetRate);
 }
-// V2.9.39: detect phone / in-app browsers for the speaking recorder.
-function ew2940Check(){
- const f=$('ew266-voice'),b=$('ew2940-check'),s=ew266Session;
- if(!f||!b||!s||s.p!=='speak')return;
- if(ew2910Session&&!ew2910Session.stopping){f.textContent='Hãy bấm Dừng nói để kết thúc ghi âm trước, rồi bấm Kiểm tra phát âm.';return}
- const expected=s.pool[s.i]?.[1]||'';
- voiceStart(f,b,t=>ew299Render(f,expected,t,true),t=>ew299Render(f,expected,t,false));
-}
-function ew2939Env(){const ua=navigator.userAgent||'';const ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const android=/Android/i.test(ua);const inApp=/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|MicroMessenger|TikTok|Snapchat|; wv\)/i.test(ua);return {ios,android,mobile:ios||android,inApp}}
 let ew2910Session=null;
 function ew2910Mime(){
  if(!window.MediaRecorder?.isTypeSupported)return '';
@@ -349,30 +340,27 @@ async function ew298Speak(){
  ewSpeechCleanup();const run=++ew298Run;f.replaceChildren();
  const expected=s.pool[s.i]?.[1]||'';
  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){
-  status.textContent=ew2939Env().inApp?'Bạn đang mở trang trong một ứng dụng (Zalo, Facebook, Messenger…); các ứng dụng này thường chặn micro. Hãy bấm nút ⋮ hoặc “Mở bằng trình duyệt” để mở bằng Chrome hoặc Safari rồi ghi âm.':'Thiết bị cần HTTPS và quyền micro. Hãy thử Safari hoặc Chrome mới nhất.';return;
+  status.textContent='Thiết bị cần HTTPS và quyền micro. Hãy thử Safari hoặc Chrome mới nhất.';return;
  }
- const env=ew2939Env(),ios=env.ios;
- // Create the AudioContext inside the tap, before any await: iOS keeps a late one suspended and records silence.
- let preCtx=null;if(env.mobile){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){preCtx=new AC();preCtx.resume?.().catch(()=>{})}}catch{}}
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  let stream=null;
  try{
   button.disabled=true;status.textContent='Đang kết nối micro…';
   // Mono and no forced echo processing: some iOS devices produce silent files when
   // speech recognition and browser audio processing compete for the same microphone.
-  const wanted={audio:ios?{channelCount:1}:{echoCancellation:true,noiseSuppression:true}};
-   try{stream=await navigator.mediaDevices.getUserMedia(wanted)}catch(e0){if(e0&&(e0.name==='OverconstrainedError'||e0.name==='TypeError'))stream=await navigator.mediaDevices.getUserMedia({audio:true});else throw e0}
+  stream=await navigator.mediaDevices.getUserMedia({audio:ios?{channelCount:1}:{echoCancellation:true,noiseSuppression:true}});
   if(run!==ew298Run||!button.isConnected){stream.getTracks().forEach(t=>t.stop());return}
   const mime=ew2910Mime();
   // On iOS use Web Audio PCM capture and WAV playback; MediaRecorder is a fallback.
   const session={run,rec:null,iosPcm:false,recognition:null,stopping:false,
    closeStream(){if(this.closed)return;this.closed=true;stream.getTracks().forEach(t=>t.stop())}};
   ew2910Session=session;
-  ew2912Meter(session,stream,ios,preCtx);preCtx=null;
+  ew2912Meter(session,stream,ios);
   session.iosPcm=!!(ios&&session.processor);
   const chunks=[];
   if(!session.iosPcm){
    if(!window.MediaRecorder)throw new Error('MediaRecorderUnavailable');
-   try{session.rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream)}catch{session.rec=new MediaRecorder(stream)}
+   session.rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
    ewSpeechRecorder=session.rec;
    session.rec.ondataavailable=e=>{if(e.data?.size>0)chunks.push(e.data)};
    session.rec.onerror=()=>{if(run===ew298Run&&status.isConnected)status.textContent='Lỗi thu âm trên thiết bị.';ew2910Finish(session)};
@@ -387,7 +375,7 @@ async function ew298Speak(){
    if(ew2910Session===session)ew2910Session=null;
    if(run!==ew298Run||!button.isConnected)return;
    button.disabled=false;button.textContent='🎙️ Nói lại';
-   if(!blob||blob.size<1500){status.textContent='Không nhận được dữ liệu âm thanh. Micro có thể đang bị ứng dụng khác chiếm dụng (cuộc gọi, ghi màn hình…) hoặc trình duyệt chưa được cấp quyền micro. Hãy thử lại.';return}
+   if(!blob||blob.size<1500){status.textContent='Không nhận được dữ liệu âm thanh. Hãy thử lại hoặc kiểm tra micro.';return}
    if(ewSpeechAudioUrl)URL.revokeObjectURL(ewSpeechAudioUrl);
    ewSpeechAudioUrl=URL.createObjectURL(blob);
    const player=$('ew266-record-playback');
@@ -401,9 +389,9 @@ async function ew298Speak(){
   stream.getAudioTracks().forEach(t=>t.addEventListener('ended',()=>{if(!session.stopping)ew2910Finish(session)},{once:true}));
   if(session.rec)session.rec.start(ios?undefined:1000);
   button.disabled=false;button.textContent='■ Dừng nói';
-  status.textContent=ios?'Đang thu âm WAV trên iPhone. Nói để kiểm tra thanh âm lượng.':env.android?'Đang ghi âm (tối đa 20 giây). Hãy nói rồi bấm Dừng nói.':'Đang ghi âm và nhận diện tiếng Anh (tối đa 20 giây).';
-  if(env.mobile){
-   f.textContent=ios?'Chế độ iPhone: ưu tiên ghi âm và nghe lại; tạm tắt phụ đề trực tiếp để tránh xung đột micro. Muốn xem kết quả nhận diện, bấm “Kiểm tra phát âm” (nút này không ghi âm).':'Chế độ điện thoại: ưu tiên ghi âm và nghe lại; tạm tắt phụ đề trực tiếp vì Chrome trên điện thoại thường không cho nhận diện giọng nói và ghi âm cùng lúc. Muốn xem kết quả nhận diện, bấm “Kiểm tra phát âm” (nút này không ghi âm).';
+  status.textContent=ios?'Đang thu âm WAV trên iPhone. Nói để kiểm tra thanh âm lượng.':'Đang ghi âm và nhận diện tiếng Anh (tối đa 20 giây).';
+  if(ios){
+   f.textContent='Chế độ iPhone: ưu tiên ghi âm và nghe lại; tạm tắt phụ đề trực tiếp để tránh xung đột micro.';
   }else{
    const R=window.SpeechRecognition||window.webkitSpeechRecognition;
    if(!R)f.textContent='Trình duyệt chưa hỗ trợ phụ đề trực tiếp; ghi âm vẫn hoạt động.';
@@ -433,13 +421,12 @@ async function ew298Speak(){
   }
   ewSpeechTimer=setTimeout(()=>{if(run===ew298Run)ew2910Finish(session)},20000);
  }catch(e){
-  stream?.getTracks().forEach(t=>t.stop());try{preCtx?.close?.()}catch{}
+  stream?.getTracks().forEach(t=>t.stop());
   if(run===ew298Run){button.disabled=false;button.textContent='🎙️ Thử ghi âm lại';
-   const inAppHint=env.inApp?' Bạn đang mở trong ứng dụng (Zalo, Facebook…): hãy mở bằng Chrome hoặc Safari.':'';
-   status.textContent=(e.name==='NotAllowedError'?'Micro bị từ chối. Hãy cấp quyền micro cho trình duyệt (Cài đặt › Quyền của trang web › Micro).':e.name==='NotFoundError'?'Không tìm thấy micro.':e.name==='NotReadableError'?'Micro đang được ứng dụng khác sử dụng. Hãy tắt ứng dụng đó rồi thử lại.':'Không thể ghi âm: '+e.name)+inAppHint}
+   status.textContent=e.name==='NotAllowedError'?'Micro bị từ chối. Hãy kiểm tra quyền micro.':e.name==='NotFoundError'?'Không tìm thấy micro.':'Không thể ghi âm: '+e.name}
  }
 }
-function ew266Draw(){const s=ew266Session;if(!s||s.p!==page)return;document.body.classList.add('ew-focus');const t=ew266Type(s.p),q=s.pool[s.i],a=s.answers[s.i];let body='';if(!q){const n=s.answers.filter(x=>x.ok).length;body=`<div class="ew262-phrase"><h2>Hoàn thành lượt luyện!</h2><h1>${s.p==='speak'?s.answers.length+'/'+s.pool.length:Math.round(n/s.pool.length*100)+'%'}</h1><p>${s.p==='speak'?'Số câu đã tự luyện (không phải điểm phát âm)':n+'/'+s.pool.length+' câu đúng'}</p></div>${s.pool.map((x,i)=>s.answers[i]?.ok===false?`<div class="ew262-note"><b>${esc(x[1])}</b><p>${esc(x[4])}</p><p>Đáp án: ${esc(Array.isArray(x[2])?x[2][x[3]]:x[2])}</p></div>`:'').join('')}<button onclick="ew266Start('${s.p}',${s.id})">Luyện lại</button>`;}else{body=s.p==='speak'?`<h2>${esc(q[1])}</h2>`:ew272Prompt(q);if(s.p==='speak'){body+=`<p>${esc(q[4])}</p><div class="actions">${ew263Sound(q[1])}</div><div class="ew-speech-tools"><button id="ew298-main" onclick="ew298Speak()">🎙️ Bắt đầu nói & ghi âm</button>${ew2939Env().mobile&&(window.SpeechRecognition||window.webkitSpeechRecognition)?`<button id="ew2940-check" class="secondary" onclick="ew2940Check()">🔍 Kiểm tra phát âm (không ghi âm)</button>`:''}<p class="muted">Ghi âm hoạt động độc lập với phụ đề. Chữ cập nhật khi trình duyệt hỗ trợ nhận diện trực tiếp; nếu nhận diện lỗi, bạn vẫn nghe lại được bản ghi.</p><div id="ew2912-meter" class="ew2912-meter" aria-hidden="true">${Array.from({length:19},()=>'<i class="ew2912-bar"></i>').join('')}</div><p id="ew2912-level" class="muted">Thanh âm lượng sẽ chuyển động khi micro thu được tiếng.</p><p id="ew266-voice" role="status" aria-live="polite"></p><p id="ew266-record-status" role="status">Chưa bắt đầu.</p><audio id="ew266-record-playback" controls hidden></audio></div>${a?'':'<button class="secondary" onclick="ew266Submit(\'self\')">Tôi đã tự luyện đọc</button>'}`;}else{if(Array.isArray(q[2]))body+=q[2].map((v,i)=>`<button class="option ${a&&i===q[3]?'right':a&&a.v===i?'wrong':''}" ${a?'disabled':''} onclick="ew266Submit(${i})"><span class="ew272-letter">${String.fromCharCode(65+i)}</span><span>${esc(v)}</span></button>`).join('');else body+=`<input id="ew266-input" aria-label="Câu trả lời" placeholder="Nhập tiếng Anh" value="${esc(a?.v||'')}" ${a?'disabled':''}>${a?'':'<button onclick="if($(\'ew266-input\').value.trim())ew266Submit($(\'ew266-input\').value)">Kiểm tra</button>'}`;if(a)body+=`<div class="ew263-feedback ${a.ok?'ok':'bad'}" role="status"><b>${a.ok?'Chính xác!':'Chưa chính xác'}</b><p>${esc(q[4])}</p><p>Đáp án: ${esc(Array.isArray(q[2])?q[2][q[3]]:q[2])}</p></div>`;}if(a)body+='<button onclick="ew266Next()">Tiếp tục →</button>';}
+function ew266Draw(){const s=ew266Session;if(!s||s.p!==page)return;document.body.classList.add('ew-focus');const t=ew266Type(s.p),q=s.pool[s.i],a=s.answers[s.i];let body='';if(!q){const n=s.answers.filter(x=>x.ok).length;body=`<div class="ew262-phrase"><h2>Hoàn thành lượt luyện!</h2><h1>${s.p==='speak'?s.answers.length+'/'+s.pool.length:Math.round(n/s.pool.length*100)+'%'}</h1><p>${s.p==='speak'?'Số câu đã tự luyện (không phải điểm phát âm)':n+'/'+s.pool.length+' câu đúng'}</p></div>${s.pool.map((x,i)=>s.answers[i]?.ok===false?`<div class="ew262-note"><b>${esc(x[1])}</b><p>${esc(x[4])}</p><p>Đáp án: ${esc(Array.isArray(x[2])?x[2][x[3]]:x[2])}</p></div>`:'').join('')}<button onclick="ew266Start('${s.p}',${s.id})">Luyện lại</button>`;}else{body=s.p==='speak'?`<h2>${esc(q[1])}</h2>`:ew272Prompt(q);if(s.p==='speak'){body+=`<p>${esc(q[4])}</p><div class="actions">${ew263Sound(q[1])}</div><div class="ew-speech-tools"><button id="ew298-main" onclick="ew298Speak()">🎙️ Bắt đầu nói & ghi âm</button><p class="muted">Ghi âm hoạt động độc lập với phụ đề. Chữ cập nhật khi trình duyệt hỗ trợ nhận diện trực tiếp; nếu nhận diện lỗi, bạn vẫn nghe lại được bản ghi.</p><div id="ew2912-meter" class="ew2912-meter" aria-hidden="true">${Array.from({length:19},()=>'<i class="ew2912-bar"></i>').join('')}</div><p id="ew2912-level" class="muted">Thanh âm lượng sẽ chuyển động khi micro thu được tiếng.</p><p id="ew266-voice" role="status" aria-live="polite"></p><p id="ew266-record-status" role="status">Chưa bắt đầu.</p><audio id="ew266-record-playback" controls hidden></audio></div>${a?'':'<button class="secondary" onclick="ew266Submit(\'self\')">Tôi đã tự luyện đọc</button>'}`;}else{if(Array.isArray(q[2]))body+=q[2].map((v,i)=>`<button class="option ${a&&i===q[3]?'right':a&&a.v===i?'wrong':''}" ${a?'disabled':''} onclick="ew266Submit(${i})"><span class="ew272-letter">${String.fromCharCode(65+i)}</span><span>${esc(v)}</span></button>`).join('');else body+=`<input id="ew266-input" aria-label="Câu trả lời" placeholder="Nhập tiếng Anh" value="${esc(a?.v||'')}" ${a?'disabled':''}>${a?'':'<button onclick="if($(\'ew266-input\').value.trim())ew266Submit($(\'ew266-input\').value)">Kiểm tra</button>'}`;if(a)body+=`<div class="ew263-feedback ${a.ok?'ok':'bad'}" role="status"><b>${a.ok?'Chính xác!':'Chưa chính xác'}</b><p>${esc(q[4])}</p><p>Đáp án: ${esc(Array.isArray(q[2])?q[2][q[3]]:q[2])}</p></div>`;}if(a)body+='<button onclick="ew266Next()">Tiếp tục →</button>';}
 app.innerHTML=`<section class="panel ew262 ew263 ew266"><button class="secondary" onclick="go('${s.p}')">← Chọn chủ đề</button><small>PRACTICE CENTER</small><h1>${t[1]} ${t[0]}</h1><p>${esc(ewPilotLessons[s.id].title)}</p><div class="ew265-progress-label"><span>Đã trả lời</span><b>${s.answers.length}/${s.pool.length}</b></div><div class="track"><i style="width:${s.answers.length/s.pool.length*100}%"></i></div>${body}<p class="muted">Bản thử nghiệm · Không ghi XP hoặc tiến độ.</p></section>`;}
 
 function ew27Road(){const names=['First Conversations · Những cuộc trò chuyện đầu tiên','Personal Information · Thông tin cá nhân','People & Family · Con người và gia đình','The World Around Us · Thế giới xung quanh','Everyday Life · Cuộc sống hằng ngày','Practical English · Tiếng Anh thực tế'];app.innerHTML=`<div class="section-banner"><small>PRE-A1 · V2.9.3 CANDIDATE</small><h1>Tiếng Anh mất gốc</h1><p>6 chương · 30 bài · Giáo trình thử nghiệm</p><button class="secondary" onclick="ew261Select('')">← Các cấp độ</button></div>`+ew27Chapters.map((ids,i)=>`<details class="card ew261-chapter" ${i===0?'open':''}><summary>${ew29ChapterHead(names[i],i)}</summary><div class="ew261-lessons">${ids.map(id=>`<div class="ew261-lesson"><button class="ew261-main" onclick="if(!ewUser||!ewReadySafe()){go('account')}else{ew262Start(${id})}"><span>▶</span><span><small>Bài ${String(id-99).padStart(2,'0')}</small><strong>${esc(ewPilotLessons[id].title)} · ${esc(ewPilotLessons[id].vi)}</strong><small>${ewV3Label(id)}</small></span></button></div>`).join('')}</div></details>`).join('')+`<button class="secondary" onclick="ew261Select('A1')">Tiếp đến A1</button>`;}
