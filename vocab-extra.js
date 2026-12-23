@@ -1,4 +1,4 @@
-/* English World – Từ vựng mở rộng (V2.9.39). Tải SAU knowledge.js.
+/* English World – Từ vựng mở rộng (V2.9.40). Tải SAU knowledge.js.
    Mỗi từ: [từ, phiên âm, loại từ, nghĩa, nhóm, ví dụ 1 (EN), ví dụ 1 (VI), cụm từ đi kèm, ghi chú, [[ví dụ 2],[ví dụ 3]], cấp độ].
    Không đổi ID của 26 từ cũ; từ mới được thêm vào cuối danh sách. */
 (function(){
@@ -20,5 +20,93 @@ ewKRows=function(){
   const ex=[[r[5],r[6]]].concat(Array.isArray(r[9])?r[9]:(OLD_EXTRA[String(r[0]).toLowerCase()]||[]));
   return {id:'word'+i,group:r[4],level:r[10]||'Pre-A1',title:r[0],sub:r[2]+' · '+r[3],ipa:r[1],meaning:r[3],audio:r[0],explain:r[8],examples:ex,tip:r[7]};
  });
+};
+})();
+
+/* ===== Luyện từ vựng (V2.9.40): trắc nghiệm nghĩa, điền từ vào câu, nghe và chọn từ. Không cộng XP, không ghi dữ liệu lên server. ===== */
+(function(){
+'use strict';
+if(typeof ewKWords==='undefined'||typeof ewKRows==='undefined'||typeof ewKHome==='undefined')return;
+const S=typeof esc==='function'?esc:(x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const speak=t=>{try{if(typeof say==='function')say(t,.9)}catch(e){}};
+let P=null;
+Object.defineProperty(window,'__ewvP',{get:()=>P});
+function pool(){
+ return ewKRows().filter(r=>(ewKLevel==='all'||r.level===ewKLevel)&&(ewKGroup==='all'||r.group===ewKGroup));
+}
+function blankSentence(r){
+ const esc2=r.title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const re=new RegExp('(^|[^A-Za-z])('+esc2+')(?![A-Za-z])','i');
+ const cand=shuffle(r.examples).find(x=>re.test(x[0]));
+ if(!cand)return null;
+ return {text:cand[0].replace(re,(m,a)=>a+'_____'),vi:cand[1]};
+}
+function makeQuestion(r,all){
+ const same=all.filter(x=>x.id!==r.id);
+ const near=shuffle(same.filter(x=>x.group===r.group));
+ const others=shuffle(same);
+ const wrongWords=(near.concat(others)).filter((x,i,a)=>a.findIndex(y=>y.title===x.title)===i).slice(0,3);
+ const types=['meaning','blank','listen'];let t=types[Math.floor(Math.random()*3)];
+ let bl=null;if(t==='blank'){bl=blankSentence(r);if(!bl)t='meaning'}
+ if(t==='meaning'){
+  const w=pick(same.filter(x=>x.meaning!==r.meaning),30).filter((x,i,a)=>a.findIndex(y=>y.meaning===x.meaning)===i).slice(0,3);
+  return {t,r,prompt:r.title,sub:r.ipa||'',ask:'Chọn nghĩa đúng',opts:shuffle([r.meaning].concat(w.map(x=>x.meaning))),ans:r.meaning,speakText:r.title};
+ }
+ if(t==='blank')return {t,r,prompt:bl.text,sub:bl.vi,ask:'Chọn từ điền vào chỗ trống',opts:shuffle([r.title].concat(wrongWords.map(x=>x.title))),ans:r.title};
+ return {t,r,prompt:'🔊 Nghe và chọn từ bạn nghe được',sub:'',ask:'Bấm nghe rồi chọn từ đúng',opts:shuffle([r.title].concat(wrongWords.map(x=>x.title))),ans:r.title,speakText:r.title,auto:true};
+}
+window.ewVStart=function(){
+ const all=pool();
+ if(all.length<5){app.innerHTML='<div class="panel"><button class="secondary" onclick="ewKHome()">← Quay lại thư viện</button><h2>Chưa đủ từ để luyện</h2><p>Hãy chọn nhóm chủ đề hoặc cấp độ có ít nhất 5 từ.</p></div>';return}
+ const n=Math.min(10,all.length);
+ P={all,qs:pick(all,n).map(r=>makeQuestion(r,all)),i:0,ans:[]};
+ ewVDraw();
+};
+function topic(){const g=(ewKGroups.vocab||[]).find(x=>x[0]===ewKGroup);return (g?g[1]:'Tất cả chủ đề')+' · '+(ewKLevel==='all'?'mọi cấp độ':ewKLevel)}
+window.ewVDraw=function(){
+ if(!P)return;
+ const q=P.qs[P.i];
+ if(!q){return ewVResult()}
+ const a=P.ans[P.i];
+ const body=`<div class="panel"><button class="secondary" onclick="ewKHome()">← Thư viện từ vựng</button><h2>Luyện từ vựng</h2><p class="muted">${S(topic())}</p><p>Câu ${P.i+1}/${P.qs.length}</p><div class="track"><i style="width:${P.i/P.qs.length*100}%"></i></div>
+ <small>${S(q.ask)}</small>
+ <h2 style="margin:10px 0">${S(q.prompt)}</h2>${q.sub?`<p class="muted">${S(q.sub)}</p>`:''}
+ ${q.speakText?`<div class="actions"><button class="secondary" onclick="ewVSpeak()">🔊 Nghe</button></div>`:''}
+ ${q.opts.map((o,k)=>`<button class="option ${a?(o===q.ans?'right':a.v===o?'wrong':''):''}" ${a?'disabled':''} onclick="ewVAnswer(${k})"><span class="ew272-letter">${String.fromCharCode(65+k)}</span><span>${S(o)}</span></button>`).join('')}
+ ${a?`<div class="ew263-feedback ${a.ok?'ok':'bad'}" role="status"><b>${a.ok?'Chính xác!':'Chưa chính xác'}</b><p>${S(q.r.title)}${q.r.ipa?' '+S(q.r.ipa):''} · ${S(q.r.meaning)}</p>${q.t==='blank'?`<p>${S(q.r.examples.find(x=>x[0].toLowerCase().includes(q.ans.toLowerCase()))?.[0]||'')}</p>`:''}<div class="actions"><button class="secondary" onclick="ewVSpeak(1)">🔊 Nghe từ</button></div></div><button onclick="ewVNext()">${P.i+1>=P.qs.length?'Xem kết quả':'Tiếp tục →'}</button>`:''}</div>`;
+ app.innerHTML=body;
+ if(q.auto&&!a&&!q.played){q.played=true;setTimeout(()=>speak(q.speakText),300)}
+};
+window.ewVSpeak=function(f){const q=P&&P.qs[P.i];if(q)speak(f?q.r.title:q.speakText)};
+window.ewVAnswer=function(k){
+ const q=P.qs[P.i];if(P.ans[P.i])return;const v=q.opts[k];
+ P.ans[P.i]={v,ok:v===q.ans};ewVDraw();
+};
+window.ewVNext=function(){P.i++;ewVDraw()};
+function ewVResult(){
+ const ok=P.ans.filter(x=>x&&x.ok).length,n=P.qs.length,pct=Math.round(ok/n*100);
+ const wrong=P.qs.filter((q,i)=>!(P.ans[i]&&P.ans[i].ok));
+ app.innerHTML=`<div class="panel"><h2>Hoàn thành lượt luyện!</h2><h1>${pct}%</h1><p>${ok}/${n} câu đúng · ${S(topic())}</p><p class="muted">Luyện tập không cộng XP.</p>
+ ${wrong.length?`<h3>Từ cần ôn lại</h3>${wrong.map(q=>`<div class="ew267-example"><strong>${S(q.r.title)}</strong> <small>${S(q.r.ipa||'')}</small><p>${S(q.r.meaning)}</p><button class="secondary" onclick="ewKDetail('${q.r.id}')">Xem chi tiết →</button></div>`).join('')}`:'<p>Bạn trả lời đúng tất cả!</p>'}
+ <div class="actions"><button onclick="ewVStart()">Luyện lại</button><button class="secondary" onclick="ewKHome()">Về thư viện</button></div></div>`;
+}
+/* nút bắt đầu trên trang thư viện từ vựng */
+const baseHome=ewKHome;
+ewKHome=function(){
+ baseHome();
+ if(ewKPage!=='vocab')return;
+ const b=document.querySelector('.section-banner');
+ if(b&&!document.getElementById('ewv-start')){const x=document.createElement('button');x.id='ewv-start';x.textContent='🎯 Luyện từ vựng';x.style.marginLeft='8px';x.onclick=ewVStart;b.append(x)}
+};
+/* trang chi tiết: nghĩa hiển thị rõ ngay dưới phiên âm */
+const baseDetail=ewKDetail;
+ewKDetail=function(id){
+ baseDetail(id);
+ if(ewKPage!=='vocab')return;
+ const r=ewKRows().find(x=>x.id===id);if(!r||!r.meaning)return;
+ const ipa=document.querySelector('.ew263-ipa');
+ if(ipa&&!document.getElementById('ewv-meaning')){const p=document.createElement('p');p.id='ewv-meaning';p.style.cssText='font-size:1.25em;font-weight:700';p.textContent='Nghĩa: '+r.meaning;ipa.after(p)}
 };
 })();
