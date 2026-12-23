@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thử micro · English World</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;padding:20px;background:#f6f7fb;color:#1c2333}
+.box{max-width:520px;margin:0 auto;background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px #0001}
+h1{font-size:20px;margin:0 0 4px}p{margin:6px 0;color:#555}
+#btn{width:100%;font-size:18px;padding:16px;border:0;border-radius:12px;background:#2563eb;color:#fff;margin:14px 0}
+#btn.rec{background:#dc2626}
+#meter{display:flex;align-items:flex-end;gap:4px;height:48px;margin:8px 0}
+#meter i{flex:1;background:#2563eb;border-radius:3px;height:5px;transition:height .06s}
+#cap{font-size:13px;color:#666;min-height:18px}
+#live{min-height:56px;font-size:20px;padding:12px;border:1px dashed #bbb;border-radius:10px;margin:10px 0}
+#live em{color:#999;font-style:normal}
+#st{font-size:14px;color:#b45309;min-height:20px}
+select{font-size:15px;padding:8px;width:100%;margin:6px 0}
+pre{font-size:12px;background:#f1f3f8;padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🎙️ Thử micro (bản thử)</h1>
+<p>Bấm nút, nói tiếng Anh, vd: <b>Good morning, how are you?</b></p>
+<label>Cách chạy (nếu lỗi, thử cách khác):
+<select id="mode">
+<option value="auto">Tự động (khuyên dùng)</option>
+<option value="both-mic-first">Cả hai: mở mic rồi nhận diện</option>
+<option value="both-rec-first">Cả hai: nhận diện rồi mở mic</option>
+<option value="rec-only">Chỉ chữ (không thanh âm lượng)</option>
+</select></label>
+<button id="btn">🎙️ Bấm để nói</button>
+<div id="meter"></div>
+<div id="cap">Chưa ghi</div>
+<div id="live"><em>Chữ sẽ hiện ở đây khi bạn nói…</em></div>
+<div id="st"></div>
+<p><b>Thông tin để báo lại cho mình:</b></p>
+<pre id="log"></pre>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const meter=$('meter');for(let i=0;i<24;i++)meter.appendChild(document.createElement('i'));
+const bars=[...meter.children];
+const logs=[];function log(m){logs.push(new Date().toLocaleTimeString()+' '+m);$('log').textContent=logs.slice(-14).join('\n')}
+log('Máy: '+(ios?'iPhone/iPad':'khác')+' | nhận diện: '+(SR?'có':'KHÔNG')+' | HTTPS: '+window.isSecureContext);
+log(navigator.userAgent.slice(0,110));
+const errors={'not-allowed':'Chưa cấp quyền micro/nhận diện. Vào Cài đặt trình duyệt cho phép micro. Trên iPhone: Cài đặt > Siri > bật Đọc chính tả.','service-not-allowed':'Máy đang tắt dịch vụ nhận diện. iPhone: Cài đặt > Cài đặt chung > Bàn phím > bật Đọc chính tả.','network':'Không kết nối được máy chủ nhận diện. Kiểm tra mạng/VPN.','audio-capture':'Không lấy được âm thanh từ micro.','no-speech':'Không nghe thấy tiếng. Hãy nói gần micro hơn.','aborted':'Nhận diện bị hủy, hãy thử lại.'};
+let st=null;
+function setStatus(t){$('st').textContent=t}
+function startMeter(stream){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('cap').textContent='Không đo được âm lượng trên máy này';return null}
+ const ctx=new AC(),src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=1024;src.connect(an);ctx.resume&&ctx.resume();
+ const d=new Uint8Array(an.fftSize);let f=0,on=true,peak=0;
+ (function paint(){if(!on)return;an.getByteTimeDomainData(d);let s=0;for(const x of d){const y=(x-128)/128;s+=y*y}
+  const rms=Math.sqrt(s/d.length);peak=Math.max(peak,rms);const lv=Math.min(1,Math.max(0,(rms-.008)*9));
+  bars.forEach((b,i)=>b.style.height=(5+Math.round(40*lv*(.55+.45*Math.sin(i*1.8+f*.17))))+'px');
+  $('cap').textContent=lv>.08?'Micro đang nhận tiếng ✓':'Đang nghe · hãy nói gần micro';f++;requestAnimationFrame(paint)})();
+ return{stop(){on=false;bars.forEach(b=>b.style.height='5px');try{src.disconnect()}catch{}try{ctx.close()}catch{};if(peak<.01)log('Cảnh báo: thanh âm lượng gần như không nhúc nhích');}}
+}
+function render(text,final){$('live').innerHTML=text?(final?'':'')+text.replace(/</g,'&lt;')+(final?'':' <em>…</em>'):'<em>Chưa nghe thấy gì…</em>'}
+async function openMic(){
+ try{const s=await navigator.mediaDevices.getUserMedia({audio:ios?{channelCount:1}:{echoCancellation:true,noiseSuppression:true}});log('Mở mic OK');return s}
+ catch(e){log('Mở mic lỗi: '+e.name);setStatus(e.name==='NotAllowedError'?'Micro bị từ chối. Hãy cho phép micro rồi thử lại.':'Không mở được micro: '+e.name);return null}
+}
+function startRec(){
+ if(!SR){setStatus('Trình duyệt này không hỗ trợ chữ hiện dần. Hãy thử Safari/Chrome mới nhất.');return null}
+ const r=new SR();r.lang='en-US';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;let last='';
+ r.onstart=()=>log('Nhận diện: bắt đầu');
+ r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';last=t.trim();render(last,false)};
+ r.onerror=e=>{log('Nhận diện lỗi: '+e.error);setStatus((errors[e.error]||'Lỗi nhận diện.')+' [mã: '+e.error+']')};
+ r.onend=()=>{log('Nhận diện: kết thúc');if(st&&!st.stopping){stop()}else if(last)render(last,true)};
+ try{r.start()}catch(e){log('Không start được: '+e.name);setStatus('Không bật được nhận diện: '+e.name);return null}
+ return r;
+}
+async function start(){
+ setStatus('');render('',false);
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){setStatus('Cần mở bằng HTTPS.');return}
+ let mode=$('mode').value;if(mode==='auto')mode=ios?'both-rec-first':'both-mic-first';
+ st={stopping:false,stream:null,meter:null,rec:null};
+ $('btn').textContent='■ Bấm để dừng';$('btn').classList.add('rec');
+ log('Chế độ: '+mode);
+ if(mode==='rec-only'){st.rec=startRec();$('cap').textContent='Chế độ chỉ chữ';}
+ else if(mode==='both-mic-first'){st.stream=await openMic();if(st.stream)st.meter=startMeter(st.stream);st.rec=startRec()}
+ else{st.rec=startRec();await new Promise(r=>setTimeout(r,500));st.stream=await openMic();if(st.stream)st.meter=startMeter(st.stream)}
+ if(!st.rec&&!st.stream)stop();
+ st&&(st.timer=setTimeout(stop,30000));
+}
+function stop(){
+ if(!st)return;const s=st;s.stopping=true;st=null;clearTimeout(s.timer);
+ try{s.rec&&s.rec.stop()}catch{}s.meter&&s.meter.stop();s.stream&&s.stream.getTracks().forEach(t=>t.stop());
+ $('btn').textContent='🎙️ Bấm để nói';$('btn').classList.remove('rec');$('cap').textContent='Đã dừng';
+}
+$('btn').onclick=()=>st?stop():start();
+</script>
+</body>
+</html>
