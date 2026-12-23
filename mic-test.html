@@ -66,33 +66,61 @@ async function openMic(){
  try{const s=await navigator.mediaDevices.getUserMedia({audio:ios?{channelCount:1}:{echoCancellation:true,noiseSuppression:true}});log('Mở mic OK');return s}
  catch(e){log('Mở mic lỗi: '+e.name);setStatus(e.name==='NotAllowedError'?'Micro bị từ chối. Hãy cho phép micro rồi thử lại.':'Không mở được micro: '+e.name);return null}
 }
+let recBusy=false,finalText='';
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+async function waitRecIdle(){for(let i=0;i<30&&recBusy;i++)await wait(100);if(recBusy)log('Cảnh báo: lần nhận diện trước chưa kết thúc')}
+// Nhận diện từng câu ngắn rồi tự nối tiếp (iPhone hay lỗi khi chạy liên tục)
 function startRec(){
  if(!SR){setStatus('Trình duyệt này không hỗ trợ chữ hiện dần. Hãy thử Safari/Chrome mới nhất.');return null}
- const r=new SR();r.lang='en-US';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;let last='';
- r.onstart=()=>log('Nhận diện: bắt đầu');
- r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';last=t.trim();render(last,false)};
- r.onerror=e=>{log('Nhận diện lỗi: '+e.error);setStatus((errors[e.error]||'Lỗi nhận diện.')+' [mã: '+e.error+']')};
- r.onend=()=>{log('Nhận diện: kết thúc');if(st&&!st.stopping){stop()}else if(last)render(last,true)};
- try{r.start()}catch(e){log('Không start được: '+e.name);setStatus('Không bật được nhận diện: '+e.name);return null}
- return r;
+ const ctl={active:true,r:null,retries:0,gotAudio:false};finalText='';
+ const spawn=()=>{
+  if(!ctl.active)return;
+  const r=new SR();ctl.r=r;r.lang='en-US';r.continuous=false;r.interimResults=true;r.maxAlternatives=1;
+  let gotResult=false;recBusy=true;
+  r.onstart=()=>log('Nhận diện: bắt đầu');
+  r.onaudiostart=()=>{ctl.gotAudio=true};
+  r.onresult=e=>{gotResult=true;ctl.retries=0;let t='';for(let i=0;i<e.results.length;i++){t+=e.results[i][0].transcript+' ';if(e.results[i].isFinal&&i===e.results.length-1)ctl.seg=t.trim()}
+   render((finalText+' '+t).trim(),false);ctl.cur=t.trim()};
+  r.onerror=e=>{log('Nhận diện lỗi: '+e.error);ctl.lastErr=e.error;
+   if(e.error!=='aborted'&&e.error!=='no-speech'){setStatus((errors[e.error]||'Lỗi nhận diện.')+' [mã: '+e.error+']');ctl.fatal=true}};
+  r.onend=async()=>{
+   recBusy=false;log('Nhận diện: kết thúc'+(gotResult?'':' (chưa có chữ)'));
+   if(ctl.cur){finalText=(finalText+' '+ctl.cur).trim();ctl.cur='';render(finalText,true)}
+   if(!ctl.active||ctl.fatal)return;
+   if(ctl.lastErr==='aborted'&&!gotResult){ctl.retries++;if(ctl.retries>2){setStatus('iPhone liên tục hủy nhận diện [mã: aborted]. Hãy tắt hẳn tab, mở lại trang và thử lại.');ctl.fatal=true;stop();return}
+    log('Thử lại lần '+ctl.retries);await wait(900)}
+   else await wait(250);
+   ctl.lastErr='';
+   if(ctl.active)spawn();
+  };
+  try{r.start()}catch(e){recBusy=false;log('Không start được: '+e.name);setStatus('Không bật được nhận diện: '+e.name)}
+ };
+ spawn();return ctl;
 }
 async function start(){
+ if(busy)return;busy=true;
  setStatus('');render('',false);
- if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){setStatus('Cần mở bằng HTTPS.');return}
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){setStatus('Cần mở bằng HTTPS.');busy=false;return}
+ await waitRecIdle();await wait(300);
  let mode=$('mode').value;if(mode==='auto')mode=ios?'both-rec-first':'both-mic-first';
  st={stopping:false,stream:null,meter:null,rec:null};
  $('btn').textContent='■ Bấm để dừng';$('btn').classList.add('rec');
  log('Chế độ: '+mode);
  if(mode==='rec-only'){st.rec=startRec();$('cap').textContent='Chế độ chỉ chữ';}
- else if(mode==='both-mic-first'){st.stream=await openMic();if(st.stream)st.meter=startMeter(st.stream);st.rec=startRec()}
- else{st.rec=startRec();await new Promise(r=>setTimeout(r,500));st.stream=await openMic();if(st.stream)st.meter=startMeter(st.stream)}
- if(!st.rec&&!st.stream)stop();
+ else if(mode==='both-mic-first'){st.stream=await openMic();if(st.stream)st.meter=startMeter(st.stream);await wait(300);st.rec=startRec()}
+ else{st.rec=startRec();await wait(900);if(st&&!st.stopping){st.stream=await openMic();if(st.stream)st.meter=startMeter(st.stream)}}
+ busy=false;
+ if(st&&!st.rec&&!st.stream)stop();
  st&&(st.timer=setTimeout(stop,30000));
 }
-function stop(){
+let busy=false;
+async function stop(){
  if(!st)return;const s=st;s.stopping=true;st=null;clearTimeout(s.timer);
- try{s.rec&&s.rec.stop()}catch{}s.meter&&s.meter.stop();s.stream&&s.stream.getTracks().forEach(t=>t.stop());
- $('btn').textContent='🎙️ Bấm để nói';$('btn').classList.remove('rec');$('cap').textContent='Đã dừng';
+ $('btn').disabled=true;$('btn').textContent='Đang dừng…';
+ if(s.rec){s.rec.active=false;try{s.rec.r&&s.rec.r.stop()}catch{}}
+ s.meter&&s.meter.stop();s.stream&&s.stream.getTracks().forEach(t=>t.stop());
+ await waitRecIdle();await wait(400);
+ $('btn').disabled=false;$('btn').textContent='🎙️ Bấm để nói';$('btn').classList.remove('rec');$('cap').textContent='Đã dừng';
 }
 $('btn').onclick=()=>st?stop():start();
 </script>
