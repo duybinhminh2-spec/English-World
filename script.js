@@ -96,7 +96,7 @@ async function chatAI(q,a){
  if(r.meaning_status==='correct'&&!chatOK){acceptChat(q,a,r.grammar_status==='wrong'?'✓ Đúng ý – cần sửa ngữ pháp (xem nhận xét AI bên dưới).':'✓ Đúng ý nghĩa.')}
  return {ok:true};
 }
-function recordChat(){voiceStart($('chatFeedback'),$('chatRecord'),t=>{if(chatOK||!$('chatInput'))return;$('chatInput').value=t;checkChat()})}
+function recordChat(){voiceStart($('chatFeedback'),$('chatRecord'),t=>{if(chatOK||!$('chatInput'))return;$('chatInput').value=t;checkChat()},()=>{})}
 function nextChat(){if(!chatOK)return;turn++;if(turn<scenarios[scene][3].length){newChatTurn();return}chatToken++;let seconds=Math.round((Date.now()-chatStart)/1000);let old=chatStats[scene]||{count:0};chatStats[scene]={count:old.count+1,seconds};save('ew_chat_v1',chatStats);app.innerHTML=`<div class="panel"><h1>🎉 Well done!</h1><p>Hoàn thành ${turn} lượt hội thoại trong ${seconds} giây.</p><p>Thời gian gồm cả lúc đọc và xem gợi ý.</p><button onclick="go('chat')">Chọn tình huống khác</button> <button class="secondary" onclick="startChat(${scene})">Luyện lại</button></div>`}
 
 let activeVoice=null;
@@ -115,8 +115,8 @@ function voiceStart(f,button,done,onInterim){
  r.lang='en-US';r.continuous=false;r.interimResults=!!onInterim;r.maxAlternatives=1;
  r.onstart=()=>{if(valid())f.textContent='Đang nghe… Hãy nói tiếng Anh.'};
  r.onaudiostart=()=>{if(valid())f.textContent='Micro đã nhận âm thanh. Hãy nói tiếng Anh.'};
- r.onresult=e=>{if(!valid())return;let t=Array.from(e.results).map(x=>x[0].transcript).join(' ').trim();if(e.results[e.results.length-1].isFinal){finished=true;cleanup();done(t)}else f.textContent='Đang nghe: '+t};
- r.onerror=e=>{if(!valid())return;finished=true;f.textContent=(errors[e.error]||'Lỗi nhận diện giọng nói.')+' [Mã lỗi: '+e.error+']';cleanup();if(e.error==='aborted'||e.error==='network'||e.error==='audio-capture')offerMicTest(f)};
+ r.onresult=e=>{if(!valid())return;let t=Array.from(e.results).map(x=>x[0].transcript).join(' ').trim();if(e.results[e.results.length-1].isFinal){finished=true;cleanup();delete button.dataset.retried;done(t)}else f.textContent='Đang nghe: '+t};
+ r.onerror=e=>{if(!valid())return;finished=true;if(e.error==='aborted'&&!button.dataset.retried){button.dataset.retried='1';cleanup();f.textContent='Đang kết nối lại micro…';setTimeout(()=>{if(f.isConnected&&button.isConnected&&!activeVoice)voiceStart(f,button,done,onInterim)},900);return}f.textContent=(errors[e.error]||'Lỗi nhận diện giọng nói.')+' [Mã lỗi: '+e.error+']';cleanup();delete button.dataset.retried;if(e.error==='aborted'||e.error==='network'||e.error==='audio-capture')offerMicTest(f)};
  r.onend=()=>{if(!valid())return;if(!finished)f.textContent='Đã dừng nghe nhưng chưa nhận được câu hoàn chỉnh. Hãy thử lại.';cleanup()};
  button.textContent='■ Dừng thu';f.textContent='Đang kết nối dịch vụ nhận diện…';
  try{r.start();v.timer=setTimeout(()=>{if(valid()){f.textContent='Hết thời gian chờ nhận diện. Hãy thử lại. [Mã lỗi: timeout]';voiceCancel()}},30000)}catch(e){f.textContent='Không mở được nhận diện. [Mã lỗi: '+e.name+']';cleanup()}
@@ -292,7 +292,9 @@ function ew2912Meter(session,stream,ios){
  const AudioCtx=window.AudioContext||window.webkitAudioContext;
  if(!AudioCtx){if(caption)caption.textContent='Không hỗ trợ đo âm lượng trên trình duyệt này.';return}
  try{
-  const ctx=new AudioCtx(),source=ctx.createMediaStreamSource(stream),analyser=ctx.createAnalyser();
+  const keepCtx=ios&&ewKeepMic&&ewKeepMic.stream===stream&&ewKeepMic.ctx&&ewKeepMic.ctx.state!=='closed';
+  const ctx=keepCtx?ewKeepMic.ctx:new AudioCtx();if(ios&&ewKeepMic&&ewKeepMic.stream===stream)ewKeepMic.ctx=ctx;
+  const source=ctx.createMediaStreamSource(stream),analyser=ctx.createAnalyser();
   analyser.fftSize=1024;analyser.smoothingTimeConstant=.7;source.connect(analyser);
   const bars=Array.from(el.querySelectorAll('.ew2912-bar'));
   const data=new Uint8Array(analyser.fftSize);let frame=0,peak=0;
@@ -315,7 +317,7 @@ function ew2912Meter(session,stream,ios){
    try{session.silentGain?.disconnect()}catch{}
    try{source.disconnect()}catch{}
    try{analyser.disconnect()}catch{}
-   ctx.close().catch(()=>{});
+   if(!(ios&&ewKeepMic&&ewKeepMic.ctx===ctx))ctx.close().catch(()=>{});
    if(caption)caption.textContent='Đã dừng thu âm';
   };
   ctx.resume().catch(()=>{});
@@ -347,7 +349,9 @@ function ew2912PcmBlob(session){
  }
  return ew2912Wave(resampled,targetRate);
 }
-let ew2910Session=null;
+let ew2910Session=null,ewKeepMic=null,ewIosRecBusy=false;
+setInterval(()=>{if(ewKeepMic&&!(typeof page!=='undefined'&&(page==='speak'||page==='chat'))){try{ewKeepMic.stream.getTracks().forEach(t=>t.stop())}catch{}try{ewKeepMic.ctx?.close()}catch{}ewKeepMic=null}},4000);
+addEventListener('pagehide',()=>{try{ewKeepMic?.stream.getTracks().forEach(t=>t.stop())}catch{}ewKeepMic=null});
 function ew2910Mime(){
  if(!window.MediaRecorder?.isTypeSupported)return '';
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -382,12 +386,19 @@ async function ew298Speak(){
   button.disabled=true;status.textContent='Đang kết nối micro…';
   // Mono and no forced echo processing: some iOS devices produce silent files when
   // speech recognition and browser audio processing compete for the same microphone.
-  stream=await navigator.mediaDevices.getUserMedia({audio:ios?{channelCount:1}:{echoCancellation:true,noiseSuppression:true}});
-  if(run!==ew298Run||!button.isConnected){stream.getTracks().forEach(t=>t.stop());return}
+  // iOS: nhận diện chữ khởi động trước, rồi mở (hoặc dùng lại) micro đang mở sẵn.
+  let iosPre=null;
+  if(ios){for(let w=0;w<30&&ewIosRecBusy;w++)await new Promise(r=>setTimeout(r,100));iosPre={ctl:null};}
+  if(ios&&ewKeepMic&&ewKeepMic.stream.getAudioTracks().some(t=>t.readyState==='live')){stream=ewKeepMic.stream}
+  else{
+   stream=await navigator.mediaDevices.getUserMedia({audio:ios?{channelCount:1}:{echoCancellation:true,noiseSuppression:true}});
+   if(ios)ewKeepMic={stream,ctx:null};
+  }
+  if(run!==ew298Run||!button.isConnected){if(!ios)stream.getTracks().forEach(t=>t.stop());return}
   const mime=ew2910Mime();
   // On iOS use Web Audio PCM capture and WAV playback; MediaRecorder is a fallback.
   const session={run,rec:null,iosPcm:false,recognition:null,stopping:false,
-   closeStream(){if(this.closed)return;this.closed=true;stream.getTracks().forEach(t=>t.stop())}};
+   closeStream(){if(this.closed)return;this.closed=true;if(ios&&ewKeepMic&&ewKeepMic.stream===stream)return;stream.getTracks().forEach(t=>t.stop())}};
   ew2910Session=session;
   ew2912Meter(session,stream,ios);
   session.iosPcm=!!(ios&&session.processor);
@@ -425,7 +436,32 @@ async function ew298Speak(){
   button.disabled=false;button.textContent='■ Dừng nói';
   status.textContent=ios?'Đang thu âm WAV trên iPhone. Nói để kiểm tra thanh âm lượng.':'Đang ghi âm và nhận diện tiếng Anh (tối đa 20 giây).';
   if(ios){
-   f.textContent='Chế độ iPhone: ưu tiên ghi âm và nghe lại; tạm tắt phụ đề trực tiếp để tránh xung đột micro.';
+   const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!R)f.textContent='Trình duyệt chưa hỗ trợ phụ đề trực tiếp; ghi âm vẫn hoạt động.';
+   else{
+    // Nhận diện từng câu ngắn rồi tự nối tiếp; chờ lần trước kết thúc hẳn và tự thử lại khi bị hủy.
+    const ctl={active:true,retries:0,final:'',cur:'',lastErr:'',r:null};
+    const api={stop(){ctl.active=false;try{ctl.r&&ctl.r.stop()}catch{}},abort(){ctl.active=false;try{ctl.r&&ctl.r.abort()}catch{}}};
+    session.recognition=api;ew299Recognition=api;
+    const spawn=()=>{
+     if(!ctl.active||run!==ew298Run)return;
+     const r=new R();ctl.r=r;r.lang='en-US';r.continuous=false;r.interimResults=true;r.maxAlternatives=1;
+     let got=false;ewIosRecBusy=true;
+     r.onresult=e=>{if(run!==ew298Run||!f.isConnected)return;got=true;ctl.retries=0;let t='';for(let k=0;k<e.results.length;k++)t+=e.results[k][0].transcript+' ';ctl.cur=t.trim();ew299Render(f,expected,(ctl.final+' '+ctl.cur).trim(),false)};
+     r.onerror=e=>{ctl.lastErr=e.error;if(e.error!=='aborted'&&e.error!=='no-speech'){ctl.active=false;if(run===ew298Run&&f.isConnected){const note=document.createElement('p');note.className='muted';note.textContent=(e.error==='not-allowed'||e.error==='service-not-allowed'?'iPhone chưa cho phép nhận diện giọng nói. Vào Cài đặt > Cài đặt chung > Bàn phím, bật Đọc chính tả. ':'Nhận diện tạm ngừng. ')+'Ghi âm vẫn tiếp tục. ['+e.error+']';f.append(note)}}};
+     r.onend=async()=>{
+      ewIosRecBusy=false;
+      if(ctl.cur){ctl.final=(ctl.final+' '+ctl.cur).trim();ctl.cur=''}
+      if(ew299Recognition===api&&!ctl.active)ew299Recognition=null;
+      if(!ctl.active||run!==ew298Run){if(run===ew298Run&&f.isConnected){if(ctl.final)ew299Render(f,expected,ctl.final,true);else if(!f.textContent.trim()||/Đang chờ/.test(f.textContent))f.textContent='Không có kết quả nhận diện. Bạn vẫn có thể nghe lại.'}return}
+      if(ctl.lastErr==='aborted'&&!got){ctl.retries++;if(ctl.retries>2){ctl.active=false;if(f.isConnected&&!ctl.final){const note=document.createElement('p');note.className='muted';note.textContent='iPhone đã hủy nhận diện. Ghi âm vẫn hoạt động; hãy thử lại.';f.append(note)}return}await new Promise(x=>setTimeout(x,900))}
+      else await new Promise(x=>setTimeout(x,250));
+      ctl.lastErr='';spawn();
+     };
+     try{r.start()}catch(e){ewIosRecBusy=false;ctl.active=false}
+    };
+    ew299Render(f,expected,'',false);spawn();
+   }
   }else{
    const R=window.SpeechRecognition||window.webkitSpeechRecognition;
    if(!R)f.textContent='Trình duyệt chưa hỗ trợ phụ đề trực tiếp; ghi âm vẫn hoạt động.';
